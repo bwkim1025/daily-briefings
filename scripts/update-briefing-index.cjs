@@ -7,8 +7,8 @@
 const fs = require('node:fs'), path = require('node:path'), { execSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 // Index key order stays as published. latest.txt follows the home reading order (medical included).
-const indexCats = ['financial', 'international', 'medical', 'health', 'sports', 'tech', 'weather', 'realestate', 'parenting'];
-const latestOrder = ['financial', 'tech', 'health', 'realestate', 'weather', 'international', 'sports', 'parenting', 'medical'];
+const indexCats = ['financial', 'international', 'medical', 'health', 'sports', 'tech', 'weather', 'realestate', 'parenting', 'fashion', 'liquor', 'medpolicy'];
+const latestOrder = ['weather', 'financial', 'health', 'liquor', 'tech', 'medpolicy', 'realestate', 'sports', 'parenting', 'fashion', 'international', 'medical'];
 
 function collect(cats = indexCats) {
   const categories = {};

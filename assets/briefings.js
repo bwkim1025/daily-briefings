@@ -6,25 +6,29 @@
   // v3: one blue tone for every category — categories are told apart by their illustrated icon (art) and label only.
   // hidden: the route stays readable for old links but is not listed in navigation or on home.
   const config={
-    financial:{name:'파이낸셜 브리핑',short:'파이낸셜',en:'Financial',subtitle:'시장과 숫자, 그 뒤에 있는 맥락.',icon:'chart',art:'fin'},
-    tech:{name:'테크·AI 브리핑',short:'테크·AI',en:'Tech · AI',subtitle:'꼭 알아야 할 기술과 AI 소식.',icon:'chart',art:'tech'},
+    weather:{name:'웨더 · 부산',short:'웨더',en:'Weather',subtitle:'부산의 기온·비·바람·미세먼지와 오늘 코디.',icon:'chart',art:'weather'},
+    financial:{name:'파이낸셜 브리핑',short:'파이낸셜',en:'Financial',subtitle:'시장과 숫자, 그 뒤에 있는 맥락. 해외 거시·증시도 여기서.',icon:'chart',art:'fin'},
     health:{name:'헬스 브리핑',short:'헬스',en:'Health',subtitle:'일상에 닿는 건강 연구와 생활의 발견.',icon:'heart',art:'health'},
+    liquor:{name:'리쿼 브리핑',short:'리쿼',en:'Liquor',subtitle:'와인·위스키·사케 신상과 평론가 점수, 하루 지식 하나.',icon:'chart',art:'liquor'},
+    tech:{name:'테크·AI 브리핑',short:'테크·AI',en:'Tech · AI',subtitle:'꼭 알아야 할 기술과 AI 소식.',icon:'chart',art:'tech'},
+    medpolicy:{name:'의료 정책 브리핑',short:'의료',en:'Medical policy',subtitle:'수가·급여·적정성 평가, 병원 진료에 닿는 제도.',icon:'cross',art:'med'},
     realestate:{name:'부동산·이사 브리핑',short:'부동산',en:'Real estate',subtitle:'부산·김해·양산 집값과 남천 분양·입주 소식.',icon:'chart',art:'home'},
-    weather:{name:'웨더 · 부산',short:'웨더',en:'Weather',subtitle:'부산의 기온·비·바람·미세먼지.',icon:'chart',art:'weather'},
-    international:{name:'인터내셔널 브리핑',short:'인터내셔널',en:'International',subtitle:'세계를 읽는 네 개의 시선.',icon:'globe',art:'globe'},
-    sports:{name:'스포츠 브리핑',short:'스포츠',en:'Sports',subtitle:'NBA를 중심으로, 꼭 볼 경기와 흐름.',icon:'chart',art:'sport'},
-    parenting:{name:'육아·교육 브리핑',short:'육아·교육',en:'Parenting',subtitle:'초등 입학 준비와 영유아·아동 정책.',icon:'chart',art:'family'},
+    sports:{name:'스포츠 브리핑',short:'스포츠',en:'Sports',subtitle:'삼성·다저스·양키스, 손흥민·메시, NBA 관심 팀.',icon:'chart',art:'sport'},
+    parenting:{name:'육아·교육 브리핑',short:'육아',en:'Parenting',subtitle:'초등 입학 준비와 영유아·아동 정책.',icon:'chart',art:'family'},
+    fashion:{name:'패션 브리핑',short:'패션',en:'Fashion',subtitle:'코디는 웨더에서 봅니다.',icon:'chart',art:'fashion',hidden:true},
+    international:{name:'인터내셔널 브리핑',short:'인터내셔널',en:'International',subtitle:'세계를 읽는 네 개의 시선.',icon:'globe',art:'globe',hidden:true},
     medical:{name:'메디컬 브리핑',short:'메디컬',en:'Medical',subtitle:'연구의 결과와 한계를 함께 읽습니다.',icon:'cross',art:'',hidden:true}
   };
+
   // New categories stay off every menu/home card until a briefing for them is known to exist
   // (assets/briefing-index.json entry or a saved GitHub date list). Their routes still open and show a 'preparing' note.
-  const GATED=['sports','tech','weather','realestate','parenting'], PENDING=new Set();
+  const GATED=['sports','tech','weather','realestate','parenting','liquor','medpolicy'], PENDING=new Set();
   let LISTED=Object.keys(config).filter(key=>!config[key].hidden), STORIES=LISTED.filter(key=>key!=='weather');
   const blockLabels={'why it matters':'왜 중요한가','context':'배경','market implication':'시장 영향','source':'출처','sources':'출처','why':'어떤 연구','abstract':'초록','results':'주요 결과','clinical application':'임상 적용','limitations':'주의할 점','takeaway':'핵심 정리'};
   const icons={chart:'<path d="M4 19h16M7 15V9m5 6V5m5 10v-5"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/>',cross:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/>',heart:'<path d="M20 5a5 5 0 0 0-8 1 5 5 0 0 0-8-1c-4 4 1 10 8 15 7-5 12-11 8-15Z"/>',arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',chevron:'<path d="m6 9 6 6 6-6"/>',book:'<path d="M12 6v15M3 4h4a5 5 0 0 1 5 2 5 5 0 0 1 5-2h4v15h-4a5 5 0 0 0-5 2 5 5 0 0 0-5-2H3Z"/>',
     sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',back:'<path d="M15 6l-6 6 6 6"/>'};
   const svg=(name,cls='')=>'<svg class="'+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[name]||icons.book)+'</svg>';
-  // Illustrated blue one-tone icons (assets/icons/*.svg, viewBox 40) for categories and weather.
+  // Colour illustration icons (A, 2026-12) (assets/icons/*.svg, viewBox 40) for categories and weather.
   const art=(name,size)=>name?'<img class="art" src="'+new URL('assets/icons/'+name+'.svg',base).href+'" alt="" width="'+size+'" height="'+size+'" decoding="async">':svg('cross','art');
   const catArt=(cat,size)=>art(config[cat]&&config[cat].art,size);
   const storage={get(key){try{return localStorage.getItem(key);}catch{return null;}},set(key,value){try{localStorage.setItem(key,value);}catch{}}};
@@ -35,8 +39,10 @@
   const $=selector=>document.querySelector(selector);
   const mobile=()=>matchMedia('(max-width:760px)').matches;
   const P=result=>{if(!parsed.has(result))parsed.set(result,C.parse(result.md));return parsed.get(result);};
+  const longDate=date=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return '';const d=new Date(date+'T12:00:00Z');return date.replace(/-/g,'. ')+' ('+'일월화수목금토'[d.getUTCDay()]+')';};
+  const shiftDate=(date,n)=>{const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
   const shortDate=date=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return '';const d=new Date(date+'T12:00:00Z');return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+'일월화수목금토'[d.getUTCDay()];};
-  function setTheme(dark){document.documentElement.classList.toggle('dark',dark);$('#theme-toggle').setAttribute('aria-pressed',String(dark));$('#theme-toggle').setAttribute('aria-label',dark?'밝은 테마로 전환':'어두운 테마로 전환');$('meta[name=theme-color]').content=dark?'#141312':'#F6F5F3';}
+  function setTheme(dark){document.documentElement.classList.toggle('dark',dark);$('#theme-toggle').setAttribute('aria-pressed',String(dark));$('#theme-toggle').setAttribute('aria-label',dark?'밝은 테마로 전환':'어두운 테마로 전환');$('meta[name=theme-color]').content=dark?'#0A1424':'#F3F6FB';}
   async function request(url,type='text',timeout=5500){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeout);try{const response=await fetch(url,{cache:'no-cache',signal:controller.signal});if(!response.ok)throw Error(String(response.status));return type==='json'?await response.json():await response.text();}finally{clearTimeout(timer);}}
   let issueIndex;
   function readIssueIndex(){
@@ -51,6 +57,7 @@
   function publishReadingDate(date){
     const main=$('#main');
     main.dataset.briefingDate=date||'';
+    {const lb=$('#db-label'),nx=$('#db-next');if(lb&&date)lb.textContent=longDate(date);if(nx)nx.disabled=!!date&&date>=C.kstDate();}
     main.dispatchEvent(new CustomEvent('briefing-date-change',{bubbles:true}));
   }
   async function dateIndex(cat){
@@ -94,7 +101,7 @@
   const catCur=key=>page===key?' aria-current="page" title="다시 누르면 전체로" aria-label="'+config[key].short+' (지금 보는 분야) · 누르면 전체 브리핑으로"':'';
   function navigation(){return '<nav class="nav" aria-label="브리핑 카테고리">'+LISTED.map(key=>'<a href="'+catHref(key)+'"'+catCur(key)+'>'+catArt(key,24)+config[key].short+'</a>').join('')+'</nav>';}
   // Mobile icon row: identical on home and category pages; only the ring of the active category changes.
-  function rounds(){return '<nav class="cat-rounds" aria-label="분야 바로가기">'+LISTED.map(key=>'<a href="'+catHref(key)+'"'+catCur(key)+(key==='weather'?' class="pc-only"':'')+'><span class="ring"><span class="disc">'+catArt(key,30)+'</span></span><span class="lbl">'+config[key].short+'</span></a>').join('')+'</nav>';}
+  function rounds(){return '<nav class="cat-rounds" aria-label="분야 바로가기"><a href="'+base.href+'"'+(HOME?' aria-current="page"':'')+'><span class="ring">'+art('all',44)+'</span><span class="lbl">전체</span></a>'+LISTED.map(key=>'<a href="'+catHref(key)+'"'+catCur(key)+' data-cat="'+key+'"><span class="ring">'+catArt(key,44)+'</span><span class="lbl">'+config[key].short+'</span></a>').join('')+'</nav>';}
   // Mobile bottom tabs: 오늘 / 분야 (sheet) / 지난 호 (calendar). Hidden on PC by CSS.
   function tabbar(){
     return '<nav class="tabbar" aria-label="빠른 이동"><a class="tab" href="'+base.href+'"'+(HOME?' aria-current="page"':'')+'>'+svg('home')+'<span>오늘</span></a>'
@@ -117,17 +124,20 @@
   }
   function shell(){
     const c=config[page];
-    $('#app').innerHTML='<a class="skip" href="#main">본문으로 건너뛰기</a><header class="topbar"><div class="topbar-in"><a class="brand" href="'+base.href+'"><span class="app-mark app-icon"><img src="'+new URL('icon-v3-192.png?v=30',base).href+'" alt="" width="34" height="34"></span><div><div class="brand-name">땡이네 뉴스</div><div class="brand-caption">A CLEARER VIEW, EVERY DAY</div></div></a>'
+    $('#app').innerHTML='<a class="skip" href="#main">본문으로 건너뛰기</a><header class="topbar"><div class="topbar-in"><a class="brand" href="'+base.href+'"><span class="app-mark app-icon"><img src="'+new URL('icon-v3-192.png?v=30',base).href+'" alt="" width="34" height="34"></span><div><div class="brand-name">땡이네 뉴스</div><div class="brand-caption">9개 분야 데일리 브리핑</div></div></a>'
       +(HOME?'':'<a class="back-link" href="'+base.href+'" aria-label="전체 브리핑으로">'+svg('back')+'</a><span class="m-title">'+C.esc(c?(page==='weather'?c.name:c.short):'')+'</span>')
       +'<div class="tools">'+(HOME?'<button class="date-pill" id="date-pill" type="button" aria-controls="home-archive"><span class="pill-face">'+svg('calendar')+'<span id="date-label">'+shortDate(C.kstDate())+'</span>'+svg('chevron','pill-chev')+'</span></button>':'')
       +'<button class="icon-btn cal-btn" id="cal-btn" type="button" aria-label="달력 · 지난 호">'+svg('calendar')+'</button><button class="icon-btn" id="theme-toggle">'+svg('moon')+'</button></div></div></header>'
-      +'<div class="shell">'+navigation()+(HOME?'':rounds())+'<main id="main"></main><footer class="footer"><span>땡이네 뉴스 · bwkim1025</span><span>Personal use only · 원문을 함께 확인하세요</span></footer></div>'+tabbar();
+      +'<div class="shell"><div class="datebar" id="datebar"><button type="button" id="db-prev" aria-label="전날 브리핑">‹ 전날</button><button type="button" id="db-open" class="db-date" aria-label="달력 · 지난 호">'+svg('calendar')+'<span id="db-label">'+longDate(C.kstDate())+'</span>'+svg('chevron','pill-chev')+'</button><button type="button" id="db-next" aria-label="다음 날 브리핑">다음 ›</button></div>'+navigation()+(HOME?'':rounds())+'<main id="main"></main><footer class="footer"><span>땡이네 뉴스 · bwkim1025</span><span>Personal use only · 원문을 함께 확인하세요</span></footer></div>'+tabbar();
     setTheme(document.documentElement.classList.contains('dark'));
+    // 날짜 바: 전날·다음 날로 한 칸씩. 그날 브리핑이 없으면 기존 '이 날짜의 브리핑이 없습니다' 안내가 나온다.
+    const dbGo=n=>{const cur=$('#main').dataset.briefingDate||new URL(location.href).searchParams.get('date')||C.kstDate(),list=(typeof available!=='undefined'&&Array.isArray(available)?available:[]).slice().sort(),near=n<0?list.filter(d=>d<cur).pop():list.find(d=>d>cur),to=near||shiftDate(cur,n);if(to>C.kstDate())return;$('#db-label').textContent=longDate(to);if(HOME)loadHome(to,true);else if(config[page])load(to,true);};
+    $('#db-prev').addEventListener('click',()=>dbGo(-1));$('#db-next').addEventListener('click',()=>dbGo(1));
     $('#theme-toggle').addEventListener('click',()=>{const dark=!document.documentElement.classList.contains('dark');setTheme(dark);storage.set('eb-theme',dark?'dark':'light');});
     const closeSheets=except=>document.querySelectorAll('.tab-cats[open]').forEach(d=>{if(!except||!d.contains(except))d.open=false;});
     document.addEventListener('click',e=>closeSheets(e.target));
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets();});
-    ['#tab-archive','#cal-btn','#date-pill'].forEach(sel=>{const el=$(sel);if(el)el.addEventListener('click',openArchive);});
+    ['#tab-archive','#cal-btn','#date-pill','#db-open'].forEach(sel=>{const el=$(sel);if(el)el.addEventListener('click',openArchive);});
   }
   // 지난 호: home → the archive calendar (PC rail / mobile sheet); category → the existing date picker.
   function openArchive(event){
@@ -196,14 +206,45 @@
     const now=w.now||{},today=w.today||{},wind=w.wind||{},air=w.air||{},loc=C.esc(w.location||'부산'),g10=airGrade('pm10',air.pm10),g25=airGrade('pm25',air.pm25);
     const hour=(String(w.asOf||'').match(/T(\d{2}):/)||[])[1];
     const tag=w.sample===true?'<span class="chip">샘플</span>':'<span class="card-date">'+result.date.slice(5).replace('-','.')+(hour?' '+hour+'시':'')+' 기준</span>';
+    if(w.headline && w.summary){
+      return '<article class="digest-card wx-card" data-category="weather">'+link(loc)+cardTop('weather', tag)+'<div class="card-main"><h2 class="card-headline">'+C.esc(w.headline)+'</h2><p class="card-excerpt">'+C.esc(w.summary)+'</p></div></article>';
+    }
     const full='<div class="wx-full"><div class="wx-now"><span class="wx-temp">'+fmt(now.temp,'°')+'</span><div class="wx-sky"><strong>'+C.esc(now.sky||'')+'</strong><span>최고 '+fmt(today.max,'°')+' · 최저 '+fmt(today.min,'°')+'</span></div>'+art(skyArt(now.sky),44)+'</div><div class="wx-tiles">'
       +wxTile('wx-tile','rain','강수',fmt(today.pop,'%'),rainText(today.rain_mm))+wxTile('wx-tile','wind','바람',fmt(wind.speed_ms,' m/s',true),C.esc(wind.dir||''))
       +wxTile('wx-tile','pm10','미세먼지',fmt(air.pm10,''),g10?g10.label:'',g10&&g10.cls)+wxTile('wx-tile','pm25','초미세먼지',fmt(air.pm25,''),g25?g25.label:'',g25&&g25.cls)+'</div></div>';
-    const line='<div class="wx-line">'+art(skyArt(now.sky),40)+'<div class="wx-line-main"><strong>'+loc+' '+fmt(now.temp,'°')+' · '+C.esc(now.sky||'')+'</strong><span>최고 '+fmt(today.max,'°')+' · 최저 '+fmt(today.min,'°')+' · 강수 '+fmt(today.pop,'%')+(w.sample===true?'':' · '+result.date.slice(5).replace('-','.')+(hour?' '+hour+'시':'')+' 기준')+'</span></div><div class="wx-chips">'+(w.sample===true?'<span class="g-chip">샘플</span>':'')+(g10?'<span class="g-chip'+g10.cls+'">미세 '+g10.label+'</span>':'')+(g25?'<span class="g-chip'+g25.cls+'">초미세 '+g25.label+'</span>':'')+'</div></div>';
+    const line='<div class="wx-line"><div class="wx-line-main"><span class="wl-loc">'+loc+(w.sample===true?' · 샘플':' · '+result.date.slice(5).replace('-','.')+(hour?' '+hour+'시':'')+' 기준')+'</span><strong class="wl-t">'+fmt(today.min,'°')+'<small> → '+fmt(today.max,'°')+'</small></strong><span class="wl-sub">'+C.esc(now.sky||'')+' · 강수 '+fmt(today.pop,'%')+(wind.dir?' · 바람 '+C.esc(wind.dir):'')+'</span><div class="wx-chips">'+(g10?'<span class="g-chip'+g10.cls+'">미세 '+g10.label+'</span>':'')+(g25?'<span class="g-chip'+g25.cls+'">초미세 '+g25.label+'</span>':'')+'</div></div>'+art(skyArt(now.sky),64)+'</div>';
     return '<article class="digest-card wx-card" data-category="weather">'+link(loc)+cardTop('weather','<span class="card-kind">· '+loc+'</span>'+tag)+full+line+'</article>';
   }
+  // ---- 오늘 코디: weather 파일의 ```outfit JSON 블록(추천하는 옷 종류와 색) ----
+  function outfitData(md){const m=String(md||'').match(/^```outfit[ \t]*\r?\n([\s\S]*?)\r?\n```[ \t]*$/m);if(!m)return null;try{const d=JSON.parse(m[1]);if(!d)return null;
+    // v2: people[{who,from,items,tips,swap}] — 예전 형식(items만)은 한 사람으로 읽는다.
+    const people=(Array.isArray(d.people)?d.people:[{who:'',from:d.from,items:d.items,tips:d.tips,swap:d.swap}]).filter(x=>x&&Array.isArray(x.items)&&x.items.length);
+    return people.length?Object.assign({},d,{people}):null;}catch{return null;}}
+  const SLOT_ART={outer:'outer',knit:'knit',shirt:'shirt',pants:'pants',shoes:'shoes',scarf:'scarf'};
+  const OF_KEY='eb-outfit-who';
+  function outfitPerson(p,i,on,full){
+    // 한 사람 = 3칸 × 2줄. 칸마다 한 줄짜리 글 세 줄(종류·색·브랜드)이라 줄이 넘어가지 않는다.
+    const items=p.items.slice(0,6).map(it=>{const hex=/^#[0-9a-fA-F]{6}$/.test(it.color||'')?it.color:'';
+      return '<li class="of-cell"'+(it.name?' title="'+C.esc(it.name)+'"':'')+'><span class="of-art"><span class="of-shape" style="--m:url('+new URL('assets/icons/'+(SLOT_ART[it.slot]||'shirt')+'.svg',base).href+')'+(hex?';--c:'+hex:'')+'"></span></span>'
+        +'<strong>'+C.esc(it.short||it.name||'')+'</strong><span class="of-color'+(hex?'':' is-none')+'">'+(hex?'<i style="background:'+hex+'"></i>':'')+C.esc(it.colorName||'')+'</span><span class="of-brand">'+C.esc(it.brand||it.label||'')+'</span></li>';}).join('');
+    const tips=(Array.isArray(p.tips)?p.tips:[]).slice(0,2).map(t=>'<li>'+C.esc(t)+'</li>').join('');
+    const names=full?p.items.slice(0,6).filter(it=>it.name).map(it=>'<li><span>'+C.esc(it.label||'')+'</span>'+C.esc(it.name)+'</li>').join(''):'';
+    return '<div class="of-person" data-of-person="'+i+'"'+(on?'':' hidden')+'>'+(p.from?'<p class="of-from">'+C.esc(p.from)+'</p>':'')+'<ul class="of-grid">'+items+'</ul>'+(names?'<ul class="of-names">'+names+'</ul>':'')+(tips?'<ul class="of-tips">'+tips+'</ul>':'')+(p.swap?'<p class="of-swap">'+C.esc(p.swap)+'</p>':'')+'</div>';
+  }
+  function outfitBody(o,stacked){
+    const ps=o.people;let on=0;try{const w=localStorage.getItem(OF_KEY);const k=ps.findIndex(p=>p.who===w);if(k>=0)on=k;}catch{}
+    const seg=!stacked&&ps.length>1?'<div class="of-seg" role="group" aria-label="누구 옷차림">'+ps.map((p,i)=>'<button type="button" data-of-who="'+i+'" aria-pressed="'+(i===on)+'">'+C.esc(p.who||String(i+1))+'</button>').join('')+'</div>':'';
+    return '<div class="of-head"><span class="of-chip">오늘 뭐 입지</span>'+seg+'</div><h2 class="of-title">'+C.esc(o.title||'오늘 코디')+'</h2>'+(o.basis?'<p class="of-basis">'+C.esc(o.basis)+'</p>':'')
+      +ps.map((p,i)=>(stacked&&p.who?'<h3 class="of-who">'+C.esc(p.who)+'</h3>':'')+outfitPerson(p,i,stacked||i===on,stacked)).join('');
+  }
+  // 부부 코디 전환 — 고른 사람은 기기에 기억한다.
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-of-who]');if(!b)return;const card=b.closest('.of-card');if(!card)return;const i=b.getAttribute('data-of-who');
+    card.querySelectorAll('[data-of-who]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));card.querySelectorAll('[data-of-person]').forEach(x=>{x.hidden=x.getAttribute('data-of-person')!==i;});
+    try{localStorage.setItem(OF_KEY,b.textContent.trim());}catch{}});
+  function outfitCard(result){const o=result?outfitData(result.md):null;return o?'<article class="digest-card of-card" data-category="weather" aria-label="오늘 코디">'+outfitBody(o)+'</article>':'';}
   function weatherView(w,date){
     const now=w.now||{},today=w.today||{},wind=w.wind||{},air=w.air||{},tm=w.tomorrow||{};
+    if(w.headline && w.summary)return '';
     const airBox=kind=>{const v=air[kind],g=airGrade(kind,v);return '<div class="wx-box"><div class="wx-k"><span class="tile-art">'+art(AIR[kind].art,22)+'</span>'+AIR[kind].name+'</div><div class="wx-v"><b>'+fmt(v,'')+(num(v)===null?'':'<span class="unit"> ㎍/㎥</span>')+'</b><em class="'+(g?g.cls.trim():'')+'">'+(g?g.label:'정보 없음')+'</em></div>'+(g?'<div class="g-scale" role="img" aria-label="'+AIR[kind].name+' 등급 '+g.label+'"><div class="bars"><span></span><span></span><span></span><span></span></div><i style="left:'+g.pos+'%"></i></div>':'')+'</div>';};
     const tmDate=/^\d{4}-\d{2}-\d{2}$/.test(tm.date||'')?tm.date:new Date(new Date(date+'T12:00:00Z').getTime()+86400000).toISOString().slice(0,10);
     const hours=Array.isArray(w.hourly)?w.hourly.slice(0,12):[];
@@ -219,7 +260,7 @@
   const skeletons=CARDS=>CARDS.map(cat=>'<article id="card-'+cat+'" class="digest-card'+(cat==='financial'?' lead-card':cat==='weather'?' wx-card':'')+'" data-category="'+cat+'">'+(cat==='financial'?'<div class="lead-bar" aria-hidden="true"></div>':'')+cardTop(cat)+'<div class="card-main"><div class="skeleton title"></div><div class="skeleton short"></div><div class="card-excerpt">최신 브리핑 확인 중…</div></div></article>').join('');
   async function home(ready){
     const date=new URL(location.href).searchParams.get('date');
-    $('#main').innerHTML='<h1 class="sr-only">땡이네 뉴스</h1><div class="home-layout"><div class="home-feed">'+rounds()+'<div class="feed" id="feed">'+skeletons(homeCards())+'</div><section class="sched-card" id="sched" aria-labelledby="sched-title" hidden></section></div>'
+    $('#main').innerHTML='<h1 class="sr-only">땡이네 뉴스</h1><div class="home-layout"><div class="home-feed">'+rounds()+'<div class="wx-top" id="wx-top">'+skeletons(['weather'])+'</div><div class="feed" id="feed">'+skeletons(homeCards().filter(c=>c!=='weather'))+'</div><section class="sched-card" id="sched" aria-labelledby="sched-title" hidden></section></div>'
       +'<aside class="home-rail"><section class="home-cal" id="home-archive" aria-label="지난 호 달력"><div class="cal-head"><h2 id="cal-title"></h2><div class="cal-nav"><button id="cal-prev" type="button" aria-label="이전 달">'+svg('back')+'</button><button id="cal-next" type="button" aria-label="다음 달">'+svg('back','flip')+'</button></div></div><div class="cal-grid" id="cal-grid"></div><details class="archive-all"><summary>지난 호 전체 보기</summary><ul class="archive-list" id="archive-list"></ul></details><button class="text-button" id="close-calendar" type="button">달력 닫기</button></section>'
       +'<section class="flow-card" aria-labelledby="flow-title"><h2 id="flow-title">오늘의 흐름</h2><div id="flow-list"><p class="flow-wait">불러오는 중…</p></div></section></aside></div>';
     $('#cal-prev').addEventListener('click',()=>{view=new Date(Date.UTC(view.getUTCFullYear(),view.getUTCMonth()-1,1,12));renderCalendar();});
@@ -244,7 +285,7 @@
     selected=date||'';if(date)view=new Date(date.slice(0,7)+'-01T12:00:00Z');if(label)label.textContent=shortDate(date||C.kstDate());
     if(push){const url=new URL(location.href);if(date)url.searchParams.set('date',date);else url.searchParams.delete('date');history.pushState({},'',url);}
     const CARDS=homeCards();
-    feed.innerHTML=skeletons(CARDS);
+    feed.innerHTML=skeletons(CARDS.filter(c=>c!=='weather'));{const top=$('#wx-top');if(top)top.innerHTML=skeletons(['weather']);}
     {const sb=$('#sched');if(sb){sb.hidden=true;sb.innerHTML='';}} // [GPT] 느린 연결에서 이전 날짜 일정이 남지 않게
     renderCalendar();renderArchiveList();
     const results={};
@@ -254,13 +295,13 @@
       else{const dates=await dateIndex(cat);dates.forEach(d=>homeDates.add(d));result=await latest(cat,dates);}
       if(id!==homeId)return;
       results[cat]=result;if(result)homeDates.add(result.date);
-      const slot=$('#card-'+cat);if(slot)slot.outerHTML=cat==='weather'?weatherCard(result,date):card(cat,result,date,cat==='financial');
+      const slot=$('#card-'+cat);if(slot)slot.outerHTML=cat==='weather'?weatherCard(result,date)+outfitCard(result):card(cat,result,date,cat==='financial');
       // [GPT] 최신 호 보기인데 오늘 것이 아직 없으면 '지난 정보' 표시
-      if(!date&&result&&result.date<C.kstDate()){const top=$('#feed [data-category="'+cat+'"] .card-top');if(top)top.insertAdjacentHTML('beforeend',staleTag(result.date));}
+      if(!date&&result&&result.date<C.kstDate()){const top=$('.home-feed [data-category="'+cat+'"] .card-top');if(top)top.insertAdjacentHTML('beforeend',staleTag(result.date));}
     }));
     if(id!==homeId)return;
     if(!date){const days=Object.values(results).filter(Boolean).map(r=>r.date).sort();selected=days[days.length-1]||'';if(selected){view=new Date(selected.slice(0,7)+'-01T12:00:00Z');if(label)label.textContent=shortDate(selected);}}
-    flow(results);balance(CARDS.length);schedules(results);syncHomeDates();
+    flow(results);balance(CARDS.filter(c=>c!=='weather').length);schedules(results);syncHomeDates();
     // [M7] 아무 분야도 없는 날짜(?date=로 연 경우): 카드 6장의 '없습니다' 대신 안내 하나 + 최신 호·다시 시도 버튼
     if(Object.values(results).some(Boolean))publishReadingDate(selected);
     if(date&&!Object.values(results).some(Boolean)){
@@ -322,20 +363,20 @@
     return known||null;
   }
   function closeCalendar(){const el=$('#archive-picker');if(el.open){el.open=false;el.querySelector('summary').focus();}}
-  function story(text){if(!text)return '';const split=text.search(/^####\s/m);let main=text,more='';if(split>=0){main=text.slice(0,split);more=text.slice(split);}return '<section class="story" id="todays-story"><div class="kicker">오늘의 흐름 · THE BIG PICTURE</div><div class="prose">'+C.markdown(main)+'</div>'+(more?'<details class="story-more"><summary>배경과 해석 더 읽기</summary><div class="prose">'+C.markdown(more)+'</div></details>':'')+'</section>';}
+  function story(text){if(!text)return '';const split=text.search(/^####\s/m);let main=text,more='';if(split>=0){main=text.slice(0,split);more=text.slice(split);}return '<section class="story" id="todays-story"><div class="kicker">오늘의 흐름</div><div class="prose">'+C.markdown(main)+'</div>'+(more?'<details class="story-more"><summary>배경과 해석 더 읽기</summary><div class="prose">'+C.markdown(more)+'</div></details>':'')+'</section>';}
   function render(result){
-    const data=C.parse(result.md),wx=page==='weather',sections=visible(page,data.sections).filter(s=>(!wx||s.key!=='WEATHER')&&(s.items.length||s.intro.trim()));
+    const data=C.parse(result.md),wx=page==='weather',sections=visible(page,data.sections).filter(s=>(!wx||(s.key!=='WEATHER'&&s.key!=='OUTFIT'))&&(s.items.length||s.intro.trim()));
     const total=sections.reduce((n,s)=>n+s.items.length,0);
     let html=(result.cached?'<p class="offline-note" role="status">연결을 확인할 수 없어 저장해 둔 브리핑을 표시합니다.</p>':'');
     if(data.date && data.date!==result.date)html+='<p class="offline-note">선택한 발행일 '+C.esc(result.date)+' · 원문 표기일 '+C.esc(data.date)+'</p>';
-    if(wx){const w=wxData(result.md);html+=w?weatherView(w,result.date):'<section class="empty"><h2>날씨 데이터가 없습니다</h2><p>이 날짜 파일에 weather 블록이 없습니다.</p></section>';if(data.story)html+='<section class="wx-note prose">'+C.markdown(data.story)+'</section>';}
+    if(wx){const w=wxData(result.md),of=outfitData(result.md);html+=w?weatherView(w,result.date)+(of?'<section class="of-card of-page" aria-label="오늘 코디">'+outfitBody(of,true)+'</section>':''):'<section class="empty"><h2>날씨 데이터가 없습니다</h2><p>이 날짜 파일에 weather 블록이 없습니다.</p></section>';if(data.story)html+='<section class="wx-note prose" id="todays-story">'+C.markdown(data.story)+'</section>';}
     else html+=story(data.story);
     if(data.preamble)html+='<div class="source-note prose">'+C.markdown(data.preamble)+'</div>';
     if(!wx||sections.length)html+='<div class="reading-tools"><span>'+total+'개 이슈 · '+C.sourceCount(result.md)+'개 출처 도메인</span><button class="text-button" id="expand-all" aria-expanded="false">모두 펼치기</button></div>';
     // '한눈에 보는 이슈' overview removed (1103): sections render directly below.
-    html+=sections.map((section,index)=>'<section class="category" id="section-'+index+'"><header class="category-header"><span class="number">'+String(index+1).padStart(2,'0')+'</span><h2>'+C.esc(C.sectionLabel(page,section.key))+'</h2><span class="count">'+section.items.length+' ISSUES</span></header>'+(section.intro.trim()?'<div class="prose">'+C.markdown(section.intro)+'</div>':'')+section.items.map((item,i)=>'<details class="article" id="item-'+index+'-'+i+'"><summary><div class="article-heading"><h3>'+C.inline(item.headline)+'</h3>'+(item.summary.trim()?'<div class="article-summary">'+C.markdown(item.summary)+'</div>':'')+'</div><span class="toggle" aria-hidden="true">+</span></summary><div class="article-body">'+item.blocks.map(block=>{
+    html+=sections.map((section,index)=>'<section class="category" id="section-'+index+'"><header class="category-header"><span class="number">'+String(index+1).padStart(2,'0')+'</span><h2>'+C.esc(C.sectionLabel(page,section.key))+'</h2><span class="count">'+section.items.length+'건</span></header>'+(section.intro.trim()?'<div class="prose">'+C.markdown(section.intro)+'</div>':'')+section.items.map((item,i)=>'<details class="article" id="item-'+index+'-'+i+'"><summary><div class="article-heading"><h3>'+C.inline(item.headline)+'</h3>'+(item.summary.trim()?'<div class="article-summary">'+C.markdown(item.summary)+'</div>':'')+'</div><span class="toggle" aria-hidden="true">+</span></summary><div class="article-body">'+item.blocks.map(block=>{
       const title=blockLabels[block.title.toLowerCase()]||block.title;
-      const cls=/결과|result/i.test(title)?' results':/주의|한계|limitation/i.test(title)?' caution':/출처|source/i.test(title)?' sources':'';
+      const cls=/^나에게|for me/i.test(title)?' mine':/결과|result/i.test(title)?' results':/주의|한계|limitation/i.test(title)?' caution':/출처|source/i.test(title)?' sources':'';
       return '<section class="block'+cls+'"><h4>'+C.esc(title)+'</h4><div class="prose">'+C.markdown(block.body)+'</div></section>';
     }).join('')+(item.blocks.length?'':'<p class="source-note">원문에 추가 세부 항목이 없습니다.</p>')+'</div></details>').join('')+'</section>').join('');
     const sched=schedOf(data);if(sched.length)html+='<section class="sched-card sched-page" aria-label="오늘의 일정"><h2>오늘의 일정 <span>한국 시간</span></h2>'+schedList(sched)+'</section>';

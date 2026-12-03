@@ -176,5 +176,567 @@
         "covered": true
       }
     ]
+  },
+  "episodes": {
+    "2026-11-27": {
+      "date": "2026-11-27",
+      "title": "땡이네 뉴스 · 2026-11-27",
+      "audio": "assets/weekly-audio-v1.5/2026-11-27-news-v1.5.mp3",
+      "durationSec": 180.44,
+      "chapters": [
+        {
+          "start": 0.0,
+          "title": "부산 낮 20도, 김해는 아침 7도",
+          "cat": "weather",
+          "group": "weather",
+          "label": "웨더",
+          "id": "item-0-0"
+        },
+        {
+          "start": 14.38,
+          "title": "한국은행, 기준금리 3.00%에서 3.25%로",
+          "cat": "financial",
+          "group": "financial",
+          "label": "파이낸셜",
+          "id": "item-0-0"
+        },
+        {
+          "start": 40.58,
+          "title": "식단 점수가 높은 사람에게서 뇌전증 발생이 적었다",
+          "cat": "health",
+          "group": "health",
+          "label": "헬스",
+          "id": "item-0-0"
+        },
+        {
+          "start": 68.6,
+          "title": "부산에서 열리는 12월 주류·와인박람회",
+          "cat": "liquor",
+          "group": "liquor",
+          "label": "리쿼",
+          "id": "item-0-0"
+        },
+        {
+          "start": 78.92,
+          "title": "딥엘, 한국어 포함 실시간 회의 통역 모델 공개",
+          "cat": "tech",
+          "group": "tech",
+          "label": "테크",
+          "id": "item-0-0"
+        },
+        {
+          "start": 103.41,
+          "title": "12월 수가 개정, 관상동맥 내 쇄석술 급여 신설",
+          "cat": "medpolicy",
+          "group": "medpolicy",
+          "label": "의료 정책",
+          "id": "item-0-0"
+        },
+        {
+          "start": 127.65,
+          "title": "부산 아파트 매매가격지수, 한 주 전보다 0.02% 하락",
+          "cat": "realestate",
+          "group": "realestate",
+          "label": "부동산",
+          "id": "item-0-0"
+        },
+        {
+          "start": 142.44,
+          "title": "구자욱, 우승 행사 불참 두고 이적 관측에 선 그어",
+          "cat": "sports",
+          "group": "sports",
+          "label": "스포츠",
+          "id": "item-0-0"
+        },
+        {
+          "start": 166.95,
+          "title": "영유아 사교육 토론회, 기준을 아이의 발달 속도에",
+          "cat": "parenting",
+          "group": "parenting",
+          "label": "육아",
+          "id": "item-0-0"
+        }
+      ]
+    },
+    "2026-11-28": {
+      "date": "2026-11-28",
+      "title": "땡이네 뉴스 · 2026-11-28",
+      "audio": "assets/weekly-audio-v1.5/2026-11-28-news-v1.5.mp3",
+      "durationSec": 199.96,
+      "chapters": [
+        {
+          "start": 0.0,
+          "title": "부산은 맑고 낮 14도, 경남 내륙은 비·눈",
+          "cat": "weather",
+          "group": "weather",
+          "label": "웨더",
+          "id": "item-0-0"
+        },
+        {
+          "start": 23.42,
+          "title": "원·달러 1,337.9원, 국내 주식 반등과 함께 하락",
+          "cat": "financial",
+          "group": "financial",
+          "label": "파이낸셜",
+          "id": "item-0-0"
+        },
+        {
+          "start": 47.65,
+          "title": "아이의 화면 시간, 금요일부터 늘었다",
+          "cat": "health",
+          "group": "health",
+          "label": "헬스",
+          "id": "item-0-0"
+        },
+        {
+          "start": 71.68,
+          "title": "올해 세계 와인 생산, 첫 추정치는 2억2,500만 헥토리터",
+          "cat": "liquor",
+          "group": "liquor",
+          "label": "리쿼",
+          "id": "item-0-0"
+        },
+        {
+          "start": 93.41,
+          "title": "엔비디아, 동남아 4개국행 서버 출하 보류 요청 보도",
+          "cat": "tech",
+          "group": "tech",
+          "label": "테크",
+          "id": "item-0-0"
+        },
+        {
+          "start": 115.18,
+          "title": "12월 1일, 티오프로닌 경구제 급여 기준 신설",
+          "cat": "medpolicy",
+          "group": "medpolicy",
+          "label": "의료 정책",
+          "id": "item-0-0"
+        },
+        {
+          "start": 139.9,
+          "title": "해운대 반여4구역 재건축, 일반분양 259가구 예고",
+          "cat": "realestate",
+          "group": "realestate",
+          "label": "부동산",
+          "id": "item-0-0"
+        },
+        {
+          "start": 161.86,
+          "title": "오전 11시 30분, 레이커스가 샌안토니오 원정",
+          "cat": "sports",
+          "group": "sports",
+          "label": "스포츠",
+          "id": "item-0-0"
+        },
+        {
+          "start": 177.21,
+          "title": "금요일 부산 학교 150곳에서 급식 운영 변경",
+          "cat": "parenting",
+          "group": "parenting",
+          "label": "육아",
+          "id": "item-0-0"
+        }
+      ]
+    },
+    "2026-11-29": {
+      "date": "2026-11-29",
+      "title": "땡이네 뉴스 · 2026-11-29",
+      "audio": "assets/weekly-audio-v1.5/2026-11-29-news-v1.5.mp3",
+      "durationSec": 214.14,
+      "chapters": [
+        {
+          "start": 0.0,
+          "title": "오전 5시 부산 4.3도, 한낮에도 11도",
+          "cat": "weather",
+          "group": "weather",
+          "label": "웨더",
+          "id": "item-0-0"
+        },
+        {
+          "start": 20.01,
+          "title": "5대 금융, 증안펀드 출자 약정 확대 검토",
+          "cat": "financial",
+          "group": "financial",
+          "label": "파이낸셜",
+          "id": "item-0-0"
+        },
+        {
+          "start": 47.05,
+          "title": "아이 여덟 살 때의 체지방과 아버지 식단을 함께 본 연구",
+          "cat": "health",
+          "group": "health",
+          "label": "헬스",
+          "id": "item-0-0"
+        },
+        {
+          "start": 72.13,
+          "title": "스카치위스키 병에 적힌 ‘12년’, 어느 원액의 나이일까",
+          "cat": "liquor",
+          "group": "liquor",
+          "label": "리쿼",
+          "id": "item-0-0"
+        },
+        {
+          "start": 93.05,
+          "title": "구글 워크스페이스, AI 에이전트 접속 경로를 바꾼다",
+          "cat": "tech",
+          "group": "tech",
+          "label": "테크",
+          "id": "item-0-0"
+        },
+        {
+          "start": 117.43,
+          "title": "혈액투석 적정성 평가, 이번 주기는 칼슘과 인을 따로 본다",
+          "cat": "medpolicy",
+          "group": "medpolicy",
+          "label": "의료 정책",
+          "id": "item-0-0"
+        },
+        {
+          "start": 141.94,
+          "title": "12월 부산 입주 예정 3,686가구, 남구에 가장 큰 단지",
+          "cat": "realestate",
+          "group": "realestate",
+          "label": "부동산",
+          "id": "item-0-0"
+        },
+        {
+          "start": 168.07,
+          "title": "오늘 오후 2시, 삼성 우승 퍼레이드가 반월당을 출발",
+          "cat": "sports",
+          "group": "sports",
+          "label": "스포츠",
+          "id": "item-0-0"
+        },
+        {
+          "start": 192.05,
+          "title": "독감 의심환자 5주째 증가, 7~12세에서 가장 많아",
+          "cat": "parenting",
+          "group": "parenting",
+          "label": "육아",
+          "id": "item-0-0"
+        }
+      ]
+    },
+    "2026-11-30": {
+      "date": "2026-11-30",
+      "title": "땡이네 뉴스 · 2026-11-30",
+      "audio": "assets/weekly-audio-v1.5/2026-11-30-news-v1.5.mp3",
+      "durationSec": 216.533,
+      "chapters": [
+        {
+          "start": 0.0,
+          "title": "부산은 맑고 출근길 8도, 낮에는 19도",
+          "cat": "weather",
+          "group": "weather",
+          "label": "웨더",
+          "id": "item-0-0"
+        },
+        {
+          "start": 19.64,
+          "title": "반등 뒤 맞는 두 일정, 엔비디아 의회 증언과 미국 고용보고서",
+          "cat": "financial",
+          "group": "financial",
+          "label": "파이낸셜",
+          "id": "item-0-0"
+        },
+        {
+          "start": 51.147,
+          "title": "혈압을 똑같이 낮춰도, 절대 이득은 환자마다 달랐다",
+          "cat": "health",
+          "group": "health",
+          "label": "헬스",
+          "id": "item-0-0"
+        },
+        {
+          "start": 86.703,
+          "title": "11월 와인 기록 · 올해의 와인은 나파 남쪽 쿰스빌에서",
+          "cat": "liquor",
+          "group": "liquor",
+          "label": "리쿼",
+          "id": "item-0-0"
+        },
+        {
+          "start": 108.683,
+          "title": "대만, 원전 활용을 묻는 국민투표 가결",
+          "cat": "tech",
+          "group": "tech",
+          "label": "테크",
+          "id": "item-0-0"
+        },
+        {
+          "start": 132.393,
+          "title": "내년 1월 7개 질병군 포괄수가 개편",
+          "cat": "medpolicy",
+          "group": "medpolicy",
+          "label": "의료 정책",
+          "id": "item-0-0"
+        },
+        {
+          "start": 158.283,
+          "title": "부산 미분양은 석 달째 감소, 다 지은 집은 다시 증가",
+          "cat": "realestate",
+          "group": "realestate",
+          "label": "부동산",
+          "id": "item-0-0"
+        },
+        {
+          "start": 176.503,
+          "title": "삼성 라이온즈, 우승 버스 타고 대구 도심으로",
+          "cat": "sports",
+          "group": "sports",
+          "label": "스포츠",
+          "id": "item-0-0"
+        },
+        {
+          "start": 195.363,
+          "title": "임신부 접종으로 신생아를 보호하는 RSV 백신 국내 출시",
+          "cat": "parenting",
+          "group": "parenting",
+          "label": "육아",
+          "id": "item-0-0"
+        }
+      ]
+    },
+    "2026-12-01": {
+      "date": "2026-12-01",
+      "title": "땡이네 뉴스 · 2026-12-01",
+      "audio": "assets/weekly-audio-v1.5/2026-12-01-news-v1.5.mp3",
+      "durationSec": 191.477,
+      "chapters": [
+        {
+          "start": 0.0,
+          "title": "부산 낮 20도, 맑은 화요일",
+          "cat": "weather",
+          "group": "weather",
+          "label": "웨더",
+          "id": "item-0-0"
+        },
+        {
+          "start": 14.73,
+          "title": "10월 생산·소비·설비투자가 함께 줄었다",
+          "cat": "financial",
+          "group": "financial",
+          "label": "파이낸셜",
+          "id": "item-0-0"
+        },
+        {
+          "start": 45.52,
+          "title": "편두통 예방 운동에 근육 이완을 더하면",
+          "cat": "health",
+          "group": "health",
+          "label": "헬스",
+          "id": "item-0-0"
+        },
+        {
+          "start": 75.237,
+          "title": "칠레 두 산지의 카베르네를 한 병에",
+          "cat": "liquor",
+          "group": "liquor",
+          "label": "리쿼",
+          "id": "item-0-0"
+        },
+        {
+          "start": 89.617,
+          "title": "시리 AI가 뉴스에 답할 때 언론사 원문을 연결한다",
+          "cat": "tech",
+          "group": "tech",
+          "label": "테크",
+          "id": "item-0-0"
+        },
+        {
+          "start": 112.097,
+          "title": "12월 1일 시행 건강보험 고시 두 건",
+          "cat": "medpolicy",
+          "group": "medpolicy",
+          "label": "의료 정책",
+          "id": "item-0-0"
+        },
+        {
+          "start": 138.227,
+          "title": "동래구 안락1·명장5구역, 재개발 시공자 선정",
+          "cat": "realestate",
+          "group": "realestate",
+          "label": "부동산",
+          "id": "item-0-0"
+        },
+        {
+          "start": 155.087,
+          "title": "삼성 구자욱, 세 구단과 FA 협상",
+          "cat": "sports",
+          "group": "sports",
+          "label": "스포츠",
+          "id": "item-0-0"
+        },
+        {
+          "start": 166.537,
+          "title": "초등돌봄 신청 창구, 정부24로 통합",
+          "cat": "parenting",
+          "group": "parenting",
+          "label": "육아",
+          "id": "item-0-0"
+        }
+      ]
+    },
+    "2026-12-02": {
+      "date": "2026-12-02",
+      "title": "땡이네 뉴스 · 2026-12-02",
+      "audio": "assets/weekly-audio-v1.5/2026-12-02-news-v1.5.mp3",
+      "durationSec": 168.76,
+      "chapters": [
+        {
+          "start": 0.0,
+          "title": "부산 05시 11도, 우산은 저녁 귀갓길에",
+          "cat": "weather",
+          "group": "weather",
+          "label": "웨더",
+          "id": "item-0-0"
+        },
+        {
+          "start": 14.77,
+          "title": "한국 11월 수출, 지난해 같은 달의 두 배",
+          "cat": "financial",
+          "group": "financial",
+          "label": "파이낸셜",
+          "id": "item-0-0"
+        },
+        {
+          "start": 37.87,
+          "title": "한랭질환 감시 시작, 체감온도는 출발 전에",
+          "cat": "health",
+          "group": "health",
+          "label": "헬스",
+          "id": "item-0-0"
+        },
+        {
+          "start": 58.06,
+          "title": "이달의 병 읽기 · 맥캘란 셰리 오크 18년",
+          "cat": "liquor",
+          "group": "liquor",
+          "label": "리쿼",
+          "id": "item-0-0"
+        },
+        {
+          "start": 73.97,
+          "title": "AWS의 새 추론 칩, 첫 토큰과 다음 토큰을 나눠 보다",
+          "cat": "tech",
+          "group": "tech",
+          "label": "테크",
+          "id": "item-0-0"
+        },
+        {
+          "start": 95.3,
+          "title": "림카토주, 12월부터 건강보험 급여 적용",
+          "cat": "medpolicy",
+          "group": "medpolicy",
+          "label": "의료 정책",
+          "id": "item-0-0"
+        },
+        {
+          "start": 113.93,
+          "title": "10년 고정 주담대 논의, 금리보다 먼저 볼 ‘고정기간’",
+          "cat": "realestate",
+          "group": "realestate",
+          "label": "부동산",
+          "id": "item-0-0"
+        },
+        {
+          "start": 135.08,
+          "title": "돈치치 26점, 레이커스는 휴스턴에 5점 차 패배",
+          "cat": "sports",
+          "group": "sports",
+          "label": "스포츠",
+          "id": "item-0-0"
+        },
+        {
+          "start": 150.75,
+          "title": "교육부, 청소년 디지털 위험을 플랫폼과 논의",
+          "cat": "parenting",
+          "group": "parenting",
+          "label": "육아",
+          "id": "item-0-0"
+        }
+      ]
+    },
+    "2026-12-03": {
+      "date": "2026-12-03",
+      "title": "땡이네 뉴스 · 2026-12-03",
+      "audio": "assets/weekly-audio-v1.5/2026-12-03-news-v1.5.mp3",
+      "durationSec": 203.44,
+      "chapters": [
+        {
+          "start": 0.0,
+          "title": "부산 아침에 가끔 비, 낮부터 차츰 갬",
+          "cat": "weather",
+          "group": "weather",
+          "label": "웨더",
+          "id": "item-0-0"
+        },
+        {
+          "start": 24.25,
+          "title": "11월 물가 2.7% 상승, 신선식품은 7.4% 하락",
+          "cat": "financial",
+          "group": "financial",
+          "label": "파이낸셜",
+          "id": "item-0-0"
+        },
+        {
+          "start": 48.26,
+          "title": "흡연 청소년 65.1%가 두 종류 이상 사용",
+          "cat": "health",
+          "group": "health",
+          "label": "헬스",
+          "id": "item-0-0"
+        },
+        {
+          "start": 69.62,
+          "title": "그린 와인잔과 만난 말보로 소비뇽 블랑",
+          "cat": "liquor",
+          "group": "liquor",
+          "label": "리쿼",
+          "id": "item-0-0"
+        },
+        {
+          "start": 91.43,
+          "title": "구글 딥마인드, 약물에 대한 세포 반응을 예측",
+          "cat": "tech",
+          "group": "tech",
+          "label": "테크",
+          "id": "item-0-0"
+        },
+        {
+          "start": 115.32,
+          "title": "림카토주 급여 후속, 투여 6·12개월에 성과평가",
+          "cat": "medpolicy",
+          "group": "medpolicy",
+          "label": "의료 정책",
+          "id": "item-0-0"
+        },
+        {
+          "start": 134.93,
+          "title": "부산 사상구 주례2-2, 재개발 정비구역 지정",
+          "cat": "realestate",
+          "group": "realestate",
+          "label": "부동산",
+          "id": "item-0-0"
+        },
+        {
+          "start": 158.0,
+          "title": "골든스테이트, 전반 21점 리드 놓치고 4점 차 패배",
+          "cat": "sports",
+          "group": "sports",
+          "label": "스포츠",
+          "id": "item-0-0"
+        },
+        {
+          "start": 179.33,
+          "title": "오늘 오전 10시, 내년 초등학교 취학통지서 온라인 발급",
+          "cat": "parenting",
+          "group": "parenting",
+          "label": "육아",
+          "id": "item-0-0"
+        }
+      ]
+    }
   }
 }

@@ -28,6 +28,11 @@
     if(!closed)return fallback();
     try { const engine=typeof module!=='undefined'&&module.exports?require('./content-visuals.js'):scope.ContentVisuals; return engine&&typeof engine.renderJSON==='function'?engine.renderJSON(raw):fallback(); } catch { return fallback(); }
   }
+  // Article pages and the home page have different base URLs. Bind images
+  // to the directory of this renderer so the same source works on both.
+  const rendererUrl = scope.document?.currentScript?.src;
+  const illustrationDir = rendererUrl ? new URL('illustrations/', rendererUrl).href : 'assets/illustrations/';
+  const localIllustration = /^!\[([^\]\n]+)\]\(assets\/illustrations\/([a-z0-9][a-z0-9_-]*(?:\.[a-z0-9_-]+)*\.(?:webp|png|jpe?g|svg))(?:\s+"([^"\n]+)")?\)$/;
   function markdown(text = '') {
     const lines = text.replace(/\r/g, '').split('\n'); let html = '', paragraph = [];
     const flush = () => { if (paragraph.length) html += '<p>'+inline(paragraph.join(' '))+'</p>'; paragraph=[]; };
@@ -36,6 +41,14 @@
       if (!line.trim()) { flush(); continue; }
       const fence=line.match(/^\s*```([\w-]*)\s*$/);
       if (fence || /^```/.test(line)) { flush(); const code=[]; const visual=fence&&fence[1]==='visual'; while (++i<lines.length && !(visual?/^\s*```\s*$/:/^```/).test(lines[i])) code.push(lines[i]); const raw=code.join('\n'); html += visual?renderVisual(raw,i<lines.length):'<pre><code>'+esc(raw)+'</code></pre>'; continue; }
+      if ((m = line.trim().match(localIllustration))) {
+        flush();
+        const alt = esc(m[1]);
+        const caption = m[3] ? '<figcaption>' + esc(m[3]) + '</figcaption>' : '';
+        html += '<figure class="briefing-plate"><img src="' + esc(illustrationDir + m[2]) +
+          '" alt="' + alt + '" loading="lazy" decoding="async">' + caption + '</figure>';
+        continue;
+      }
       if ((m=line.match(/^(#{1,6})\s+(.+)/))) { flush(); const level=Math.max(3, m[1].length); html+='<h'+level+'>'+inline(m[2])+'</h'+level+'>'; continue; }
       if (/^\s*([-*_])(?:\s*\1){2,}\s*$/.test(line)) { flush(); html+='<hr>'; continue; }
       if (line.trim().startsWith('|') && i+1<lines.length && splitRow(lines[i+1]).every(c=>/^:?-{2,}:?$/.test(c))) {
@@ -101,7 +114,11 @@
     AI:'AI · 모델',AI_TOOLS:'AI 도구',BIGTECH:'빅테크',CHIPS:'반도체 · 칩',DEVICES:'기기 · 플랫폼',SOFTWARE:'소프트웨어',SECURITY:'보안',STARTUPS:'스타트업 · 투자',
     SCHEDULE:'오늘의 일정',WEATHER:'부산 날씨',AIR:'대기질',FORECAST:'예보',
     // 부동산·이사 · 육아·교육 분야 섹션 이름
-    BUSAN:'부산 분양 · 정비',NAMCHEON:'남천 · 수영구',GYEONGNAM:'김해 · 양산',HOUSING:'주택 정책 · 대출',MOVING:'이사 · 입주 준비',SCHOOL:'초등 입학 준비',CARE:'돌봄 · 방과후',CHILDCARE:'영유아 · 보육',EDUCATION:'교육 정책'};
+    BUSAN:'부산 분양 · 정비',NAMCHEON:'남천 · 수영구',GYEONGNAM:'김해 · 양산',HOUSING:'주택 정책 · 대출',MOVING:'이사 · 입주 준비',SCHOOL:'초등 입학 준비',CARE:'돌봄 · 방과후',CHILDCARE:'영유아 · 보육',EDUCATION:'교육 정책',
+    // 패션 · 리쿼 분야 섹션 이름
+    SHOPPING:'세일 · 쇼핑',STYLING:'스타일링',RELEASES:'신상 · 출시',LUXURY:'럭셔리 · 브랜드',WINE:'와인',WHISKY:'위스키',SAKE:'사케',SCORES:'평론가 점수',KNOWLEDGE:'알아두기',OUTFIT:'오늘 코디',
+    // 의료 정책 분야
+    FEES:'수가 · 급여',EVALUATION:'평가 · 심사',POLICY:'정책 · 제도',DRUGS:'약제 · 급여'};
   const categoryLabels={
     financial:{POLICY:'중앙은행 · 경제지표'},
     medical:{POLICY:'정책 · 보험/심사'},

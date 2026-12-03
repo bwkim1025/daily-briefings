@@ -32,12 +32,14 @@ test('the audio panel follows the issue shown on the home page and survives a ma
   const reader = source.slice(source.indexOf('function dateFromPage()'), source.indexOf('function openTarget('));
   const read = (shown, search = '') => vm.runInNewContext(reader + '; dateFromPage()', {
     URLSearchParams, location: { search },
-    document: { title: '땡이네 뉴스', querySelector: () => ({ dataset: { briefingDate: shown } }), getElementById: () => null },
+    document: { title: '땡이네 뉴스', querySelector: () => shown === null ? null : ({ dataset: { briefingDate: shown } }), getElementById: () => null },
   });
   assert.equal(read('2020-06-08'), '2020-06-08');
-  assert.equal(read('', '?date=2020-06-07'), '2020-06-07');
+  assert.equal(read('', '?date=2020-06-07'), null);
+  assert.equal(read(null, '?date=2020-06-07'), '2020-06-07');
   assert.equal(read(''), null);
-  assert.match(source, /document\.addEventListener\('briefing-date-change', run\)/);
+  const dateListener = source.slice(source.indexOf("document.addEventListener('briefing-date-change'"), source.indexOf("window.addEventListener('popstate'"));
+  assert.match(dateListener, /\brun\(\);/);
   const helper = source.slice(source.indexOf('const hashId ='), source.indexOf('const esc ='));
   assert.equal(vm.runInNewContext(helper + '; hashId()', { location: { hash: '#%' } }), '');
   assert.equal((source.match(/decodeURIComponent\(/g) || []).length, 1);
