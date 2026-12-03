@@ -34,6 +34,21 @@ Compare the candidate's DOI/URL identity and concise topic against the small loc
 
 Consult the schema for the precise type-specific fields rather than inventing extra fields. Do not mix incompatible measures or intervals in one chart. If different follow-up periods or denominators make a comparison misleading, explain them in prose or a clearly labeled table instead.
 
+## Choosing a one-picture figure
+
+Pick by what the item is, not by habit. One figure per item; if two fit, take the one that carries the item's main point. If none fits, use the older types or prose.
+
+| The item is… | Use | Not when |
+| --- | --- | --- |
+| Several decisions from one meeting, law or announcement, each with a number | `decision-brief` | there is only one decision (use `before-after` or `key-figures`) |
+| The same price, rate, score or rule before and after a change | `before-after` | the source gives only the new value |
+| A source-defined rule with cut-offs (algorithm, criteria, eligibility), with or without the trial result | `decision-flow` | the "rule" is your own summary of prose |
+| A two-group trial with an event percentage in each group | `trial-summary` | three or more groups, or a continuous outcome (use `paper-glance`, `comparison-bars`) |
+| Numbers that stand alone | `key-figures` | — |
+| Dates in order | `timeline` | — |
+
+A `trial-summary` or `decision-flow` replaces the `research-design` + `event-bars` + `effect-ci` set for that paper; do not show both. Every number still comes from the source: no calculated deltas, no inferred counts.
+
 ## 4. Add the figure with its prose
 
 - Insert an exact `visual` fenced JSON block inside the relevant existing `####` content section. All common fields are required: `version: 1`, `type`, `title`, `description`, `topic`, and `source` with `label`, `url`, `asOf`, `locator`. Use the documented type-specific fields and strict JSON; unknown fields are rejected.
@@ -97,3 +112,13 @@ The examples are placeholders, not commands to run unchanged. The destination mu
 - Identical inputs produce identical index bytes. An unchanged result is left untouched. Do not commit or publish a private working index inadvertently.
 
 To locate likely coverage, inspect `records` for the source identity or topic and use matching `document.path` values as pointers. This does not replace required full-archive screening or relevant/ambiguous reads. Always return to the primary source for evidence. An index entry is only a pointer to earlier authoring work.
+
+## 기사 속 편집 삽화와 사진
+
+뉴스 본문에 저장소 안의 이미지를 넣을 때는 한 줄에 표준 Markdown 이미지 하나를 쓴다. 파일명에는 버전 번호를 붙인다. 지원 형식은 WebP, PNG, JPG/JPEG, SVG이며, 경로와 파일명은 영문 소문자로 쓴다.
+
+```markdown
+![향신료와 과일 케이크 옆의 올로로소, 건포도와 대추야자 옆의 PX](assets/illustrations/sherry-casks-v1.1.webp "두 셰리의 향을 표현한 AI 삽화.")
+```
+
+대체 텍스트는 장면의 의미를, 선택 사항인 따옴표 속 설명은 출처·촬영 또는 생성 여부를 담는다. 사진은 실제 사건과 일치하는지 확인하고 사용 허락과 표시 조건을 기록한다. 수치·정확한 구조를 다루는 그림은 검증한 원문 데이터로 작성한다. 준비한 삽화를 360px, 390px 본문에서 확인한다.

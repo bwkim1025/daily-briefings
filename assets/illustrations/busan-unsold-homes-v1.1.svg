@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 322 254" width="322" height="254" role="img" aria-labelledby="title description">
+<title id="title">부산 미분양 주택, 2026년 9월 말과 10월 말</title>
+<desc id="description">전체 미분양 6,928호에서 6,625호로 4.4% 감소. 그중 준공 후 미분양은 2,455호에서 2,552호로 4.0% 증가. 국토교통부 2026년 10월 주택통계 참고 9, 10 부산 행.</desc>
+<rect width="322" height="254" fill="#f5f2e9"/>
+<g font-family="system-ui, 'Noto Sans CJK KR', sans-serif">
+<text x="12" y="29" font-size="15" font-weight="600" fill="#56594e">부산 · 2026년 9월 말과 10월 말</text>
+<path d="M12 42H309 M12 146H309" stroke="#cac6b8"/>
+<text x="12" y="71" font-size="20" font-weight="700" fill="#282823">전체 미분양</text>
+<text x="308" y="71" text-anchor="end" font-size="17" font-weight="700" fill="#40615d">4.4% 감소</text>
+<text x="13" y="101" font-size="16" fill="#534f49">9월</text>
+<rect x="53" y="92" width="178.15" height="7" rx="2" fill="#a39d91"/>
+<text x="308" y="101" text-anchor="end" font-size="18" font-weight="500" fill="#292a25">6,928호</text>
+<text x="13" y="128" font-size="16" fill="#534f49">10월</text>
+<rect x="53" y="119" width="170.36" height="7" rx="2" fill="#40615d"/>
+<text x="308" y="128" text-anchor="end" font-size="18" font-weight="700" fill="#292a25">6,625호</text>
+<text x="12" y="175" font-size="20" font-weight="700" fill="#282823">그중 준공 후</text>
+<text x="308" y="175" text-anchor="end" font-size="17" font-weight="700" fill="#894e3c">4.0% 증가</text>
+<text x="13" y="205" font-size="16" fill="#534f49">9월</text>
+<rect x="53" y="196" width="63.13" height="7" rx="2" fill="#a39d91"/>
+<text x="308" y="205" text-anchor="end" font-size="18" font-weight="500" fill="#292a25">2,455호</text>
+<text x="13" y="232" font-size="16" fill="#534f49">10월</text>
+<rect x="53" y="223" width="65.62" height="7" rx="2" fill="#894e3c"/>
+<text x="308" y="232" text-anchor="end" font-size="18" font-weight="700" fill="#292a25">2,552호</text>
+</g></svg>

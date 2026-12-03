@@ -7,7 +7,7 @@ The renderer calls no model or external service. It uses fixed HTML/SVG template
 ## Common fields (all required)
 
 - `version`: integer `1`.
-- `type`: `research-design`, `event-bars`, `comparison-bars`, `effect-ci`, or `paper-glance`.
+- `type`: `research-design`, `event-bars`, `comparison-bars`, `effect-ci`, `paper-glance`, `key-figures`, `timeline`, or one of the one-picture types below (`decision-brief`, `before-after`, `decision-flow`, `trial-summary`).
 - `title`: nonempty text, at most 160 characters.
 - `description`: source-grounded explanation and caveat, at most 600 characters. Explain what the reader should notice without inventing a conclusion.
 - `topic`: compact search hint, at most 100 characters. It is not evidence.
@@ -87,3 +87,47 @@ The source-verified example is installed additively in Study's 2026-10-06 briefi
 ## Local development contract
 
 CommonJS: `require('./assets/content-visuals.js')`; browser: `window.ContentVisuals`. Public API: `validate(object)` returns `{ok, errors}`; `renderJSON(string)` returns safe figure/fallback HTML; `fallback(string)` returns escaped text; `MAX_BYTES` and `TYPES` are exported. No dependency installation is required. The Markdown integrations own fence closure and missing-engine fallback. Changing the schema requires matching changes/tests in both copies. Asset query versions and each application's scoped service-worker version must be updated together for a reviewed release.
+
+## Key figures (`key-figures`)
+
+모바일에서 한눈에 볼 큰 숫자 2~6개. 추가 필드: `timeframe`(≤160), `items`: `{label(≤60), value(≤24, 단위 포함 글자), note?(≤80), tone?: up|down|neutral}`.
+값은 원문 숫자를 그대로 옮긴 글자이며 계산·환산하지 않는다. 등락 색(tone)은 오르면 up, 내리면 down.
+
+## Timeline (`timeline`)
+
+날짜가 정해진 일정·경과 2~8단계. 추가 필드: `steps`: `{when(≤24), label(≤100), detail?(≤160), state?: done|today|next}`.
+추적 중인 사안의 다음 일정, 경기 일정, 발표 일정에 쓴다.
+
+## One-picture figures (added 2026-12-03)
+
+Four types that put one story on one figure. Every text field is short on purpose: each line must fit on one row at phone width (about 22 Korean characters), so nothing wraps mid-phrase. Where a field is a `lines` array, each entry is one printed line.
+
+### `decision-brief` — what was decided, with the key number
+
+- `items`: 2–5 `{label ≤28, lines: 1–2 strings ≤36, figure?: {value ≤12, label ≤14}}`.
+- `shift` (optional): `{label ≤60, before: {label ≤14, value 0–100}, after: {label ≤14, value 0–100}}` — one percentage that moves.
+- `steps` (optional): 2–5 `{when ≤10, label ≤24, state?: done|today|next}`.
+
+### `before-after` — the same item before and after
+
+- `changes`: 1–5 `{label ≤32, before ≤12, after ≤12, delta? ≤10}`. Give `delta` only when the source states it; do not calculate one.
+- `rates` (optional): `{label ≤24, unit ≤8, rows: 2–6 {label ≤24, value ≥0, note? ≤30}}` drawn as bars on one shared scale.
+- `notes` (optional): 0–2 strings ≤60.
+
+### `decision-flow` — a rule with cut-offs, then what the study found
+
+- `checks`: `{label ≤40, items: 1–4 strings ≤16}`.
+- `branches`: 2–3 `{label ≤14, condition ≤16, metric ≤16, cut ≤12, result ≤14}`.
+- `otherwise`: `{label ≤16, action ≤20}`.
+- `results` (optional): `{measure ≤60, rows: 2–3 {label ≤16, value 0–100, events?, denominator?}}`. Counts follow the `event-bars` consistency rule.
+- `highlight` (optional): `{label ≤28, value ≤10}`. `conclusion` (optional): 1–2 lines ≤32.
+
+Use only for a rule the source itself defines. Do not turn prose advice into cut-offs.
+
+### `trial-summary` — a two-group trial on one figure
+
+- `kicker` ≤40 (journal · date · design), `question` ≤60, `outcome` ≤20, `unit` exactly `%`.
+- `population`: `{n?, lines: 1–2 strings ≤24, detail? ≤30}`.
+- `arms`: exactly 2 `{label ≤14, detail? ≤12, n?, value 0–100, events?, denominator?}`. The first arm is the intervention. When population and both arm counts are given they must add up.
+- `effect` (optional): `{label ≤20, kind: ratio|difference, estimate, interval: {low, high, level}, unit?, lowerLabel? ≤8, upperLabel? ≤8}`. A difference needs an absolute unit such as `%p`; a ratio takes none.
+- `secondary` (optional): `{label ≤40, lines: 1–3 strings ≤44}`. `conclusion`: 1–2 lines ≤32, no stronger than the authors'.
