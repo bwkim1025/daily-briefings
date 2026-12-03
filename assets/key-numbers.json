@@ -1,163 +1,218 @@
 {
-  "2026-11-27": [
-    {
-      "cat": "financial",
-      "id": "item-0-0",
-      "label": "기준금리",
-      "value": "3.25%",
-      "note": "11월 26일 인상"
-    },
-    {
-      "cat": "health",
-      "id": "item-0-0",
-      "label": "영국 코호트",
-      "value": "107,016명",
-      "note": "식단과 뇌전증 발생"
-    },
-    {
-      "cat": "realestate",
-      "id": "item-0-0",
-      "label": "부산 아파트 매매",
-      "value": "−0.02%",
-      "note": "한 주 전 대비"
-    }
-  ],
-  "2026-11-28": [
-    {
-      "cat": "financial",
-      "id": "item-0-0",
-      "label": "원·달러",
-      "value": "1,337.9원",
-      "note": "금요일 오후 기준"
-    },
-    {
-      "cat": "health",
-      "id": "item-0-0",
-      "label": "주말 화면 시간",
-      "value": "19.9분",
-      "note": "평일보다 긴 시간"
-    },
-    {
-      "cat": "realestate",
-      "id": "item-0-0",
-      "label": "반여4구역",
-      "value": "259가구",
-      "note": "일반분양 예정"
-    }
-  ],
-  "2026-11-29": [
-    {
-      "cat": "financial",
-      "id": "item-0-0",
-      "label": "증안펀드",
-      "value": "10.8조원",
-      "note": "현재 규모"
-    },
-    {
-      "cat": "realestate",
-      "id": "item-0-0",
-      "label": "부산 입주 예정",
-      "value": "3,686가구",
-      "note": "12월 예정 물량"
-    },
-    {
-      "cat": "weather",
-      "id": "item-0-0",
-      "label": "부산 기온",
-      "value": "4.3도",
-      "note": "오전 5시 관측"
-    }
-  ],
-  "2026-11-30": [
-    {
-      "cat": "realestate",
-      "id": "item-0-0",
-      "label": "부산 미분양",
-      "value": "6,625가구",
-      "note": "10월 말 전체"
-    },
-    {
-      "cat": "realestate",
-      "id": "item-0-0",
-      "label": "준공 후 미분양",
-      "value": "2,552가구",
-      "note": "10월 말 부산"
-    },
-    {
-      "cat": "health",
-      "id": "item-0-0",
-      "label": "절대위험 감소",
-      "value": "2.6%p",
-      "note": "기저 위험 최고 10%"
-    }
-  ],
-  "2026-12-01": [
-    {
-      "cat": "financial",
-      "id": "item-0-0",
-      "label": "전산업생산",
-      "value": "−2.1%",
-      "note": "10월 전월 대비"
-    },
-    {
-      "cat": "financial",
-      "id": "item-0-0",
-      "label": "소매판매",
-      "value": "−4.2%",
-      "note": "10월 전월 대비"
-    },
-    {
-      "cat": "financial",
-      "id": "item-0-0",
-      "label": "설비투자",
-      "value": "−0.9%",
-      "note": "10월 전월 대비"
-    }
-  ],
-  "2026-12-02": [
-    {
-      "cat": "financial",
-      "id": "item-0-0",
-      "label": "11월 수출",
-      "value": "1,216.4억 달러",
-      "note": "잠정치"
-    },
-    {
-      "cat": "financial",
-      "id": "item-0-0",
-      "label": "11월 수입",
-      "value": "730.3억 달러",
-      "note": "잠정치"
-    },
-    {
-      "cat": "financial",
-      "id": "item-0-0",
-      "label": "무역수지",
-      "value": "486.1억 달러",
-      "note": "잠정 흑자"
-    }
-  ],
-  "2026-12-03": [
-    {
-      "cat": "financial",
-      "id": "item-0-0",
-      "label": "소비자물가",
-      "value": "+2.7%",
-      "note": "전년 동월 대비"
-    },
-    {
-      "cat": "financial",
-      "id": "item-0-0",
-      "label": "신선식품",
-      "value": "−7.4%",
-      "note": "전년 동월 대비"
-    },
-    {
-      "cat": "health",
-      "id": "item-0-0",
-      "label": "두 종류 이상 사용",
-      "value": "65.1%",
-      "note": "담배제품 현재 사용자 중"
-    }
-  ]
+ "2026-11-27": [
+  {
+   "label": "기준금리",
+   "value": "3.25%",
+   "note": "0.25%p 인상 · 찬성 5, 동결 2",
+   "tone": "up",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "내년 성장률 전망",
+   "value": "4.1%",
+   "note": "8월 전망은 2.9%",
+   "tone": "up",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "원·달러",
+   "value": "1,342.7원",
+   "note": "0.5원 하락 · 장중 저점 1,339.3원",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "변동형 주담대 상단",
+   "value": "6.51%",
+   "note": "5대 은행 · 하단 4.51%",
+   "cat": "realestate",
+   "id": "todays-story"
+  }
+ ],
+ "2026-11-28": [
+  {
+   "label": "국고채 3년",
+   "value": "3.685%",
+   "note": "하루 0.063%p 상승",
+   "tone": "up",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "원·달러",
+   "value": "1,337.9원",
+   "note": "4.8원 하락 · 일주일 만에 1,340원 아래",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "필라델피아 반도체",
+   "value": "+4.69%",
+   "note": "27일 단축장 9,186.71",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "도쿄 근원물가",
+   "value": "2.9%",
+   "note": "16개월 만에 최고",
+   "cat": "financial",
+   "id": "item-1-0"
+  }
+ ],
+ "2026-11-29": [
+  {
+   "label": "증안펀드 검토안",
+   "value": "20조 원대",
+   "note": "지금은 10조 7,600억 원",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "필라델피아 반도체",
+   "value": "+4.69%",
+   "note": "27일 단축장 9,186.71",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "블랙프라이데이 온라인",
+   "value": "+11.1%",
+   "note": "131억 달러 · 사상 최대",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-1-0"
+  },
+  {
+   "label": "부산 아침 체감",
+   "value": "−2.4도",
+   "note": "낮에도 9도 아래",
+   "cat": "weather",
+   "id": "todays-story"
+  }
+ ],
+ "2026-11-30": [
+  {
+   "label": "나스닥100 한 주",
+   "value": "+6.78%",
+   "note": "11월 20일 → 27일 종가",
+   "tone": "up",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "원·달러",
+   "value": "1,337.9원",
+   "note": "이번 주 예상 1,320~1,350원",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "11월 수출 전망",
+   "value": "+96.8%",
+   "note": "로이터 조사 · 12월 1일 발표",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-1-0"
+  }
+ ],
+ "2026-12-01": [
+  {
+   "label": "10월 소매판매",
+   "value": "−4.2%",
+   "note": "6년 3개월 만에 최대 감소",
+   "tone": "down",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "투석 환자 본인부담",
+   "value": "7%",
+   "note": "10%에서 인하 · 오늘 진료분부터",
+   "cat": "medpolicy",
+   "id": "todays-story"
+  },
+  {
+   "label": "원·달러",
+   "value": "1,324.8원",
+   "note": "13.1원 하락 · 월말 달러 매도",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "필라델피아 반도체",
+   "value": "+2.74%",
+   "note": "30일 종가 9,438.71",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-0-0"
+  }
+ ],
+ "2026-12-02": [
+  {
+   "label": "11월 수출",
+   "value": "+100.2%",
+   "note": "1,216억 달러 · 월간 최대",
+   "tone": "up",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "필라델피아 반도체",
+   "value": "+4.71%",
+   "note": "1일 종가 9,883.19",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "미국 10년물 금리",
+   "value": "5.06%",
+   "note": "ISM 55.4 · 구인 774만 건",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "원·달러",
+   "value": "1,326.1원",
+   "note": "원·엔 829원대 · 19년 만에 최저",
+   "cat": "financial",
+   "id": "item-1-0"
+  }
+ ],
+ "2026-12-03": [
+  {
+   "label": "필라델피아 반도체",
+   "value": "−2.59%",
+   "note": "2일 종가 9,626.80",
+   "tone": "down",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "11월 소비자물가",
+   "value": "2.7%",
+   "note": "근원 2.9% · 석 달째 2%대",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "연준 0.25%p 인상",
+   "value": "91.5%",
+   "note": "CME 페드워치 · 9일 결정",
+   "cat": "financial",
+   "id": "item-0-1"
+  },
+  {
+   "label": "부산 낮 기온",
+   "value": "20도",
+   "note": "낮까지 비 5~10mm",
+   "cat": "weather",
+   "id": "todays-story"
+  }
+ ]
 }
