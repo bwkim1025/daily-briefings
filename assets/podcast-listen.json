@@ -1,742 +1,1710 @@
 {
-  "kind": "news",
-  "labelPrefix": "뉴스",
-  "listenBase": "https://ddang-podcast.bwkim1025.workers.dev/listen",
-  "episode": {
-    "date": "2026-11-16",
-    "title": "땡이네 뉴스 — 2026년 11월 16일",
-    "audio": "https://ddang-podcast.bwkim1025.workers.dev/listen/news/2026-11-16.mp3",
-    "items": [
-      {
-        "n": "날씨 1",
-        "cat": "weather",
-        "id": "todays-story",
-        "title": "부산 아침 11도, 낮 18도 — 우산 챙기기",
-        "covered": true
-      },
-      {
-        "n": "날씨 2",
-        "cat": "weather",
-        "id": "item-0-0",
-        "title": "서울·대구 오늘 예보",
-        "covered": false
-      },
-      {
-        "n": "국제 1",
-        "cat": "international",
-        "id": "todays-story",
-        "title": "남중국해 행동규범 문안 약 80% 잠정 합의",
-        "covered": true
-      },
-      {
-        "n": "국제 2",
-        "cat": "international",
-        "id": "item-0-0",
-        "title": "미국 항공 차질 사흘째",
-        "covered": true
-      },
-      {
-        "n": "국제 3",
-        "cat": "international",
-        "id": "item-1-0",
-        "title": "19일 미·중·러 3자 회담, 크렘린 확인",
-        "covered": true
-      },
-      {
-        "n": "국제 4",
-        "cat": "international",
-        "id": "item-2-0",
-        "title": "트럼프의 대이란 제재 관망",
-        "covered": false
-      },
-      {
-        "n": "국제 5",
-        "cat": "international",
-        "id": "item-3-0",
-        "title": "EU 협상팀, 아직 러시아에 연락 없어",
-        "covered": false
-      },
-      {
-        "n": "경제 1",
-        "cat": "financial",
-        "id": "todays-story",
-        "title": "호르무즈 유조선 기뢰 주장과 유가",
-        "covered": true
-      },
-      {
-        "n": "경제 2",
-        "cat": "financial",
-        "id": "item-0-0",
-        "title": "이번 주 원·달러 예상 범위",
-        "covered": true
-      },
-      {
-        "n": "경제 3",
-        "cat": "financial",
-        "id": "item-1-0",
-        "title": "젠슨 황 엔비디아 CEO 복귀 논의",
-        "covered": false
-      },
-      {
-        "n": "경제 4",
-        "cat": "financial",
-        "id": "item-2-0",
-        "title": "워시 연준 의장 회의와 국회 예산 심사",
-        "covered": false
-      },
-      {
-        "n": "건강 2",
-        "cat": "health",
-        "id": "item-0-0",
-        "title": "채식 식단과 혈압 메타분석",
-        "covered": true
-      },
-      {
-        "n": "건강 3",
-        "cat": "health",
-        "id": "item-1-0",
-        "title": "디지털 불면증 치료 메타분석",
-        "covered": true
-      },
-      {
-        "n": "건강 4",
-        "cat": "health",
-        "id": "item-2-0",
-        "title": "만 1세 어린이집 입소와 문제 행동",
-        "covered": true
-      },
-      {
-        "n": "건강 5",
-        "cat": "health",
-        "id": "item-3-0",
-        "title": "생활 습관 점수와 뇌졸중·심근경색",
-        "covered": true
-      },
-      {
-        "n": "기술 1",
-        "cat": "tech",
-        "id": "todays-story",
-        "title": "엔비디아 GPU 26만 장 공급 계획 유지",
-        "covered": true
-      },
-      {
-        "n": "기술 2",
-        "cat": "tech",
-        "id": "item-0-0",
-        "title": "메이퇀 LongCat-2.5 가중치 공개",
-        "covered": true
-      },
-      {
-        "n": "기술 3",
-        "cat": "tech",
-        "id": "item-0-1",
-        "title": "블랜드 Tofu-1 음성 모델",
-        "covered": false
-      },
-      {
-        "n": "기술 4",
-        "cat": "tech",
-        "id": "item-1-0",
-        "title": "삼성·SK하이닉스 고객 다변화",
-        "covered": true
-      },
-      {
-        "n": "기술 5",
-        "cat": "tech",
-        "id": "item-2-0",
-        "title": "워시 의장, 초지능과 일자리 회의",
-        "covered": false
-      },
-      {
-        "n": "스포츠 1",
-        "cat": "sports",
-        "id": "todays-story",
-        "title": "최혜진, LPGA 디 안니카 단독 2위",
-        "covered": true
-      },
-      {
-        "n": "스포츠 2",
-        "cat": "sports",
-        "id": "item-0-0",
-        "title": "클리블랜드, 프록터 첫 트리플더블",
-        "covered": true
-      },
-      {
-        "n": "스포츠 3",
-        "cat": "sports",
-        "id": "item-0-1",
-        "title": "필라델피아, 인디애나에 승리",
-        "covered": true
-      },
-      {
-        "n": "스포츠 4",
-        "cat": "sports",
-        "id": "item-1-0",
-        "title": "KBO FA 승인 공시 — 구자욱·원태인",
-        "covered": true
-      }
-    ]
-  },
-  "episodes": {
-    "2026-11-27": {
-      "date": "2026-11-27",
-      "title": "땡이네 뉴스 · 2026-11-27",
-      "audio": "assets/weekly-audio-v1.5/2026-11-27-news-v1.5.mp3",
-      "durationSec": 180.44,
-      "chapters": [
-        {
-          "start": 0.0,
-          "title": "부산 낮 20도, 김해는 아침 7도",
-          "cat": "weather",
-          "group": "weather",
-          "label": "웨더",
-          "id": "item-0-0"
-        },
-        {
-          "start": 14.38,
-          "title": "한국은행, 기준금리 3.00%에서 3.25%로",
-          "cat": "financial",
-          "group": "financial",
-          "label": "파이낸셜",
-          "id": "item-0-0"
-        },
-        {
-          "start": 40.58,
-          "title": "식단 점수가 높은 사람에게서 뇌전증 발생이 적었다",
-          "cat": "health",
-          "group": "health",
-          "label": "헬스",
-          "id": "item-0-0"
-        },
-        {
-          "start": 68.6,
-          "title": "부산에서 열리는 12월 주류·와인박람회",
-          "cat": "liquor",
-          "group": "liquor",
-          "label": "리쿼",
-          "id": "item-0-0"
-        },
-        {
-          "start": 78.92,
-          "title": "딥엘, 한국어 포함 실시간 회의 통역 모델 공개",
-          "cat": "tech",
-          "group": "tech",
-          "label": "테크",
-          "id": "item-0-0"
-        },
-        {
-          "start": 103.41,
-          "title": "12월 수가 개정, 관상동맥 내 쇄석술 급여 신설",
-          "cat": "medpolicy",
-          "group": "medpolicy",
-          "label": "의료 정책",
-          "id": "item-0-0"
-        },
-        {
-          "start": 127.65,
-          "title": "부산 아파트 매매가격지수, 한 주 전보다 0.02% 하락",
-          "cat": "realestate",
-          "group": "realestate",
-          "label": "부동산",
-          "id": "item-0-0"
-        },
-        {
-          "start": 142.44,
-          "title": "구자욱, 우승 행사 불참 두고 이적 관측에 선 그어",
-          "cat": "sports",
-          "group": "sports",
-          "label": "스포츠",
-          "id": "item-0-0"
-        },
-        {
-          "start": 166.95,
-          "title": "영유아 사교육 토론회, 기준을 아이의 발달 속도에",
-          "cat": "parenting",
-          "group": "parenting",
-          "label": "육아",
-          "id": "item-0-0"
-        }
-      ]
+ "kind": "news",
+ "labelPrefix": "뉴스",
+ "listenBase": "https://ddang-podcast.bwkim1025.workers.dev/listen",
+ "episode": {
+  "date": "2026-11-16",
+  "title": "땡이네 뉴스 — 2026년 11월 16일",
+  "audio": "https://ddang-podcast.bwkim1025.workers.dev/listen/news/2026-11-16.mp3",
+  "items": [
+   {
+    "n": "날씨 1",
+    "cat": "weather",
+    "id": "todays-story",
+    "title": "부산 아침 11도, 낮 18도 — 우산 챙기기",
+    "covered": true
+   },
+   {
+    "n": "날씨 2",
+    "cat": "weather",
+    "id": "item-0-0",
+    "title": "서울·대구 오늘 예보",
+    "covered": false
+   },
+   {
+    "n": "국제 1",
+    "cat": "international",
+    "id": "todays-story",
+    "title": "남중국해 행동규범 문안 약 80% 잠정 합의",
+    "covered": true
+   },
+   {
+    "n": "국제 2",
+    "cat": "international",
+    "id": "item-0-0",
+    "title": "미국 항공 차질 사흘째",
+    "covered": true
+   },
+   {
+    "n": "국제 3",
+    "cat": "international",
+    "id": "item-1-0",
+    "title": "19일 미·중·러 3자 회담, 크렘린 확인",
+    "covered": true
+   },
+   {
+    "n": "국제 4",
+    "cat": "international",
+    "id": "item-2-0",
+    "title": "트럼프의 대이란 제재 관망",
+    "covered": false
+   },
+   {
+    "n": "국제 5",
+    "cat": "international",
+    "id": "item-3-0",
+    "title": "EU 협상팀, 아직 러시아에 연락 없어",
+    "covered": false
+   },
+   {
+    "n": "경제 1",
+    "cat": "financial",
+    "id": "todays-story",
+    "title": "호르무즈 유조선 기뢰 주장과 유가",
+    "covered": true
+   },
+   {
+    "n": "경제 2",
+    "cat": "financial",
+    "id": "item-0-0",
+    "title": "이번 주 원·달러 예상 범위",
+    "covered": true
+   },
+   {
+    "n": "경제 3",
+    "cat": "financial",
+    "id": "item-1-0",
+    "title": "젠슨 황 엔비디아 CEO 복귀 논의",
+    "covered": false
+   },
+   {
+    "n": "경제 4",
+    "cat": "financial",
+    "id": "item-2-0",
+    "title": "워시 연준 의장 회의와 국회 예산 심사",
+    "covered": false
+   },
+   {
+    "n": "건강 2",
+    "cat": "health",
+    "id": "item-0-0",
+    "title": "채식 식단과 혈압 메타분석",
+    "covered": true
+   },
+   {
+    "n": "건강 3",
+    "cat": "health",
+    "id": "item-1-0",
+    "title": "디지털 불면증 치료 메타분석",
+    "covered": true
+   },
+   {
+    "n": "건강 4",
+    "cat": "health",
+    "id": "item-2-0",
+    "title": "만 1세 어린이집 입소와 문제 행동",
+    "covered": true
+   },
+   {
+    "n": "건강 5",
+    "cat": "health",
+    "id": "item-3-0",
+    "title": "생활 습관 점수와 뇌졸중·심근경색",
+    "covered": true
+   },
+   {
+    "n": "기술 1",
+    "cat": "tech",
+    "id": "todays-story",
+    "title": "엔비디아 GPU 26만 장 공급 계획 유지",
+    "covered": true
+   },
+   {
+    "n": "기술 2",
+    "cat": "tech",
+    "id": "item-0-0",
+    "title": "메이퇀 LongCat-2.5 가중치 공개",
+    "covered": true
+   },
+   {
+    "n": "기술 3",
+    "cat": "tech",
+    "id": "item-0-1",
+    "title": "블랜드 Tofu-1 음성 모델",
+    "covered": false
+   },
+   {
+    "n": "기술 4",
+    "cat": "tech",
+    "id": "item-1-0",
+    "title": "삼성·SK하이닉스 고객 다변화",
+    "covered": true
+   },
+   {
+    "n": "기술 5",
+    "cat": "tech",
+    "id": "item-2-0",
+    "title": "워시 의장, 초지능과 일자리 회의",
+    "covered": false
+   },
+   {
+    "n": "스포츠 1",
+    "cat": "sports",
+    "id": "todays-story",
+    "title": "최혜진, LPGA 디 안니카 단독 2위",
+    "covered": true
+   },
+   {
+    "n": "스포츠 2",
+    "cat": "sports",
+    "id": "item-0-0",
+    "title": "클리블랜드, 프록터 첫 트리플더블",
+    "covered": true
+   },
+   {
+    "n": "스포츠 3",
+    "cat": "sports",
+    "id": "item-0-1",
+    "title": "필라델피아, 인디애나에 승리",
+    "covered": true
+   },
+   {
+    "n": "스포츠 4",
+    "cat": "sports",
+    "id": "item-1-0",
+    "title": "KBO FA 승인 공시 — 구자욱·원태인",
+    "covered": true
+   }
+  ]
+ },
+ "episodes": {
+  "2026-11-27": {
+   "date": "2026-11-27",
+   "title": "땡이네 뉴스 — 2026년 11월 27일",
+   "audio": "assets/weekly-audio-v1.8/2026-11-27-news-v1.8.mp3",
+   "durationSec": 772,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "포근한 맑은 날, 내일은 비와 추위",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
     },
-    "2026-11-28": {
-      "date": "2026-11-28",
-      "title": "땡이네 뉴스 · 2026-11-28",
-      "audio": "assets/weekly-audio-v1.5/2026-11-28-news-v1.5.mp3",
-      "durationSec": 199.96,
-      "chapters": [
-        {
-          "start": 0.0,
-          "title": "부산은 맑고 낮 14도, 경남 내륙은 비·눈",
-          "cat": "weather",
-          "group": "weather",
-          "label": "웨더",
-          "id": "item-0-0"
-        },
-        {
-          "start": 23.42,
-          "title": "원·달러 1,337.9원, 국내 주식 반등과 함께 하락",
-          "cat": "financial",
-          "group": "financial",
-          "label": "파이낸셜",
-          "id": "item-0-0"
-        },
-        {
-          "start": 47.65,
-          "title": "아이의 화면 시간, 금요일부터 늘었다",
-          "cat": "health",
-          "group": "health",
-          "label": "헬스",
-          "id": "item-0-0"
-        },
-        {
-          "start": 71.68,
-          "title": "올해 세계 와인 생산, 첫 추정치는 2억2,500만 헥토리터",
-          "cat": "liquor",
-          "group": "liquor",
-          "label": "리쿼",
-          "id": "item-0-0"
-        },
-        {
-          "start": 93.41,
-          "title": "엔비디아, 동남아 4개국행 서버 출하 보류 요청 보도",
-          "cat": "tech",
-          "group": "tech",
-          "label": "테크",
-          "id": "item-0-0"
-        },
-        {
-          "start": 115.18,
-          "title": "12월 1일, 티오프로닌 경구제 급여 기준 신설",
-          "cat": "medpolicy",
-          "group": "medpolicy",
-          "label": "의료 정책",
-          "id": "item-0-0"
-        },
-        {
-          "start": 139.9,
-          "title": "해운대 반여4구역 재건축, 일반분양 259가구 예고",
-          "cat": "realestate",
-          "group": "realestate",
-          "label": "부동산",
-          "id": "item-0-0"
-        },
-        {
-          "start": 161.86,
-          "title": "오전 11시 30분, 레이커스가 샌안토니오 원정",
-          "cat": "sports",
-          "group": "sports",
-          "label": "스포츠",
-          "id": "item-0-0"
-        },
-        {
-          "start": 177.21,
-          "title": "금요일 부산 학교 150곳에서 급식 운영 변경",
-          "cat": "parenting",
-          "group": "parenting",
-          "label": "육아",
-          "id": "item-0-0"
-        }
-      ]
+    {
+     "start": 61.11,
+     "title": "한국은행 기준금리 3.25%로 인상",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
     },
-    "2026-11-29": {
-      "date": "2026-11-29",
-      "title": "땡이네 뉴스 · 2026-11-29",
-      "audio": "assets/weekly-audio-v1.5/2026-11-29-news-v1.5.mp3",
-      "durationSec": 214.14,
-      "chapters": [
-        {
-          "start": 0.0,
-          "title": "오전 5시 부산 4.3도, 한낮에도 11도",
-          "cat": "weather",
-          "group": "weather",
-          "label": "웨더",
-          "id": "item-0-0"
-        },
-        {
-          "start": 20.01,
-          "title": "5대 금융, 증안펀드 출자 약정 확대 검토",
-          "cat": "financial",
-          "group": "financial",
-          "label": "파이낸셜",
-          "id": "item-0-0"
-        },
-        {
-          "start": 47.05,
-          "title": "아이 여덟 살 때의 체지방과 아버지 식단을 함께 본 연구",
-          "cat": "health",
-          "group": "health",
-          "label": "헬스",
-          "id": "item-0-0"
-        },
-        {
-          "start": 72.13,
-          "title": "스카치위스키 병에 적힌 ‘12년’, 어느 원액의 나이일까",
-          "cat": "liquor",
-          "group": "liquor",
-          "label": "리쿼",
-          "id": "item-0-0"
-        },
-        {
-          "start": 93.05,
-          "title": "구글 워크스페이스, AI 에이전트 접속 경로를 바꾼다",
-          "cat": "tech",
-          "group": "tech",
-          "label": "테크",
-          "id": "item-0-0"
-        },
-        {
-          "start": 117.43,
-          "title": "혈액투석 적정성 평가, 이번 주기는 칼슘과 인을 따로 본다",
-          "cat": "medpolicy",
-          "group": "medpolicy",
-          "label": "의료 정책",
-          "id": "item-0-0"
-        },
-        {
-          "start": 141.94,
-          "title": "12월 부산 입주 예정 3,686가구, 남구에 가장 큰 단지",
-          "cat": "realestate",
-          "group": "realestate",
-          "label": "부동산",
-          "id": "item-0-0"
-        },
-        {
-          "start": 168.07,
-          "title": "오늘 오후 2시, 삼성 우승 퍼레이드가 반월당을 출발",
-          "cat": "sports",
-          "group": "sports",
-          "label": "스포츠",
-          "id": "item-0-0"
-        },
-        {
-          "start": 192.05,
-          "title": "독감 의심환자 5주째 증가, 7~12세에서 가장 많아",
-          "cat": "parenting",
-          "group": "parenting",
-          "label": "육아",
-          "id": "item-0-0"
-        }
-      ]
+    {
+     "start": 125.05,
+     "title": "원·달러 1,342원, 인상에도 제자리",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
     },
-    "2026-11-30": {
-      "date": "2026-11-30",
-      "title": "땡이네 뉴스 · 2026-11-30",
-      "audio": "assets/weekly-audio-v1.5/2026-11-30-news-v1.5.mp3",
-      "durationSec": 216.533,
-      "chapters": [
-        {
-          "start": 0.0,
-          "title": "부산은 맑고 출근길 8도, 낮에는 19도",
-          "cat": "weather",
-          "group": "weather",
-          "label": "웨더",
-          "id": "item-0-0"
-        },
-        {
-          "start": 19.64,
-          "title": "반등 뒤 맞는 두 일정, 엔비디아 의회 증언과 미국 고용보고서",
-          "cat": "financial",
-          "group": "financial",
-          "label": "파이낸셜",
-          "id": "item-0-0"
-        },
-        {
-          "start": 51.147,
-          "title": "혈압을 똑같이 낮춰도, 절대 이득은 환자마다 달랐다",
-          "cat": "health",
-          "group": "health",
-          "label": "헬스",
-          "id": "item-0-0"
-        },
-        {
-          "start": 86.703,
-          "title": "11월 와인 기록 · 올해의 와인은 나파 남쪽 쿰스빌에서",
-          "cat": "liquor",
-          "group": "liquor",
-          "label": "리쿼",
-          "id": "item-0-0"
-        },
-        {
-          "start": 108.683,
-          "title": "대만, 원전 활용을 묻는 국민투표 가결",
-          "cat": "tech",
-          "group": "tech",
-          "label": "테크",
-          "id": "item-0-0"
-        },
-        {
-          "start": 132.393,
-          "title": "내년 1월 7개 질병군 포괄수가 개편",
-          "cat": "medpolicy",
-          "group": "medpolicy",
-          "label": "의료 정책",
-          "id": "item-0-0"
-        },
-        {
-          "start": 158.283,
-          "title": "부산 미분양은 석 달째 감소, 다 지은 집은 다시 증가",
-          "cat": "realestate",
-          "group": "realestate",
-          "label": "부동산",
-          "id": "item-0-0"
-        },
-        {
-          "start": 176.503,
-          "title": "삼성 라이온즈, 우승 버스 타고 대구 도심으로",
-          "cat": "sports",
-          "group": "sports",
-          "label": "스포츠",
-          "id": "item-0-0"
-        },
-        {
-          "start": 195.363,
-          "title": "임신부 접종으로 신생아를 보호하는 RSV 백신 국내 출시",
-          "cat": "parenting",
-          "group": "parenting",
-          "label": "육아",
-          "id": "item-0-0"
-        }
-      ]
+    {
+     "start": 155.2,
+     "title": "S&P, 엔비디아 등급 하향 검토",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
     },
-    "2026-12-01": {
-      "date": "2026-12-01",
-      "title": "땡이네 뉴스 · 2026-12-01",
-      "audio": "assets/weekly-audio-v1.5/2026-12-01-news-v1.5.mp3",
-      "durationSec": 191.477,
-      "chapters": [
-        {
-          "start": 0.0,
-          "title": "부산 낮 20도, 맑은 화요일",
-          "cat": "weather",
-          "group": "weather",
-          "label": "웨더",
-          "id": "item-0-0"
-        },
-        {
-          "start": 14.73,
-          "title": "10월 생산·소비·설비투자가 함께 줄었다",
-          "cat": "financial",
-          "group": "financial",
-          "label": "파이낸셜",
-          "id": "item-0-0"
-        },
-        {
-          "start": 45.52,
-          "title": "편두통 예방 운동에 근육 이완을 더하면",
-          "cat": "health",
-          "group": "health",
-          "label": "헬스",
-          "id": "item-0-0"
-        },
-        {
-          "start": 75.237,
-          "title": "칠레 두 산지의 카베르네를 한 병에",
-          "cat": "liquor",
-          "group": "liquor",
-          "label": "리쿼",
-          "id": "item-0-0"
-        },
-        {
-          "start": 89.617,
-          "title": "시리 AI가 뉴스에 답할 때 언론사 원문을 연결한다",
-          "cat": "tech",
-          "group": "tech",
-          "label": "테크",
-          "id": "item-0-0"
-        },
-        {
-          "start": 112.097,
-          "title": "12월 1일 시행 건강보험 고시 두 건",
-          "cat": "medpolicy",
-          "group": "medpolicy",
-          "label": "의료 정책",
-          "id": "item-0-0"
-        },
-        {
-          "start": 138.227,
-          "title": "동래구 안락1·명장5구역, 재개발 시공자 선정",
-          "cat": "realestate",
-          "group": "realestate",
-          "label": "부동산",
-          "id": "item-0-0"
-        },
-        {
-          "start": 155.087,
-          "title": "삼성 구자욱, 세 구단과 FA 협상",
-          "cat": "sports",
-          "group": "sports",
-          "label": "스포츠",
-          "id": "item-0-0"
-        },
-        {
-          "start": 166.537,
-          "title": "초등돌봄 신청 창구, 정부24로 통합",
-          "cat": "parenting",
-          "group": "parenting",
-          "label": "육아",
-          "id": "item-0-0"
-        }
-      ]
+    {
+     "start": 189.96,
+     "title": "유럽중앙은행 차기 총재 추천",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-2-0",
+     "cat": "financial"
     },
-    "2026-12-02": {
-      "date": "2026-12-02",
-      "title": "땡이네 뉴스 · 2026-12-02",
-      "audio": "assets/weekly-audio-v1.5/2026-12-02-news-v1.5.mp3",
-      "durationSec": 168.76,
-      "chapters": [
-        {
-          "start": 0.0,
-          "title": "부산 05시 11도, 우산은 저녁 귀갓길에",
-          "cat": "weather",
-          "group": "weather",
-          "label": "웨더",
-          "id": "item-0-0"
-        },
-        {
-          "start": 14.77,
-          "title": "한국 11월 수출, 지난해 같은 달의 두 배",
-          "cat": "financial",
-          "group": "financial",
-          "label": "파이낸셜",
-          "id": "item-0-0"
-        },
-        {
-          "start": 37.87,
-          "title": "한랭질환 감시 시작, 체감온도는 출발 전에",
-          "cat": "health",
-          "group": "health",
-          "label": "헬스",
-          "id": "item-0-0"
-        },
-        {
-          "start": 58.06,
-          "title": "이달의 병 읽기 · 맥캘란 셰리 오크 18년",
-          "cat": "liquor",
-          "group": "liquor",
-          "label": "리쿼",
-          "id": "item-0-0"
-        },
-        {
-          "start": 73.97,
-          "title": "AWS의 새 추론 칩, 첫 토큰과 다음 토큰을 나눠 보다",
-          "cat": "tech",
-          "group": "tech",
-          "label": "테크",
-          "id": "item-0-0"
-        },
-        {
-          "start": 95.3,
-          "title": "림카토주, 12월부터 건강보험 급여 적용",
-          "cat": "medpolicy",
-          "group": "medpolicy",
-          "label": "의료 정책",
-          "id": "item-0-0"
-        },
-        {
-          "start": 113.93,
-          "title": "10년 고정 주담대 논의, 금리보다 먼저 볼 ‘고정기간’",
-          "cat": "realestate",
-          "group": "realestate",
-          "label": "부동산",
-          "id": "item-0-0"
-        },
-        {
-          "start": 135.08,
-          "title": "돈치치 26점, 레이커스는 휴스턴에 5점 차 패배",
-          "cat": "sports",
-          "group": "sports",
-          "label": "스포츠",
-          "id": "item-0-0"
-        },
-        {
-          "start": 150.75,
-          "title": "교육부, 청소년 디지털 위험을 플랫폼과 논의",
-          "cat": "parenting",
-          "group": "parenting",
-          "label": "육아",
-          "id": "item-0-0"
-        }
-      ]
+    {
+     "start": 208.04,
+     "title": "이번 주 연구 세 편",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
     },
-    "2026-12-03": {
-      "date": "2026-12-03",
-      "title": "땡이네 뉴스 · 2026-12-03",
-      "audio": "assets/weekly-audio-v1.5/2026-12-03-news-v1.5.mp3",
-      "durationSec": 203.44,
-      "chapters": [
-        {
-          "start": 0.0,
-          "title": "부산 아침에 가끔 비, 낮부터 차츰 갬",
-          "cat": "weather",
-          "group": "weather",
-          "label": "웨더",
-          "id": "item-0-0"
-        },
-        {
-          "start": 24.25,
-          "title": "11월 물가 2.7% 상승, 신선식품은 7.4% 하락",
-          "cat": "financial",
-          "group": "financial",
-          "label": "파이낸셜",
-          "id": "item-0-0"
-        },
-        {
-          "start": 48.26,
-          "title": "흡연 청소년 65.1%가 두 종류 이상 사용",
-          "cat": "health",
-          "group": "health",
-          "label": "헬스",
-          "id": "item-0-0"
-        },
-        {
-          "start": 69.62,
-          "title": "그린 와인잔과 만난 말보로 소비뇽 블랑",
-          "cat": "liquor",
-          "group": "liquor",
-          "label": "리쿼",
-          "id": "item-0-0"
-        },
-        {
-          "start": 91.43,
-          "title": "구글 딥마인드, 약물에 대한 세포 반응을 예측",
-          "cat": "tech",
-          "group": "tech",
-          "label": "테크",
-          "id": "item-0-0"
-        },
-        {
-          "start": 115.32,
-          "title": "림카토주 급여 후속, 투여 6·12개월에 성과평가",
-          "cat": "medpolicy",
-          "group": "medpolicy",
-          "label": "의료 정책",
-          "id": "item-0-0"
-        },
-        {
-          "start": 134.93,
-          "title": "부산 사상구 주례2-2, 재개발 정비구역 지정",
-          "cat": "realestate",
-          "group": "realestate",
-          "label": "부동산",
-          "id": "item-0-0"
-        },
-        {
-          "start": 158.0,
-          "title": "골든스테이트, 전반 21점 리드 놓치고 4점 차 패배",
-          "cat": "sports",
-          "group": "sports",
-          "label": "스포츠",
-          "id": "item-0-0"
-        },
-        {
-          "start": 179.33,
-          "title": "오늘 오전 10시, 내년 초등학교 취학통지서 온라인 발급",
-          "cat": "parenting",
-          "group": "parenting",
-          "label": "육아",
-          "id": "item-0-0"
-        }
-      ]
+    {
+     "start": 217.21,
+     "title": "MIND 식단과 뇌전증",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 247.16,
+     "title": "아이의 주말 잠과 우울 증상",
+     "group": "health",
+     "label": "건강",
+     "id": "item-1-0",
+     "cat": "health"
+    },
+    {
+     "start": 288.81,
+     "title": "새 비만 기준과 치매",
+     "group": "health",
+     "label": "건강",
+     "id": "item-2-0",
+     "cat": "health"
+    },
+    {
+     "start": 328.8,
+     "title": "배럴·혹스헤드·버트",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 381.34,
+     "title": "마이크로소프트, 자체 AI 모델 7종 공개",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 432.11,
+     "title": "딥엘 실시간 통역, 한국어 지원",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-0",
+     "cat": "tech"
+    },
+    {
+     "start": 448.62,
+     "title": "삼성전자, 맞춤형 HBM 준비",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-1-0",
+     "cat": "tech"
+    },
+    {
+     "start": 470.08,
+     "title": "머스크의 스페이스X 주식 증정 약속",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-2-0",
+     "cat": "tech"
+    },
+    {
+     "start": 487.23,
+     "title": "관상동맥 내 쇄석술 급여 신설",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 535.74,
+     "title": "금리 인상과 주택담보대출",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 575.63,
+     "title": "수영구 아파트값 반등",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-0-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 598.63,
+     "title": "부산 전체 시세",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-1-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 611.18,
+     "title": "더샵 트리센트 청약 결과",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-1-1",
+     "cat": "realestate"
+    },
+    {
+     "start": 628.83,
+     "title": "구자욱·원태인 영입 경쟁",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 657.4,
+     "title": "NBA 관심 팀 결과",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 694.65,
+     "title": "영유아 사교육 정책토론회",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 738.1,
+     "title": "아동기본수당 재원 심사 보류",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-0-0",
+     "cat": "parenting"
+    },
+    {
+     "start": 753.27,
+     "title": "무고성 아동학대 신고 제도 개선",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-1-0",
+     "cat": "parenting"
     }
+   ]
+  },
+  "2026-11-28": {
+   "date": "2026-11-28",
+   "title": "땡이네 뉴스 — 2026년 11월 28일",
+   "audio": "assets/weekly-audio-v1.8/2026-11-28-news-v1.8.mp3",
+   "durationSec": 720,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "낮에도 12도, 저녁엔 기온 뚝",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 62.74,
+     "title": "국고채 금리 이틀째 급등",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 102.97,
+     "title": "원·달러 1,337원, 뉴욕증시 주간 급반등",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 150.38,
+     "title": "도쿄 물가와 일본은행",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 167.64,
+     "title": "중국 공업기업 이익 급증",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-1",
+     "cat": "financial"
+    },
+    {
+     "start": 184.99,
+     "title": "국제유가",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-2-0",
+     "cat": "financial"
+    },
+    {
+     "start": 206.0,
+     "title": "이번 주 연구 세 편",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 215.17,
+     "title": "식단과 근무 시간, 그리고 잠",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 243.64,
+     "title": "고등학생의 잠과 결석",
+     "group": "health",
+     "label": "건강",
+     "id": "item-1-0",
+     "cat": "health"
+    },
+    {
+     "start": 267.64,
+     "title": "유치원생의 화면 시간",
+     "group": "health",
+     "label": "건강",
+     "id": "item-2-0",
+     "cat": "health"
+    },
+    {
+     "start": 298.04,
+     "title": "스카치 산지 표기 다섯 곳",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 344.99,
+     "title": "엔비디아, 동남아 서버 출하 중단",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 391.6,
+     "title": "AI 에이전트 사이버공격 확산",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-0",
+     "cat": "tech"
+    },
+    {
+     "start": 430.87,
+     "title": "오픈AI 사용량 계산 오류 정정",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-1-0",
+     "cat": "tech"
+    },
+    {
+     "start": 444.89,
+     "title": "내년 ISSCC 채택 논문",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-2-0",
+     "cat": "tech"
+    },
+    {
+     "start": 464.91,
+     "title": "어제 건정심, 세 가지 의결",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 524.68,
+     "title": "해운대 반여4구역 재건축 분양 예고",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 562.58,
+     "title": "지방 미분양 매입 신청 감소",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-0-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 592.64,
+     "title": "구자욱 \"작별 인사 아닙니다\"",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 623.89,
+     "title": "NBA컵 조별리그 마지막 날",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 649.0,
+     "title": "아동기본수당, 예산소위에서 보류",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 690.69,
+     "title": "학교 비정규직 파업과 급식",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-0-0",
+     "cat": "parenting"
+    },
+    {
+     "start": 707.3,
+     "title": "AI 중점학교 확대",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-1-0",
+     "cat": "parenting"
+    }
+   ]
+  },
+  "2026-11-29": {
+   "date": "2026-11-29",
+   "title": "땡이네 뉴스 — 2026년 11월 29일",
+   "audio": "assets/weekly-audio-v1.8/2026-11-29-news-v1.8.mp3",
+   "durationSec": 744,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "이번 주 가장 추운 아침",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 66.37,
+     "title": "증안펀드 20조 원대 확대 검토",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 130.12,
+     "title": "원·달러와 뉴욕증시 마감",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 177.78,
+     "title": "블랙프라이데이 온라인 매출 최대",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 203.92,
+     "title": "OPEC+ 오늘 밤 회의",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-2-0",
+     "cat": "financial"
+    },
+    {
+     "start": 222.51,
+     "title": "이번 주 연구 세 편",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 233.55,
+     "title": "항염 식단과 장내 세균",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 262.21,
+     "title": "움직이는 근력운동과 운동 뒤 혈압",
+     "group": "health",
+     "label": "건강",
+     "id": "item-1-0",
+     "cat": "health"
+    },
+    {
+     "start": 301.05,
+     "title": "대장에서 녹는 종합비타민",
+     "group": "health",
+     "label": "건강",
+     "id": "item-2-0",
+     "cat": "health"
+    },
+    {
+     "start": 332.23,
+     "title": "라벨의 12년은 가장 어린 원액의 나이",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 384.68,
+     "title": "젠슨 황, 다음 주 의회 출석",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 425.8,
+     "title": "엔비디아 B300 매물과 임대료 하락",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-0",
+     "cat": "tech"
+    },
+    {
+     "start": 447.9,
+     "title": "반도체 관세 위험과 낸드 가격 전망",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-1",
+     "cat": "tech"
+    },
+    {
+     "start": 469.05,
+     "title": "구글 워크스페이스, AI 접속 경로 제한",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-1-0",
+     "cat": "tech"
+    },
+    {
+     "start": 491.79,
+     "title": "시스틴뇨증 치료제 티오프로닌 급여",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 528.51,
+     "title": "27일 건정심 세 안건",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 548.51,
+     "title": "연산역 수자인 센트리오 내일 청약 시작",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 584.85,
+     "title": "12월 부산 3,686세대 입주",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-0-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 605.42,
+     "title": "10년 고정금리 주담대 논의",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-1-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 630.2,
+     "title": "NBA컵 8강 확정",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 653.89,
+     "title": "관심 팀 결과와 오늘 경기",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 680.06,
+     "title": "초등학생 독감, 1천 명당 100명 넘어",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 722.78,
+     "title": "예산안과 아동기본수당",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-0-0",
+     "cat": "parenting"
+    }
+   ]
+  },
+  "2026-11-30": {
+   "date": "2026-11-30",
+   "title": "땡이네 뉴스 — 2026년 11월 30일",
+   "audio": "assets/weekly-audio-v1.8/2026-11-30-news-v1.8.mp3",
+   "durationSec": 855,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "부산 아침 6도·낮 19도, 오늘 코디",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 67.35,
+     "title": "반등한 뉴욕증시, 이번 주 시험대",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 149.51,
+     "title": "원·달러 이번 주 예상 범위",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 168.09,
+     "title": "유가 — OPEC+ 동결·호르무즈",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-1",
+     "cat": "financial"
+    },
+    {
+     "start": 186.48,
+     "title": "내일 11월 수출 전망",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 207.53,
+     "title": "증안펀드 긴급 점검회의",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-2-0",
+     "cat": "financial"
+    },
+    {
+     "start": 231.46,
+     "title": "저나트륨 허브 소금과 아이 혈압",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 268.38,
+     "title": "운동량과 대동맥 크기·탄력",
+     "group": "health",
+     "label": "건강",
+     "id": "item-1-0",
+     "cat": "health"
+    },
+    {
+     "start": 286.86,
+     "title": "아빠의 임신기 식단과 아이 비만",
+     "group": "health",
+     "label": "건강",
+     "id": "item-2-0",
+     "cat": "health"
+    },
+    {
+     "start": 304.08,
+     "title": "위험 수준별 혈압 강하 효과",
+     "group": "health",
+     "label": "건강",
+     "id": "item-3-0",
+     "cat": "health"
+    },
+    {
+     "start": 338.79,
+     "title": "와인 스펙테이터 올해의 와인",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 373.69,
+     "title": "글렌고인 PX 캐스크 빈티지",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-0-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 395.77,
+     "title": "하쿠츠루 한정 사케",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-1-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 410.08,
+     "title": "알아두기 — 올로로소와 피 엑스",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-2-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 421.99,
+     "title": "중국 블랙웰 서버, 대출 담보까지",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 457.9,
+     "title": "대만 탈원전 폐지",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-0",
+     "cat": "tech"
+    },
+    {
+     "start": 472.18,
+     "title": "오픈AI, 애플에 맞소송",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-1-0",
+     "cat": "tech"
+    },
+    {
+     "start": 487.34,
+     "title": "건정심 — 포괄수가·비대면 진료·도수치료",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 533.61,
+     "title": "내년 1월 수가 개편, 병원 쪽 핵심",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 562.54,
+     "title": "혈액투석 적정성 평가, 달라진 기준",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-1-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 583.14,
+     "title": "부산 악성 미분양 다시 증가",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 603.85,
+     "title": "부산 청약 브랜드 쏠림·입주 물량 감소",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-0-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 632.52,
+     "title": "삼성 V9 카퍼레이드",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 677.98,
+     "title": "관심 팀 성적과 오늘 경기",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 704.16,
+     "title": "필라델피아, 휴스턴에 대패",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-1",
+     "cat": "sports"
+    },
+    {
+     "start": 717.37,
+     "title": "길저스알렉산더 삼십일 점에도 패배",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-2",
+     "cat": "sports"
+    },
+    {
+     "start": 728.22,
+     "title": "커리 세 경기 더 결장",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-3",
+     "cat": "sports"
+    },
+    {
+     "start": 738.66,
+     "title": "워싱턴, 키프 감독 경질",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-4",
+     "cat": "sports"
+    },
+    {
+     "start": 751.41,
+     "title": "양키스, 아라에스 영입",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-1-0",
+     "cat": "sports"
+    },
+    {
+     "start": 759.62,
+     "title": "다저스 베시아 이탈, 오타니 겸업 협의",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-1-1",
+     "cat": "sports"
+    },
+    {
+     "start": 776.91,
+     "title": "손흥민 멀티골, LAFC 3차전으로",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-2-0",
+     "cat": "sports"
+    },
+    {
+     "start": 794.48,
+     "title": "메시, 일 라운드 탈락",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-2-1",
+     "cat": "sports"
+    },
+    {
+     "start": 808.38,
+     "title": "임신부 RSV 백신 국내 출시",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    }
+   ]
+  },
+  "2026-12-01": {
+   "date": "2026-12-01",
+   "title": "땡이네 뉴스 — 2026년 12월 1일",
+   "audio": "assets/weekly-audio-v1.8/2026-12-01-news-v1.8.mp3",
+   "durationSec": 857,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "종일 맑고 낮 18도",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 59.19,
+     "title": "10월 생산·소비·투자 모두 감소",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 121.19,
+     "title": "원·달러 1,324원대로 급락",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 158.51,
+     "title": "증안펀드 확대 합의",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 179.49,
+     "title": "중국 제조업 PMI 49.4",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-2-0",
+     "cat": "financial"
+    },
+    {
+     "start": 192.12,
+     "title": "테슬라·스페이스X 합병 협상 보도",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-3-0",
+     "cat": "financial"
+    },
+    {
+     "start": 221.5,
+     "title": "이번 주 연구 세 편",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 232.79,
+     "title": "초가공식품과 헬리코박터 감염",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 262.94,
+     "title": "편두통, 운동에 근육 이완을 더하면",
+     "group": "health",
+     "label": "건강",
+     "id": "item-1-0",
+     "cat": "health"
+    },
+    {
+     "start": 302.32,
+     "title": "시간제한 식사, 언제 먹느냐보다",
+     "group": "health",
+     "label": "건강",
+     "id": "item-2-0",
+     "cat": "health"
+    },
+    {
+     "start": 339.36,
+     "title": "스카치 라벨의 다섯 가지 분류",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 404.27,
+     "title": "앤트로픽, 차기 모델 학습 연기",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 455.03,
+     "title": "메모리에 이어 기판까지 품귀",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-0",
+     "cat": "tech"
+    },
+    {
+     "start": 484.48,
+     "title": "SK하이닉스 조직 개편 전망",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-1",
+     "cat": "tech"
+    },
+    {
+     "start": 499.03,
+     "title": "애플 시리, 언론사 기사 반영",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-1-0",
+     "cat": "tech"
+    },
+    {
+     "start": 512.98,
+     "title": "AWS, AI와 함께 쓰는 문서 도구",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-1-1",
+     "cat": "tech"
+    },
+    {
+     "start": 531.83,
+     "title": "오늘부터 투석 환자 본인부담 7%",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 585.33,
+     "title": "국산 첫 CAR-T 림카토주 급여",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 612.48,
+     "title": "혈우병·시신경척수염 급여 확대",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-1",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 623.69,
+     "title": "동래구 재개발 두 곳 시공자 선정",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 657.78,
+     "title": "은행 PF 대출 20% 한도",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-0-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 689.73,
+     "title": "노시환 MLB 진출 무산 보도",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 716.71,
+     "title": "직장폐쇄 하루 전, 다저스 홈스 영입",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 741.14,
+     "title": "구자욱, 세 구단과 접촉",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-1-0",
+     "cat": "sports"
+    },
+    {
+     "start": 758.26,
+     "title": "NBA 관심 팀과 오늘 경기",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-2-0",
+     "cat": "sports"
+    },
+    {
+     "start": 784.67,
+     "title": "초등돌봄, 정부24 한 곳에서",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 830.58,
+     "title": "예산안과 아동기본수당",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-0-0",
+     "cat": "parenting"
+    },
+    {
+     "start": 846.28,
+     "title": "온라인 취학통지서 모레부터",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-1-0",
+     "cat": "parenting"
+    }
+   ]
+  },
+  "2026-12-02": {
+   "date": "2026-12-02",
+   "title": "땡이네 뉴스 — 2026년 12월 2일",
+   "audio": "assets/weekly-audio-v1.8/2026-12-02-news-v1.8.mp3",
+   "durationSec": 885,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "낮 18도, 밤늦게 비 가능성",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 70.45,
+     "title": "11월 수출 사상 최대, 반도체가 절반",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 134.12,
+     "title": "미국 ISM 제조업과 금리, 지수 마감",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 188.39,
+     "title": "원·달러 1,326원, 원·엔 19년 만에 최저",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 212.08,
+     "title": "마벨 실적",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-2-0",
+     "cat": "financial"
+    },
+    {
+     "start": 233.52,
+     "title": "이번 주 연구 네 편",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 252.46,
+     "title": "지속가능 식단과 대기오염, 호흡기 질환",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 287.56,
+     "title": "수면 교육을 더한 명상 합숙",
+     "group": "health",
+     "label": "건강",
+     "id": "item-1-0",
+     "cat": "health"
+    },
+    {
+     "start": 325.86,
+     "title": "근력 먼저, 유산소 나중",
+     "group": "health",
+     "label": "건강",
+     "id": "item-1-1",
+     "cat": "health"
+    },
+    {
+     "start": 355.46,
+     "title": "청소년의 밤 스마트폰과 잠",
+     "group": "health",
+     "label": "건강",
+     "id": "item-2-0",
+     "cat": "health"
+    },
+    {
+     "start": 385.71,
+     "title": "버번과 스카치, 법이 정한 차이",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 451.69,
+     "title": "AWS, 자체 모델과 추론 칩 공개",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 494.92,
+     "title": "아마존 칩 외부 판매 보도와 HBM",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-0",
+     "cat": "tech"
+    },
+    {
+     "start": 520.08,
+     "title": "낸드 5사 공동 연구",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-1",
+     "cat": "tech"
+    },
+    {
+     "start": 536.62,
+     "title": "오픈AI 보안 모델, AWS에서 제공",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-1-0",
+     "cat": "tech"
+    },
+    {
+     "start": 549.6,
+     "title": "구글, AI 답변 클릭 수 공개",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-1-1",
+     "cat": "tech"
+    },
+    {
+     "start": 564.06,
+     "title": "중증 2형 당뇨병도 인슐린 펌프 지원",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 622.53,
+     "title": "자가도뇨 카테터 기준금액 인상",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 651.07,
+     "title": "연산역 수자인 센트리오 1순위 미달",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 682.3,
+     "title": "변동형 주담대 금리가 고정형을 넘었다",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-0-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 723.73,
+     "title": "노시환 MLB 진출 불발",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 756.45,
+     "title": "MLB 단체협약 오늘 만료",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 772.41,
+     "title": "삼성 단장 \"원태인·구자욱 잡고 싶다\"",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-1-0",
+     "cat": "sports"
+    },
+    {
+     "start": 789.53,
+     "title": "NBA 관심 팀과 오늘 경기",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-2-0",
+     "cat": "sports"
+    },
+    {
+     "start": 812.46,
+     "title": "예산안 협상과 아동기본수당",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 849.71,
+     "title": "교육부 디지털 세이프 토론회",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-0-0",
+     "cat": "parenting"
+    },
+    {
+     "start": 872.3,
+     "title": "온라인 취학통지서 내일부터",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-1-0",
+     "cat": "parenting"
+    }
+   ]
+  },
+  "2026-12-03": {
+   "date": "2026-12-03",
+   "title": "땡이네 뉴스 — 2026년 12월 3일",
+   "audio": "assets/weekly-audio-v1.8/2026-12-03-news-v1.8.mp3",
+   "durationSec": 867,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "낮까지 비, 낮 기온 20도",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 72.06,
+     "title": "다우 7일째 상승, 반도체는 하락",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 149.99,
+     "title": "11월 물가 2.7%",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 184.07,
+     "title": "미국 ADP 고용과 금리 전망",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-1",
+     "cat": "financial"
+    },
+    {
+     "start": 212.54,
+     "title": "원·달러 1,326원, 원·엔 최저",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 233.64,
+     "title": "세일즈포스·스노우플레이크 실적",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-2-0",
+     "cat": "financial"
+    },
+    {
+     "start": 253.21,
+     "title": "이번 주 연구 세 편",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 263.87,
+     "title": "음주량과 사망 — 스웨덴 28년 추적",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 313.74,
+     "title": "당뇨병 진단 뒤 활동량과 심혈관",
+     "group": "health",
+     "label": "건강",
+     "id": "item-1-0",
+     "cat": "health"
+    },
+    {
+     "start": 351.6,
+     "title": "학교 마음챙김 수업, 효과 없었다",
+     "group": "health",
+     "label": "건강",
+     "id": "item-2-0",
+     "cat": "health"
+    },
+    {
+     "start": 381.65,
+     "title": "캐스크 스트렝스",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 448.14,
+     "title": "삼성·SK하이닉스, 낸드 기반 AI 메모리",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 493.96,
+     "title": "엔비디아·세레브라스 협력",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-0",
+     "cat": "tech"
+    },
+    {
+     "start": 516.36,
+     "title": "구글 제미나이 4 라이브",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-1-0",
+     "cat": "tech"
+    },
+    {
+     "start": 535.1,
+     "title": "오픈AI 능동형 비서 확대",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-1-1",
+     "cat": "tech"
+    },
+    {
+     "start": 551.64,
+     "title": "AWS, 고객 데이터센터 안에서 AI 구동",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-1-2",
+     "cat": "tech"
+    },
+    {
+     "start": 564.97,
+     "title": "내년 예산 825조 원 통과",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 591.98,
+     "title": "림카토주 급여와 성과 보고",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 626.04,
+     "title": "연산역 수자인 센트리오 88세대 미달",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 659.69,
+     "title": "부산 아파트 열 채 중 여섯 채가 20년 넘어",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-0-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 697.18,
+     "title": "온천3 재건축 변경 고시",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-0-1",
+     "cat": "realestate"
+    },
+    {
+     "start": 717.06,
+     "title": "MLB 직장폐쇄",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 756.67,
+     "title": "구자욱·원태인 국내 잔류 가닥",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 778.01,
+     "title": "NBA 관심 팀과 오늘 경기",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-1-0",
+     "cat": "sports"
+    },
+    {
+     "start": 807.32,
+     "title": "내년 예산 — 아동기본수당·급식비",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 850.31,
+     "title": "온라인 취학통지서 오늘부터",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-0-0",
+     "cat": "parenting"
+    }
+   ]
   }
+ }
 }
