@@ -245,5 +245,44 @@
    "cat": "weather",
    "id": "todays-story"
   }
+ ],
+ "2026-12-05": [
+  {
+   "label": "나스닥",
+   "value": "−2.37%",
+   "note": "4일 종가 24,186.78 · 엔비디아 −7.81%",
+   "tone": "down",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "미국 11월 일자리",
+   "value": "−6천 개",
+   "note": "예상은 9만 개 안팎 증가 · 실업률 4.0%",
+   "tone": "down",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "부산 예상 강수량",
+   "value": "30~80㎜",
+   "note": "내일까지 · 밤 9시부터 세진다",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "CRRT 저인산혈증",
+   "value": "68.9% → 15.6%",
+   "note": "인 함유 보충액 무작위 시험 90명",
+   "cat": "health",
+   "id": "todays-story"
+  },
+  {
+   "label": "광안A구역 재개발",
+   "value": "2,550가구",
+   "note": "수영구 망미동 · 본계약",
+   "cat": "realestate",
+   "id": "todays-story"
+  }
  ]
 }
