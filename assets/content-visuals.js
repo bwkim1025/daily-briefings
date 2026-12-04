@@ -238,15 +238,20 @@
   const brs=a=>a.map(esc).join('<br>');
   const steps1=a=>'<ol class="cv1-steps">'+a.map(r=>'<li class="'+(r.state==='done'?'is-done':r.state==='today'?'is-today':'')+'"><i aria-hidden="true"></i><b>'+esc(r.when)+'</b><span>'+esc(r.label)+'</span></li>').join('')+'</ol>';
   const pctRow=(r,cls,max)=>'<div class="cv1-bar '+cls+'"><div class="cv1-bar-line"><span>'+esc(r.label)+(own(r,'events')?'<small>'+nfmt(r.events)+'/'+nfmt(r.denominator)+'</small>':'')+(own(r,'note')?'<small>'+esc(r.note)+'</small>':'')+'</span><b>'+esc(r.text)+'</b></div><div class="cv1-track" role="img" aria-label="'+esc(r.label+' '+r.text)+'"><i style="width:'+coord(Math.max(2,100*r.value/max))+'%"></i></div></div>';
+  // Rough printed width in Korean-character units, used only to choose between two layouts.
+  const units=t=>[...String(t)].reduce((s,c)=>s+(/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3\u3400-\u9FFF]/.test(c)?1:/[ ·,.:;'"()\-–~\/]/.test(c)?0.3:0.56),0);
   function brief(d) {
-    let h='<ol class="cv1-items">'+d.items.map((r,i)=>'<li><span class="cv1-no" aria-hidden="true">'+(i+1)+'</span><strong>'+esc(r.label)+'</strong>'+(own(r,'figure')?'<span class="cv1-fig"><b>'+esc(r.figure.value)+'</b><small>'+esc(r.figure.label)+'</small></span>':'')+'<div class="cv1-lines">'+brs(r.lines)+'</div></li>').join('')+'</ol>';
+    // Short lines sit beside the figure tile; longer ones keep the stacked layout so nothing wraps mid-phrase.
+    const side=d.items.some(r=>own(r,'figure'))&&d.items.every(r=>r.lines.every(t=>units(t)<=14.5)&&units(r.label)<=11.5&&(!own(r,'figure')||(units(r.figure.value)<=7.5&&units(r.figure.label)<=8.5)));
+    let h='<ol class="cv1-items'+(side?' is-side':'')+'">'+d.items.map((r,i)=>'<li'+(own(r,'figure')?'':' class="no-fig"')+'><span class="cv1-no" aria-hidden="true">'+(i+1)+'</span><strong>'+esc(r.label)+'</strong>'+(own(r,'figure')?'<span class="cv1-fig'+(units(r.figure.value)>5.6?' is-sm':'')+'"><b>'+esc(r.figure.value)+'</b><small>'+esc(r.figure.label)+'</small></span>':'')+'<div class="cv1-lines">'+brs(r.lines)+'</div></li>').join('')+'</ol>';
     if(own(d,'shift')){const half=k=>'<div class="cv1-half cv1-'+k+'"><div class="cv1-track" role="img" aria-label="'+esc(d.shift[k].label+' '+fmt(d.shift[k].value)+'%')+'"><i style="width:'+coord(Math.max(2,d.shift[k].value))+'%"></i></div><span>'+esc(d.shift[k].label)+' <b>'+esc(fmt(d.shift[k].value))+'%</b></span></div>';h+='<div class="cv1-panel"><div class="cv1-h">'+esc(d.shift.label)+'</div><div class="cv1-shift">'+half('before')+chev+half('after')+'</div></div>';}
     if(own(d,'steps'))h+='<div class="cv1-h">언제부터</div>'+steps1(d.steps);
     return h;
   }
   function beforeAfter(d) {
     let h='<div class="cv1-h">전 → 후</div><ul class="cv1-changes">'+d.changes.map(r=>'<li><span class="cv1-clabel">'+esc(r.label)+'</span><span class="cv1-cvals"><s>'+esc(r.before)+'</s>'+chev+'<b>'+esc(r.after)+'</b></span>'+(own(r,'delta')?'<em>'+esc(r.delta)+'</em>':'')+'</li>').join('')+'</ul>';
-    if(own(d,'rates')){const max=Math.max(...d.rates.rows.map(r=>r.value))||1;h+='<div class="cv1-panel"><div class="cv1-h">'+esc(d.rates.label)+'</div>'+d.rates.rows.map(r=>pctRow(Object.assign({},r,{text:'+'+fmt(r.value)+d.rates.unit}),'is-main',max)).join('')+'</div>';}
+    if(own(d,'rates')){const max=Math.max(...d.rates.rows.map(r=>r.value))||1,inline=d.rates.rows.every(r=>units(r.label)<=9&&(!own(r,'note')||units(r.note)<=10.5));
+      h+='<div class="cv1-panel"><div class="cv1-h">'+esc(d.rates.label)+'</div>'+(inline?'<div class="cv1-rates">'+d.rates.rows.map(r=>{const text='+'+fmt(r.value)+d.rates.unit;return '<div class="cv1-rate"><span>'+esc(r.label)+(own(r,'note')?'<small>'+esc(r.note)+'</small>':'')+'</span><div class="cv1-track" role="img" aria-label="'+esc(r.label+' '+text)+'"><i style="width:'+coord(Math.max(4,100*r.value/max))+'%"></i></div><b>'+esc(text)+'</b></div>';}).join('')+'</div>':d.rates.rows.map(r=>pctRow(Object.assign({},r,{text:'+'+fmt(r.value)+d.rates.unit}),'is-main',max)).join(''))+'</div>';}
     if(own(d,'notes')&&d.notes.length)h+='<ul class="cv1-notes">'+d.notes.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
     return h;
   }
@@ -255,7 +260,8 @@
     h+='<div class="cv1-h">2 · 갈림길</div><div class="cv1-branches cv1-b'+d.branches.length+'">'+d.branches.map(r=>'<div class="cv1-branch"><div class="cv1-cond"><strong>'+esc(r.label)+'</strong><span>'+esc(r.condition)+'</span></div>'+down+'<div class="cv1-cut"><span>'+esc(r.metric)+'</span><b>'+esc(r.cut)+'</b><span>'+esc(r.result)+'</span></div></div>').join('')+'</div>';
     h+='<div class="cv1-else"><strong>3 · '+esc(d.otherwise.label)+'</strong>'+chev+'<span>'+esc(d.otherwise.action)+'</span></div>';
     if(own(d,'results')||own(d,'highlight')){h+='<div class="cv1-panel">';
-      if(own(d,'results')){const max=Math.max(...d.results.rows.map(r=>r.value))*1.6||1;const rdp=Math.max(...d.results.rows.map(r=>(String(r.value).split('.')[1]||'').length));h+='<div class="cv1-h">결과 · '+esc(d.results.measure)+'</div>'+d.results.rows.map((r,i)=>pctRow(Object.assign({},r,{text:Number(r.value).toFixed(rdp)+'%'}),i?'is-ref':'is-main',Math.min(100,max))).join('');}
+      if(own(d,'results')){const max=Math.max(...d.results.rows.map(r=>r.value))*1.6||1;const rdp=Math.max(...d.results.rows.map(r=>(String(r.value).split('.')[1]||'').length));const top=Math.min(100,max),inline=d.results.rows.every(r=>units(r.label)<=9);
+        h+='<div class="cv1-h">결과 · '+esc(d.results.measure)+'</div>'+(inline?'<div class="cv1-rates">'+d.results.rows.map((r,i)=>{const text=Number(r.value).toFixed(rdp)+'%';return '<div class="cv1-rate '+(i?'is-ref':'is-main')+'"><span>'+esc(r.label)+(own(r,'events')?'<small>'+nfmt(r.events)+'/'+nfmt(r.denominator)+'</small>':'')+'</span><div class="cv1-track" role="img" aria-label="'+esc(r.label+' '+text)+'"><i style="width:'+coord(Math.max(4,100*r.value/top))+'%"></i></div><b>'+esc(text)+'</b></div>';}).join('')+'</div>':d.results.rows.map((r,i)=>pctRow(Object.assign({},r,{text:Number(r.value).toFixed(rdp)+'%'}),i?'is-ref':'is-main',top)).join(''));}
       if(own(d,'highlight'))h+='<div class="cv1-hl"><span>'+esc(d.highlight.label)+'</span><b>'+esc(d.highlight.value)+'</b></div>';
       h+='</div>';}
     if(own(d,'conclusion'))h+='<div class="cv1-concl"><small>한 줄 결론</small><strong>'+brs(d.conclusion)+'</strong></div>';

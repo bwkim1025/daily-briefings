@@ -358,7 +358,7 @@ Claude Fable 5.2 · claude-fable-5-2 · 2026-12-05 KST · v1.8
 지속적 신대체요법(CRRT)을 받는 중환자에게 인이 든 보충액과 인이 없는 보충액을 무작위로 나눠 썼다. 생화학 지표를 본 시험이고, 사망 같은 임상 결과는 초록에 없다.
 
 ```visual
-{"version":1,"type":"comparison-bars","title":"CRRT 첫 48시간 저인산혈증 발생률","description":"군마다 45명씩이다. 보정 오즈비는 0.05였다.","topic":"CRRT 인 함유 보충액 저인산혈증 무작위 시험 Ren Fail 2026","source":{"label":"Ren Fail 2026 (펍메드 초록)","url":"https://doi.org/10.1080/0886022X.2026.2741989","asOf":"2026-12-05","locator":"Abstract — Results"},"measure":"저인산혈증 발생률","timeframe":"CRRT 시작 뒤 48시간","unit":"%","rows":[{"label":"인 함유 보충액 45명","value":15.6},{"label":"인 없는 보충액 45명","value":68.9}]}
+{"version":1,"type":"trial-summary","title":"CRRT 보충액에 인을 넣으면 저인산혈증이 줄까","description":"다기관 무작위 시험 90명, 첫 48시간 결과다.","topic":"CRRT 인 함유 보충액 저인산혈증 무작위 시험 Ren Fail 2026","source":{"label":"Ren Fail 2026 (펍메드 초록)","url":"https://doi.org/10.1080/0886022X.2026.2741989","asOf":"2026-12-05","locator":"Abstract — Results"},"kicker":"Ren Fail 2026 · 다기관 무작위 시험","question":"CRRT 보충액에 인을 넣으면 저인산혈증이 줄까?","population":{"n":90,"lines":["CRRT가 필요한 중환자"],"detail":"시작 뒤 첫 48시간을 비교"},"outcome":"저인산혈증","unit":"%","arms":[{"label":"인 함유 보충액","n":45,"value":15.6},{"label":"인 없는 보충액","n":45,"value":68.9}],"effect":{"label":"보정 오즈비","kind":"ratio","estimate":0.05,"interval":{"low":0.01,"high":0.18,"level":95},"lowerLabel":"줄어듦","upperLabel":"늘어남"},"secondary":{"label":"함께 볼 결과","lines":["저혈당: 인 함유군 8.9%, 대조군 0% (P=0.042)","크레아티닌·SOFA 점수는 차이 없음"]},"conclusion":["저인산혈증은 크게 줄었다.","저혈당은 인 함유군에서만 나왔다"]}
 ```
 
 #### 어떤 연구

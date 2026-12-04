@@ -107,11 +107,13 @@ Four types that put one story on one figure. Every text field is short on purpos
 - `items`: 2–5 `{label ≤28, lines: 1–2 strings ≤36, figure?: {value ≤12, label ≤14}}`.
 - `shift` (optional): `{label ≤60, before: {label ≤14, value 0–100}, after: {label ≤14, value 0–100}}` — one percentage that moves.
 - `steps` (optional): 2–5 `{when ≤10, label ≤24, state?: done|today|next}`.
+- Layout: when every line is about 14 characters or fewer (and the label 11 or fewer), the figure tile sits beside the text; longer lines keep the stacked layout.
 
 ### `before-after` — the same item before and after
 
 - `changes`: 1–5 `{label ≤32, before ≤12, after ≤12, delta? ≤10}`. Give `delta` only when the source states it; do not calculate one.
 - `rates` (optional): `{label ≤24, unit ≤8, rows: 2–6 {label ≤24, value ≥0, note? ≤30}}` drawn as bars on one shared scale.
+  Rows with labels of about 9 characters or fewer are drawn on one line (label, bar, value); longer labels keep the bar underneath.
 - `notes` (optional): 0–2 strings ≤60.
 
 ### `decision-flow` — a rule with cut-offs, then what the study found
