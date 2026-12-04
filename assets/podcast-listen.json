@@ -1889,6 +1889,222 @@
      "cat": "parenting"
     }
    ]
+  },
+  "2026-12-05": {
+   "date": "2026-12-05",
+   "title": "땡이네 뉴스 — 2026년 12월 5일",
+   "audio": "assets/daily-audio/2026-12-05-news.mp3",
+   "durationSec": 885,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "오후부터 비, 밤에 가장 세다",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 36.99,
+     "title": "내일도 비, 월요일 밤에 갠다",
+     "group": "weather",
+     "label": "날씨",
+     "id": "item-0-0",
+     "cat": "weather"
+    },
+    {
+     "start": 65.29,
+     "title": "나스닥 급락, 오픈에이아이 매출 부진",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 127.38,
+     "title": "미국 일자리 육천 개 감소",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 173.11,
+     "title": "코스피 오 퍼센트 급락",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 216.05,
+     "title": "중환자 투석 보충액과 인",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 262.86,
+     "title": "노쇠한 어르신의 근력 운동",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 304.43,
+     "title": "다시 늘어난 아이들의 사구체신염",
+     "group": "health",
+     "label": "건강",
+     "id": "item-1-0",
+     "cat": "health"
+    },
+    {
+     "start": 344.35,
+     "title": "팔십 년 숙성 글렌리벳, 서울 전시",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 378.89,
+     "title": "국내 연말 한정판",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-0-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 398.79,
+     "title": "보틀드 인 본드",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-2-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 420.37,
+     "title": "엔비디아 급락, 분기보고서가 늦어진다",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 477.38,
+     "title": "양자내성암호 표준은 신뢰 유지",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-2-0",
+     "cat": "tech"
+    },
+    {
+     "start": 507.43,
+     "title": "구글의 의료용 공개 모델",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-1",
+     "cat": "tech"
+    },
+    {
+     "start": 529.37,
+     "title": "공공의료 오 개년 계획 확정",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 574.57,
+     "title": "당뇨병 약 급여 원칙 논의",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-1-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 595.69,
+     "title": "의료질평가 개편",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-2-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 621.14,
+     "title": "망미동 광안에이구역 본계약",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 659.86,
+     "title": "세금 기준이 보유에서 거주로",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-2-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 691.04,
+     "title": "지방 대출 한도 유예는 이달 말까지",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-3-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 712.55,
+     "title": "페덱마저 일본으로 가나",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 739.86,
+     "title": "직장폐쇄 사흘째, 양쪽 모두 버티기",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-1-0",
+     "cat": "sports"
+    },
+    {
+     "start": 767.01,
+     "title": "오늘 오전 엔비에이컵 팔강",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-2-0",
+     "cat": "sports"
+    },
+    {
+     "start": 789.65,
+     "title": "이미 태어난 아이의 아동수당",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 832.98,
+     "title": "겨울 어린이 제품 리콜",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-2-0",
+     "cat": "parenting"
+    },
+    {
+     "start": 869.32,
+     "title": "독감 새 수치는 아직",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-2-1",
+     "cat": "parenting"
+    }
+   ]
   }
  }
 }
