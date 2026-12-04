@@ -1705,6 +1705,190 @@
      "cat": "parenting"
     }
    ]
+  },
+  "2026-12-04": {
+   "date": "2026-12-04",
+   "title": "땡이네 뉴스 — 2026년 12월 4일",
+   "audio": "assets/daily-audio/2026-12-04-news.mp3",
+   "durationSec": 926,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "맑고 낮 19도, 주말엔 큰비",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 67.04,
+     "title": "반도체 지수 3.9% 급등, 엔비디아만 하락",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 150.42,
+     "title": "미국 실업수당 57년 만에 최저",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 193.31,
+     "title": "비트코인 급락, 보안주 급등",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-1",
+     "cat": "financial"
+    },
+    {
+     "start": 222.09,
+     "title": "원·달러 1,321원, 코스피 5,518",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 247.16,
+     "title": "이번 주 연구 세 편",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 257.62,
+     "title": "심방세동과 1년 운동 — 노르웨이 무작위 시험",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 305.29,
+     "title": "투석 환자의 멜라토닌",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-1",
+     "cat": "health"
+    },
+    {
+     "start": 335.08,
+     "title": "고령 환자, 투석 대 보존 치료",
+     "group": "health",
+     "label": "건강",
+     "id": "item-1-0",
+     "cat": "health"
+    },
+    {
+     "start": 389.74,
+     "title": "내추럴 컬러와 논 칠 필터드",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 450.06,
+     "title": "AI가 암호의 약점을 찾았다",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 524.05,
+     "title": "젠슨 황 상원 청문회",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-0",
+     "cat": "tech"
+    },
+    {
+     "start": 552.93,
+     "title": "엔비디아 빼고 오른 반도체",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-1",
+     "cat": "tech"
+    },
+    {
+     "start": 576.17,
+     "title": "복지부 내년 예산 153조 확정",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 635.67,
+     "title": "약제급여평가위원회 결과",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 664.43,
+     "title": "서울 아파트값 95주 만에 하락",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 708.42,
+     "title": "올해 부산, 해운대·동래·수영만 올랐다",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-0-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 747.1,
+     "title": "구자욱, 8년 308억 원에 SSG행",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 783.53,
+     "title": "손흥민의 LAFC 탈락",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 806.79,
+     "title": "NBA 관심 팀 결과",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-1-0",
+     "cat": "sports"
+    },
+    {
+     "start": 837.16,
+     "title": "아동기본수당, 월 20만~30만 원",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 882.64,
+     "title": "독감, 초등학생이 가장 많다",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-0-0",
+     "cat": "parenting"
+    }
+   ]
   }
  }
 }

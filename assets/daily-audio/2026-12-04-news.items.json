@@ -1,0 +1,156 @@
+[
+ {
+  "n": "날씨 1",
+  "id": "todays-story",
+  "title": "맑고 낮 19도, 주말엔 큰비",
+  "covered": true,
+  "cat": "weather"
+ },
+ {
+  "n": "경제 1",
+  "id": "todays-story",
+  "title": "반도체 지수 3.9% 급등, 엔비디아만 하락",
+  "covered": true,
+  "cat": "financial"
+ },
+ {
+  "n": "경제 2",
+  "id": "item-0-0",
+  "title": "미국 실업수당 57년 만에 최저",
+  "covered": true,
+  "cat": "financial"
+ },
+ {
+  "n": "경제 3",
+  "id": "item-0-1",
+  "title": "비트코인 급락, 보안주 급등",
+  "covered": true,
+  "cat": "financial"
+ },
+ {
+  "n": "경제 4",
+  "id": "item-1-0",
+  "title": "원·달러 1,321원, 코스피 5,518",
+  "covered": true,
+  "cat": "financial"
+ },
+ {
+  "n": "건강 1",
+  "id": "todays-story",
+  "title": "이번 주 연구 세 편",
+  "covered": true,
+  "cat": "health"
+ },
+ {
+  "n": "건강 2",
+  "id": "item-0-0",
+  "title": "심방세동과 1년 운동 — 노르웨이 무작위 시험",
+  "covered": true,
+  "cat": "health"
+ },
+ {
+  "n": "건강 3",
+  "id": "item-0-1",
+  "title": "투석 환자의 멜라토닌",
+  "covered": true,
+  "cat": "health"
+ },
+ {
+  "n": "건강 4",
+  "id": "item-1-0",
+  "title": "고령 환자, 투석 대 보존 치료",
+  "covered": true,
+  "cat": "health"
+ },
+ {
+  "n": "리쿼 1",
+  "id": "todays-story",
+  "title": "내추럴 컬러와 논 칠 필터드",
+  "covered": true,
+  "cat": "liquor"
+ },
+ {
+  "n": "기술 1",
+  "id": "todays-story",
+  "title": "AI가 암호의 약점을 찾았다",
+  "covered": true,
+  "cat": "tech"
+ },
+ {
+  "n": "기술 2",
+  "id": "item-0-0",
+  "title": "젠슨 황 상원 청문회",
+  "covered": true,
+  "cat": "tech"
+ },
+ {
+  "n": "기술 3",
+  "id": "item-0-1",
+  "title": "엔비디아 빼고 오른 반도체",
+  "covered": true,
+  "cat": "tech"
+ },
+ {
+  "n": "의료 1",
+  "id": "todays-story",
+  "title": "복지부 내년 예산 153조 확정",
+  "covered": true,
+  "cat": "medpolicy"
+ },
+ {
+  "n": "의료 2",
+  "id": "item-0-0",
+  "title": "약제급여평가위원회 결과",
+  "covered": true,
+  "cat": "medpolicy"
+ },
+ {
+  "n": "부동산 1",
+  "id": "todays-story",
+  "title": "서울 아파트값 95주 만에 하락",
+  "covered": true,
+  "cat": "realestate"
+ },
+ {
+  "n": "부동산 2",
+  "id": "item-0-0",
+  "title": "올해 부산, 해운대·동래·수영만 올랐다",
+  "covered": true,
+  "cat": "realestate"
+ },
+ {
+  "n": "스포츠 1",
+  "id": "todays-story",
+  "title": "구자욱, 8년 308억 원에 SSG행",
+  "covered": true,
+  "cat": "sports"
+ },
+ {
+  "n": "스포츠 2",
+  "id": "item-0-0",
+  "title": "손흥민의 LAFC 탈락",
+  "covered": true,
+  "cat": "sports"
+ },
+ {
+  "n": "스포츠 3",
+  "id": "item-1-0",
+  "title": "NBA 관심 팀 결과",
+  "covered": true,
+  "cat": "sports"
+ },
+ {
+  "n": "육아 1",
+  "id": "todays-story",
+  "title": "아동기본수당, 월 20만~30만 원",
+  "covered": true,
+  "cat": "parenting"
+ },
+ {
+  "n": "육아 2",
+  "id": "item-0-0",
+  "title": "독감, 초등학생이 가장 많다",
+  "covered": true,
+  "cat": "parenting"
+ }
+]
