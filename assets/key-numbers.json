@@ -214,5 +214,36 @@
    "cat": "weather",
    "id": "todays-story"
   }
+ ],
+ "2026-12-04": [
+  {
+   "label": "필라델피아 반도체",
+   "value": "+3.90%",
+   "note": "3일 종가 10,002.29",
+   "tone": "up",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "원·달러 환율",
+   "value": "1,321.3원",
+   "note": "26개월 만에 최저",
+   "cat": "financial",
+   "id": "item-1-0"
+  },
+  {
+   "label": "구자욱 SSG 계약",
+   "value": "308억 원",
+   "note": "8년 · 역대 최고액",
+   "cat": "sports",
+   "id": "todays-story"
+  },
+  {
+   "label": "부산 낮 기온",
+   "value": "19도",
+   "note": "아침 10도 · 주말 큰비",
+   "cat": "weather",
+   "id": "todays-story"
+  }
  ]
 }
