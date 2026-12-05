@@ -2105,6 +2105,230 @@
      "cat": "parenting"
     }
    ]
+  },
+  "2026-12-06": {
+   "date": "2026-12-06",
+   "title": "땡이네 뉴스 — 2026년 12월 6일",
+   "audio": "assets/daily-audio/2026-12-06-news.mp3",
+   "durationSec": 786,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "종일 비, 낮부터 밤까지 세다",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 51.63,
+     "title": "내일도 비 소식",
+     "group": "weather",
+     "label": "날씨",
+     "id": "item-0-0",
+     "cat": "weather"
+    },
+    {
+     "start": 64.9,
+     "title": "바다와 바람",
+     "group": "weather",
+     "label": "날씨",
+     "id": "item-0-1",
+     "cat": "weather"
+    },
+    {
+     "start": 80.08,
+     "title": "구일에 몰린 세 가지",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 124.08,
+     "title": "금리 인상 확률 백 퍼센트",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 149.76,
+     "title": "원 달러 환율과 코스피",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 175.38,
+     "title": "패혈증 신대체요법, 퇴원 뒤 예후",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 218.96,
+     "title": "임시 투석 도관 감염은 첫 두 주에",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 245.61,
+     "title": "아이 잠 문제, 부모용 온라인 프로그램",
+     "group": "health",
+     "label": "건강",
+     "id": "item-2-0",
+     "cat": "health"
+    },
+    {
+     "start": 267.94,
+     "title": "브라운포맨 상반기 매출 감소",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 289.2,
+     "title": "준마이 긴조 신주 두 곳",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-1-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 314.14,
+     "title": "사케 특정명칭 여덟 가지",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-2-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 356.82,
+     "title": "엔비디아 내부통제 결함 공시",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 392.83,
+     "title": "에스케이하이닉스 뉴욕 공장 철회",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-2-0",
+     "cat": "tech"
+    },
+    {
+     "start": 416.14,
+     "title": "웅진씽크빅 정보 유출",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-3-0",
+     "cat": "tech"
+    },
+    {
+     "start": 437.91,
+     "title": "전공의 모집, 비수도권 내과는 절반도 못 채웠다",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 483.92,
+     "title": "식약처 신속심사 사 년, 예순두 개 허가",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-1-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 500.56,
+     "title": "마운자로 급여가 늦어지는 이유",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-1-1",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 526.7,
+     "title": "지방 새 아파트 입주, 십사 년 만에 최저",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 571.83,
+     "title": "비거주 일주택자 전세대출, 새해부터 제한",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-2-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 605.44,
+     "title": "원태인은 삼성에 남는다",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 631.05,
+     "title": "페덱은 지바 롯데로",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 655.29,
+     "title": "샌안토니오 엔비에이컵 사강",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-2-0",
+     "cat": "sports"
+    },
+    {
+     "start": 682.01,
+     "title": "필라델피아는 탈락",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-2-1",
+     "cat": "sports"
+    },
+    {
+     "start": 701.12,
+     "title": "독감 의심환자, 육 주째 증가",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 737.24,
+     "title": "내년 보육 예산, 이천육백육십억 원 증가",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-0-0",
+     "cat": "parenting"
+    },
+    {
+     "start": 760.24,
+     "title": "노로바이러스, 열 명 중 넷이 영유아",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-2-0",
+     "cat": "parenting"
+    }
+   ]
   }
  }
 }
