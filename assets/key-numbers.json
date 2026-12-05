@@ -284,5 +284,44 @@
    "cat": "realestate",
    "id": "todays-story"
   }
+ ],
+ "2026-12-06": [
+  {
+   "label": "부산 낮 기온",
+   "value": "17도",
+   "note": "종일 비 · 낮부터 밤 시간당 20㎜ 안팎",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "연준 인상 확률",
+   "value": "100%",
+   "note": "0.25%포인트 95.6% · 결정은 9일(현지)",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "패혈증 신대체요법 1년 사망률",
+   "value": "49.7%",
+   "note": "받지 않은 군 24.7% · 퇴원 뒤 5년은 비슷",
+   "cat": "health",
+   "id": "todays-story"
+  },
+  {
+   "label": "독감 의심환자",
+   "value": "48.2명",
+   "note": "외래 1,000명당 · 48주차, 6주 연속 증가",
+   "tone": "up",
+   "cat": "parenting",
+   "id": "todays-story"
+  },
+  {
+   "label": "웸반야마",
+   "value": "40점",
+   "note": "NBA컵 8강 댈러스전 129–122 승, 4강 진출",
+   "tone": "up",
+   "cat": "sports",
+   "id": "item-2-0"
+  }
  ]
 }
