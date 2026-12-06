@@ -2329,6 +2329,238 @@
      "cat": "parenting"
     }
    ]
+  },
+  "2026-12-07": {
+   "date": "2026-12-07",
+   "title": "땡이네 뉴스 — 2026년 12월 7일",
+   "audio": "assets/daily-audio/2026-12-07-news.mp3",
+   "durationSec": 745,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "퇴근길에 가장 센 비",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 48.7,
+     "title": "비는 십일까지, 기온은 내려간다",
+     "group": "weather",
+     "label": "날씨",
+     "id": "item-0-0",
+     "cat": "weather"
+    },
+    {
+     "start": 71.17,
+     "title": "바다는 풍랑특보",
+     "group": "weather",
+     "label": "날씨",
+     "id": "item-0-1",
+     "cat": "weather"
+    },
+    {
+     "start": 84.14,
+     "title": "연준 결정은 십일 새벽 네 시",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 117.26,
+     "title": "오늘 오전 열한 시, 나스닥 야간 세션",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 137.14,
+     "title": "코스피는 주간 육 점 육 삼 퍼센트 상승",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-1",
+     "cat": "financial"
+    },
+    {
+     "start": 159.84,
+     "title": "브로드컴 실적 예상",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-2-0",
+     "cat": "financial"
+    },
+    {
+     "start": 178.62,
+     "title": "출혈 위험 환자 투석, 구연산 대 전희석",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 218.22,
+     "title": "동정맥루 혈전과 항혈소판제",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 239.44,
+     "title": "투석 중 운동 십이 주",
+     "group": "health",
+     "label": "건강",
+     "id": "item-1-0",
+     "cat": "health"
+    },
+    {
+     "start": 257.64,
+     "title": "임신부 알에스브이 백신, 덴마크 첫 겨울",
+     "group": "health",
+     "label": "건강",
+     "id": "item-2-0",
+     "cat": "health"
+    },
+    {
+     "start": 275.41,
+     "title": "십이월 새 위스키",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 302.58,
+     "title": "홋카이도와 니가타 신주",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-1-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 322.79,
+     "title": "재패니즈 위스키 기준",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-2-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 350.76,
+     "title": "암호 약점 찾은 두 회사",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 384.96,
+     "title": "엔비디아 회계, 새 쟁점",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-2-0",
+     "cat": "tech"
+    },
+    {
+     "start": 406.06,
+     "title": "에스케이하이닉스의 엔비디아 비중",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-2-1",
+     "cat": "tech"
+    },
+    {
+     "start": 427.84,
+     "title": "약평위, 파브리병 신약 조건부 통과",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 460.89,
+     "title": "실로스타졸 은행엽 복합제 재평가",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-2-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 484.61,
+     "title": "만성신부전증 환자 삼십육만 명",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-3-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 510.73,
+     "title": "일광 더 에스 청약 시작",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 558.18,
+     "title": "지방 스트레스 디에스알",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-3-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 589.6,
+     "title": "원태인 사 년 백구십오억 원",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 616.51,
+     "title": "샌안토니오 준결승 상대는 멤피스",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-2-0",
+     "cat": "sports"
+    },
+    {
+     "start": 645.03,
+     "title": "엘에이에프시 새 감독 낭시",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-3-0",
+     "cat": "sports"
+    },
+    {
+     "start": 667.14,
+     "title": "겨울방학 틈새돌봄",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 702.9,
+     "title": "영유아 호흡기 바이러스 입원",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-3-0",
+     "cat": "parenting"
+    },
+    {
+     "start": 730.41,
+     "title": "부산시 예산, 십일 본회의",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-4-0",
+     "cat": "parenting"
+    }
+   ]
   }
  }
 }
