@@ -323,5 +323,44 @@
    "cat": "sports",
    "id": "item-2-0"
   }
+ ],
+ "2026-12-07": [
+  {
+   "label": "부산 퇴근길 비",
+   "value": "시간당 10~20㎜",
+   "note": "오후 3~6시 · 기온 14~17도",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "연준 결정 발표",
+   "value": "10일 04:00",
+   "note": "0.25%포인트 인상 확률 95.6% · 트럼프는 대폭 인하 요구",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "출혈 위험 환자 4시간 투석 완료율",
+   "value": "96% 대 83%",
+   "note": "구연산 대 전희석 HDF · 무작위 60명, P=0.11",
+   "cat": "health",
+   "id": "todays-story"
+  },
+  {
+   "label": "만성신부전증 진료 인원",
+   "value": "36만 3,000명",
+   "note": "2025년, 5.23% 증가 · 12개 만성질환 중 증가율 1위",
+   "tone": "up",
+   "cat": "medpolicy",
+   "id": "item-3-0"
+  },
+  {
+   "label": "원태인 FA 계약",
+   "value": "4년 최대 195억 원",
+   "note": "투수 역대 최고액 · 계약금 100억 원",
+   "tone": "up",
+   "cat": "sports",
+   "id": "todays-story"
+  }
  ]
 }
