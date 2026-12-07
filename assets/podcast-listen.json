@@ -2561,6 +2561,270 @@
      "cat": "parenting"
     }
    ]
+  },
+  "2026-12-08": {
+   "date": "2026-12-08",
+   "title": "땡이네 뉴스 — 2026년 12월 8일",
+   "audio": "assets/daily-audio/2026-12-08-news.mp3",
+   "durationSec": 790,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "약한 비가 오락가락, 십사 도에서 십칠 도",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 31.92,
+     "title": "내일은 낮에도 십이 도 안팎",
+     "group": "weather",
+     "label": "날씨",
+     "id": "item-0-0",
+     "cat": "weather"
+    },
+    {
+     "start": 55.31,
+     "title": "반도체 지수 구천 아래로",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 90.42,
+     "title": "연준 회의 오늘 밤 시작",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 109.96,
+     "title": "원 달러 천삼백십사 원대",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 127.75,
+     "title": "이번 주 실적, 시놉시스와 브로드컴",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-2-0",
+     "cat": "financial"
+    },
+    {
+     "start": 149.31,
+     "title": "대만 증시 오 퍼센트 급락",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-3-0",
+     "cat": "financial"
+    },
+    {
+     "start": 167.03,
+     "title": "흡착막 필터와 삼십 일 사망",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 200.01,
+     "title": "주말에 몰아서 하는 운동",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 228.16,
+     "title": "십팔 개월 아이의 화면 시간",
+     "group": "health",
+     "label": "건강",
+     "id": "item-1-0",
+     "cat": "health"
+    },
+    {
+     "start": 258.24,
+     "title": "올드 포레스터 웨어하우스 엘",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 285.58,
+     "title": "나라 하나토모에 신주",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-1-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 302.68,
+     "title": "생주와 원주",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-2-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 330.12,
+     "title": "엘지에너지솔루션 해킹, 세계 공장이 멈췄다",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 365.98,
+     "title": "디지털 헬스케어법, 의결 보류",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-0",
+     "cat": "tech"
+    },
+    {
+     "start": 379.42,
+     "title": "반도체 지수 하락, 엔비디아 목표가 하향",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-2-0",
+     "cat": "tech"
+    },
+    {
+     "start": 410.24,
+     "title": "테슬라와 스페이스엑스, 합병 논의 중단",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-3-0",
+     "cat": "tech"
+    },
+    {
+     "start": 429.3,
+     "title": "엘에프몰 고객 정보 유출",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-4-0",
+     "cat": "tech"
+    },
+    {
+     "start": 453.43,
+     "title": "복지위, 전담간호사 법제화 통과",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 481.34,
+     "title": "건보공단 특사경 법안",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 495.34,
+     "title": "내시경 수술 사용료 인상 고시",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-1-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 519.61,
+     "title": "아이지에이 신병증 신약 네페콘",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-2-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 546.14,
+     "title": "연말 대출, 문은 열렸지만 금리가 오른다",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 586.29,
+     "title": "동래구 온천 일구역, 시공사 찾는다",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-1-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 604.1,
+     "title": "지방 대출 한도 유예, 아직 발표 없다",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-3-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 618.66,
+     "title": "레이커스, 오클라호마시티 원정에서 백십칠 대 백십삼",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 652.84,
+     "title": "삼성, 오러클린과 아시아쿼터 계약",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 675.11,
+     "title": "메이저리그 직장폐쇄 엿새째, 약물 검사도 중단",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-1-0",
+     "cat": "sports"
+    },
+    {
+     "start": 688.22,
+     "title": "샌안토니오, 내일 오전 엔비에이컵 준결승",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-2-0",
+     "cat": "sports"
+    },
+    {
+     "start": 715.2,
+     "title": "아동수당법, 복지위 통과",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 749.05,
+     "title": "독감 검출률은 내렸다",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-3-0",
+     "cat": "parenting"
+    },
+    {
+     "start": 773.65,
+     "title": "영유아검진 심화평가 권고 늘어",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-4-0",
+     "cat": "parenting"
+    }
+   ]
   }
  }
 }
