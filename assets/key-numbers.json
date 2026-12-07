@@ -362,5 +362,46 @@
    "cat": "sports",
    "id": "todays-story"
   }
+ ],
+ "2026-12-08": [
+  {
+   "label": "부산 오늘",
+   "value": "14~17도",
+   "note": "약한 비 오락가락 · 내일은 낮 12도 안팎",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "필라델피아 반도체 지수",
+   "value": "8,991.85",
+   "note": "7일 −3.96% · 나스닥 −1.49%, 테슬라 −10.36%",
+   "tone": "down",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "원·달러 주간 종가",
+   "value": "1,314.4원",
+   "note": "8.3원 하락 · 2년 2개월 만에 최저",
+   "tone": "down",
+   "cat": "financial",
+   "id": "item-1-0"
+  },
+  {
+   "label": "흡착막 CRRT 30일 사망",
+   "value": "위험비 0.825",
+   "note": "일본 9,147명 관찰 연구 · 패혈증 환자 0.781",
+   "tone": "down",
+   "cat": "health",
+   "id": "todays-story"
+  },
+  {
+   "label": "아동기본수당(복지위 통과안)",
+   "value": "월 20만 원 이상",
+   "note": "지금 월 10만 원 · 내년 7월 시행, 법사위·본회의 남음",
+   "tone": "up",
+   "cat": "parenting",
+   "id": "todays-story"
+  }
  ]
 }
