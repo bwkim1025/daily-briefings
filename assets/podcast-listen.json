@@ -2825,6 +2825,278 @@
      "cat": "parenting"
     }
    ]
+  },
+  "2026-12-09": {
+   "date": "2026-12-09",
+   "title": "땡이네 뉴스 — 2026년 12월 9일",
+   "audio": "assets/daily-audio/2026-12-09-news.mp3",
+   "durationSec": 795,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "낮에도 십이 도, 약한 비가 오락가락",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 36.46,
+     "title": "비는 내일 밤에 그친다",
+     "group": "weather",
+     "label": "날씨",
+     "id": "item-0-0",
+     "cat": "weather"
+    },
+    {
+     "start": 57.59,
+     "title": "나스닥 반등, 반도체 지수는 또 하락",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 89.66,
+     "title": "연준 결정은 내일 새벽 네 시",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 115.08,
+     "title": "원 달러 천삼백이십 점 이 원",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 136.2,
+     "title": "시놉시스 실적, 예상 웃돌아",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-2-0",
+     "cat": "financial"
+    },
+    {
+     "start": 153.3,
+     "title": "신장 이식 전후 에플레레논",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 186.9,
+     "title": "결석 재발과 소변량",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 210.64,
+     "title": "알에스브이 예방 항체의 지속 기간",
+     "group": "health",
+     "label": "건강",
+     "id": "item-1-0",
+     "cat": "health"
+    },
+    {
+     "start": 233.86,
+     "title": "엉클 니어리스트 창업자 부부 기소",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 262.59,
+     "title": "인도, 붙잡아 둔 벌크 스카치 통관",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-0-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 282.9,
+     "title": "닷사이 발포 니고리 성탄 한정",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-1-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 295.36,
+     "title": "하루 지식, 테네시 위스키",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-2-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 320.25,
+     "title": "페이코 회원 육백육만 명 정보 유출",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 354.29,
+     "title": "앤트로픽, 암호 해독 연구 금지",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-0",
+     "cat": "tech"
+    },
+    {
+     "start": 371.64,
+     "title": "반도체 지수만 하락",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-2-0",
+     "cat": "tech"
+    },
+    {
+     "start": 395.89,
+     "title": "엘지에너지솔루션 공장 열세 곳 재가동",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-4-0",
+     "cat": "tech"
+    },
+    {
+     "start": 408.5,
+     "title": "건보공단 특사경법, 법사위 통과",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 445.27,
+     "title": "내과 전공의 지원율, 혼자 내렸다",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 474.48,
+     "title": "지역의사지원센터, 내년 일월 출범",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-1",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 486.75,
+     "title": "여보이 옵디보, 약가협상 연장",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-2-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 503.8,
+     "title": "미국 금리 결정 앞둔 주담대 금리",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 539.06,
+     "title": "용적률 완화법, 임시국회로",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-0-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 561.02,
+     "title": "일광 더 에스 일순위 접수",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-1-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 576.6,
+     "title": "동래 재개발 두 곳 시공사 확정",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-1-1",
+     "cat": "realestate"
+    },
+    {
+     "start": 602.19,
+     "title": "돌아온 커리, 사십칠 점",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 629.82,
+     "title": "골든글러브, 삼성은 빈손",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 658.55,
+     "title": "메이저리그 협상 재개",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-1-0",
+     "cat": "sports"
+    },
+    {
+     "start": 673.89,
+     "title": "샌안토니오 준결승, 오늘 오전",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-2-0",
+     "cat": "sports"
+    },
+    {
+     "start": 695.98,
+     "title": "학교 방문은 사전 예약으로",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 730.52,
+     "title": "부산시, 아동정책영향평가 최우수",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-0-0",
+     "cat": "parenting"
+    },
+    {
+     "start": 751.52,
+     "title": "아동수당법, 우대지역은 아직 미정",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-0-1",
+     "cat": "parenting"
+    },
+    {
+     "start": 772.62,
+     "title": "유보통합, 부산은 사례 공유",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-2-0",
+     "cat": "parenting"
+    }
+   ]
   }
  }
 }
