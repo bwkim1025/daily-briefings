@@ -403,5 +403,46 @@
    "cat": "parenting",
    "id": "todays-story"
   }
+ ],
+ "2026-12-09": [
+  {
+   "label": "부산 오늘",
+   "value": "10~12도",
+   "note": "약한 비 오락가락 · 북동풍에 체감 6~8도",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "나스닥 종합",
+   "value": "24,026.11",
+   "note": "8일 +0.84% · 반도체 지수는 −0.65%로 사흘째 하락",
+   "tone": "up",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "원·달러 주간 종가",
+   "value": "1,320.2원",
+   "note": "5.8원 상승 · 외국인 코스피 1조 원 순매도",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-1-0"
+  },
+  {
+   "label": "내과 전공의 지원율(복지부 집계)",
+   "value": "66.5%",
+   "note": "지난해보다 4.2%p 하락 · 필수 8개 과목은 72.4%",
+   "tone": "down",
+   "cat": "medpolicy",
+   "id": "item-0-0"
+  },
+  {
+   "label": "페이코 정보 유출",
+   "value": "약 606만 명",
+   "note": "개인 570만·가맹점 36만 · 계좌번호는 암호화 상태",
+   "tone": "down",
+   "cat": "tech",
+   "id": "todays-story"
+  }
  ]
 }
