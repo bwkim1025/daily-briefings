@@ -1,0 +1,240 @@
+[
+ {
+  "n": "날씨 1",
+  "id": "todays-story",
+  "title": "저녁까지 가끔 비, 낮 십이 도",
+  "covered": true,
+  "cat": "weather"
+ },
+ {
+  "n": "날씨 2",
+  "id": "item-0-0",
+  "title": "비는 밤에 그치고 내일 아침 오 도",
+  "covered": true,
+  "cat": "weather"
+ },
+ {
+  "n": "경제 1",
+  "id": "todays-story",
+  "title": "연준 금리 인상, 반도체 지수 급반등",
+  "covered": true,
+  "cat": "financial"
+ },
+ {
+  "n": "경제 2",
+  "id": "item-0-0",
+  "title": "점도표, 내년 두 번 더 인상",
+  "covered": true,
+  "cat": "financial"
+ },
+ {
+  "n": "경제 3",
+  "id": "item-0-1",
+  "title": "워시 의장과 대통령의 인하 요구",
+  "covered": true,
+  "cat": "financial"
+ },
+ {
+  "n": "경제 4",
+  "id": "item-1-0",
+  "title": "원 달러 천삼백십구 점 구 원",
+  "covered": true,
+  "cat": "financial"
+ },
+ {
+  "n": "건강 1",
+  "id": "todays-story",
+  "title": "투석혈관 협착, 약물 풍선 앞의 풍선",
+  "covered": true,
+  "cat": "health"
+ },
+ {
+  "n": "건강 2",
+  "id": "item-0-0",
+  "title": "버튼홀과 사다리 천자",
+  "covered": true,
+  "cat": "health"
+ },
+ {
+  "n": "건강 3",
+  "id": "item-1-0",
+  "title": "거북목 교정 운동",
+  "covered": true,
+  "cat": "health"
+ },
+ {
+  "n": "건강 4",
+  "id": "item-2-0",
+  "title": "영아 비타민 디, 많이 먹여도",
+  "covered": true,
+  "cat": "health"
+ },
+ {
+  "n": "리쿼 1",
+  "id": "todays-story",
+  "title": "산토리 위스키에 천억 엔 투자",
+  "covered": true,
+  "cat": "liquor"
+ },
+ {
+  "n": "리쿼 2",
+  "id": "item-0-0",
+  "title": "산토리 새 위스키 게이트",
+  "covered": true,
+  "cat": "liquor"
+ },
+ {
+  "n": "리쿼 3",
+  "id": "item-0-1",
+  "title": "엉클 니어리스트 민사 소송",
+  "covered": true,
+  "cat": "liquor"
+ },
+ {
+  "n": "리쿼 4",
+  "id": "item-2-0",
+  "title": "하루 지식 아이리시 위스키",
+  "covered": true,
+  "cat": "liquor"
+ },
+ {
+  "n": "기술 1",
+  "id": "todays-story",
+  "title": "브로드컴 매출 구십칠 퍼센트 증가",
+  "covered": true,
+  "cat": "tech"
+ },
+ {
+  "n": "기술 2",
+  "id": "item-1-0",
+  "title": "구글 제미나이 에이전트 출시",
+  "covered": true,
+  "cat": "tech"
+ },
+ {
+  "n": "기술 3",
+  "id": "item-2-0",
+  "title": "반도체 지수 삼 점 이 구 퍼센트 반등",
+  "covered": true,
+  "cat": "tech"
+ },
+ {
+  "n": "기술 4",
+  "id": "item-4-0",
+  "title": "엘지에너지솔루션 전 공장 재가동",
+  "covered": true,
+  "cat": "tech"
+ },
+ {
+  "n": "의료 1",
+  "id": "todays-story",
+  "title": "요양병원 간병비에 건강보험",
+  "covered": true,
+  "cat": "medpolicy"
+ },
+ {
+  "n": "의료 2",
+  "id": "item-0-0",
+  "title": "특사경법, 본회의 안건에서 빠져",
+  "covered": true,
+  "cat": "medpolicy"
+ },
+ {
+  "n": "의료 3",
+  "id": "item-0-1",
+  "title": "부산대병원 신관 착수비",
+  "covered": true,
+  "cat": "medpolicy"
+ },
+ {
+  "n": "의료 4",
+  "id": "item-2-0",
+  "title": "췌장암 신약, 환자들의 요구",
+  "covered": true,
+  "cat": "medpolicy"
+ },
+ {
+  "n": "부동산 1",
+  "id": "todays-story",
+  "title": "분양전망지수, 부산이 가장 낮다",
+  "covered": true,
+  "cat": "realestate"
+ },
+ {
+  "n": "부동산 2",
+  "id": "item-0-0",
+  "title": "미국 금리 인상과 대출",
+  "covered": true,
+  "cat": "realestate"
+ },
+ {
+  "n": "부동산 3",
+  "id": "item-1-0",
+  "title": "해운대 우동삼구역 갈등",
+  "covered": true,
+  "cat": "realestate"
+ },
+ {
+  "n": "부동산 4",
+  "id": "item-3-0",
+  "title": "지방 대출 규제 유예",
+  "covered": true,
+  "cat": "realestate"
+ },
+ {
+  "n": "스포츠 1",
+  "id": "todays-story",
+  "title": "샌안토니오, 이 년 연속 엔비에이컵 결승",
+  "covered": true,
+  "cat": "sports"
+ },
+ {
+  "n": "스포츠 2",
+  "id": "item-2-0",
+  "title": "결승은 토요일 오전 열 시 보스턴전",
+  "covered": true,
+  "cat": "sports"
+ },
+ {
+  "n": "스포츠 3",
+  "id": "item-0-0",
+  "title": "삼성 외국인 재계약, 걸림돌은 연봉 상한",
+  "covered": true,
+  "cat": "sports"
+ },
+ {
+  "n": "스포츠 4",
+  "id": "item-1-0",
+  "title": "메이저리그 노사 협상, 내일 뉴욕에서",
+  "covered": true,
+  "cat": "sports"
+ },
+ {
+  "n": "스포츠 5",
+  "id": "item-3-0",
+  "title": "엘에이 에프시 낭시 감독 취임",
+  "covered": true,
+  "cat": "sports"
+ },
+ {
+  "n": "육아 1",
+  "id": "todays-story",
+  "title": "겨울방학 틈새돌봄 신청",
+  "covered": true,
+  "cat": "parenting"
+ },
+ {
+  "n": "육아 2",
+  "id": "item-0-0",
+  "title": "부산시 내년 예산 의결",
+  "covered": true,
+  "cat": "parenting"
+ },
+ {
+  "n": "육아 3",
+  "id": "item-2-0",
+  "title": "부산교육청 학부모 강연",
+  "covered": true,
+  "cat": "parenting"
+ }
+]
