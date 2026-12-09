@@ -444,5 +444,53 @@
    "cat": "tech",
    "id": "todays-story"
   }
+ ],
+ "2026-12-10": [
+  {
+   "label": "부산 오늘",
+   "value": "9~12도",
+   "note": "저녁까지 가끔 비 · 체감 6~8도, 밤에 그친다",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "미국 기준금리",
+   "value": "4.00~4.25%",
+   "note": "0.25%p 인상 · 내년 말 중간값 4.625%",
+   "tone": "up",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "필라델피아 반도체",
+   "value": "9,228.14",
+   "note": "9일 +3.29% · 나스닥100은 +0.60%",
+   "tone": "up",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "원·달러 주간 종가",
+   "value": "1,319.9원",
+   "note": "0.3원 하락 · 연준 결정 전 종가",
+   "tone": "down",
+   "cat": "financial",
+   "id": "item-1-0"
+  },
+  {
+   "label": "요양병원 간병비 본인부담(정부안)",
+   "value": "20~30%",
+   "note": "내년 335곳 시범 · 월 약 36만~79만 원",
+   "cat": "medpolicy",
+   "id": "todays-story"
+  },
+  {
+   "label": "부산 분양전망지수(12월)",
+   "value": "55.0",
+   "note": "전월 61.9 · 17개 시도 중 최저, 전국은 72.9",
+   "tone": "down",
+   "cat": "realestate",
+   "id": "todays-story"
+  }
  ]
 }
