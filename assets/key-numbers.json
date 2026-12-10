@@ -492,5 +492,60 @@
    "cat": "realestate",
    "id": "todays-story"
   }
+ ],
+ "2026-12-11": [
+  {
+   "label": "부산 오늘",
+   "value": "7~13도",
+   "note": "비 그치고 포근 · 아침 체감 3~5도, 오후 구름",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "나스닥 종합",
+   "value": "23,334.30",
+   "note": "10일 −3.03% · 다우 −3.13%, S&P500 −2.91%",
+   "tone": "down",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "필라델피아 반도체",
+   "value": "−4.7%",
+   "note": "10일 등락률 · 종가는 확인하지 못했다",
+   "tone": "down",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "원·달러 주간 종가",
+   "value": "1,321.2원",
+   "note": "1.3원 상승 · 야간 1,327원 안팎까지",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-1-0"
+  },
+  {
+   "label": "미국 11월 소비자물가",
+   "value": "3.7%",
+   "note": "예상 부합 · 근원 2.9%, 1월 인상 확률 약 80%",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "지방 스트레스 DSR 2단계",
+   "value": "내년 6월 말까지",
+   "note": "세 번째 연장 · 지방 스트레스 금리 1.5%, 적용비율 50%",
+   "cat": "realestate",
+   "id": "todays-story"
+  },
+  {
+   "label": "독감 의심환자(49주차)",
+   "value": "54.1명",
+   "note": "전주 48.2명 · 7주 연속 증가, 검출률 42.2%",
+   "tone": "up",
+   "cat": "parenting",
+   "id": "todays-story"
+  }
  ]
 }
