@@ -3377,6 +3377,238 @@
      "cat": "parenting"
     }
    ]
+  },
+  "2026-12-11": {
+   "date": "2026-12-11",
+   "title": "땡이네 뉴스 — 2026년 12월 11일",
+   "audio": "assets/daily-audio/2026-12-11-news.mp3",
+   "durationSec": 891,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "비 그치고 낮 십삼 도",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 42.34,
+     "title": "내일은 맑고 아침 사 도",
+     "group": "weather",
+     "label": "날씨",
+     "id": "item-0-0",
+     "cat": "weather"
+    },
+    {
+     "start": 67.57,
+     "title": "뉴욕 세 지수 삼 퍼센트 안팎 급락",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 121.79,
+     "title": "미국 십일월 소비자물가 삼 점 칠 퍼센트",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 159.43,
+     "title": "원 달러 천삼백이십일 점 이 원, 야간에 더 올라",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 185.02,
+     "title": "코스피는 일 점 칠 일 퍼센트 올랐다",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-1",
+     "cat": "financial"
+    },
+    {
+     "start": 215.58,
+     "title": "중환자 신대체요법 용량과 사망",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 260.46,
+     "title": "투석 도관 잠금액, 구연산과 헤파린",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 289.55,
+     "title": "마취에서 깨는 아이는 옆으로",
+     "group": "health",
+     "label": "건강",
+     "id": "item-2-0",
+     "cat": "health"
+    },
+    {
+     "start": 327.12,
+     "title": "인도, 붙잡은 스카치 오만 리터 풀었다",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 365.04,
+     "title": "러셀 리저브 싱글 릭하우스, 미국 밖에선 한국뿐",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-0-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 399.16,
+     "title": "앤스로픽용 데이터센터 공사 중단, 나스닥 급락",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 427.26,
+     "title": "클로드 듀엣, 한국 포함 백오십삼 개국 출시",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-1-0",
+     "cat": "tech"
+    },
+    {
+     "start": 454.39,
+     "title": "엔비디아, 시한 오십 분 전에 보고서 제출",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-2-0",
+     "cat": "tech"
+    },
+    {
+     "start": 472.85,
+     "title": "젠슨 황, 하원 정보위 비공개 청문",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-2-1",
+     "cat": "tech"
+    },
+    {
+     "start": 493.78,
+     "title": "엘지 계열 해킹, 오늘 민관 합동조사 시작",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-4-0",
+     "cat": "tech"
+    },
+    {
+     "start": 511.55,
+     "title": "육기 상급종합병원 윤곽, 네 곳이 최소기준 미달",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 563.99,
+     "title": "특사경법 십일에도 본회의 불발, 의협은 일월 총궐기",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 598.03,
+     "title": "내과의사회, 검사 수가 인하 손익 추계 공개 요구",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-1-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 627.72,
+     "title": "지방 스트레스 디에스알 이 단계, 내년 유월 말까지 연장",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 672.75,
+     "title": "서울 아파트값 이 주째 하락, 과천과 분당도 내림세",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-0-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 701.29,
+     "title": "부산 매매는 더 내리고 해운대 전세는 올랐다",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-1-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 729.86,
+     "title": "엔비에이컵 결승 앞둔 샌안토니오 부상",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 763.54,
+     "title": "삼성, 구자욱 보상 선택 시한",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 784.76,
+     "title": "메이저리그 첫 협상, 한 시간 못 채워",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-1-0",
+     "cat": "sports"
+    },
+    {
+     "start": 808.23,
+     "title": "낭시 감독, 손흥민에게도 같은 기준",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-3-0",
+     "cat": "sports"
+    },
+    {
+     "start": 828.93,
+     "title": "독감 의심환자 칠 주째 증가",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 866.54,
+     "title": "부산시 내년 예산 확정",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-0-0",
+     "cat": "parenting"
+    }
+   ]
   }
  }
 }
