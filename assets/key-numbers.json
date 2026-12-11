@@ -547,5 +547,62 @@
    "cat": "parenting",
    "id": "todays-story"
   }
+ ],
+ "2026-12-12": [
+  {
+   "label": "부산 오늘",
+   "value": "3~13도",
+   "note": "맑음 · 아침 체감 0도, 비는 내일 밤부터 5mm 안팎",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "나스닥100",
+   "value": "26,312.85",
+   "note": "11일 +1.28% · 나스닥 +1.09%, S&P500 +0.28%, 다우 −0.31%",
+   "tone": "up",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "필라델피아 반도체",
+   "value": "+4.24%",
+   "note": "11일 종가 9,167.84 · 전날은 4.7% 내렸다",
+   "tone": "up",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "원·달러 주간 종가",
+   "value": "1,327.7원",
+   "note": "6.5원 상승 · 장중 1,335.3원, 야간 종가는 확인하지 못했다",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-1-0"
+  },
+  {
+   "label": "투석 뗀 뒤 MRA 병용",
+   "value": "사망 1.22배",
+   "note": "SGLT2 억제제 단독 대비 · 고칼륨혈증 1.40배, 5,714명 관찰 연구",
+   "tone": "up",
+   "cat": "health",
+   "id": "todays-story"
+  },
+  {
+   "label": "수영구 아파트 매매",
+   "value": "−0.04%",
+   "note": "12월 7일 기준 · 지난주 +0.01%에서 하락 전환, 해운대 +0.02%",
+   "tone": "down",
+   "cat": "realestate",
+   "id": "todays-story"
+  },
+  {
+   "label": "독감 7~12세 의심환자",
+   "value": "125.9명",
+   "note": "49주차 외래 1,000명당 · 1~6세 66.3명, 전체 54.1명",
+   "tone": "up",
+   "cat": "parenting",
+   "id": "todays-story"
+  }
  ]
 }
