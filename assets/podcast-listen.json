@@ -3609,6 +3609,222 @@
      "cat": "parenting"
     }
    ]
+  },
+  "2026-12-12": {
+   "date": "2026-12-12",
+   "title": "땡이네 뉴스 — 2026년 12월 12일",
+   "audio": "assets/daily-audio/2026-12-12-news.mp3",
+   "durationSec": 818,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "아침 삼 도, 낮 십삼 도",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 36.92,
+     "title": "내일 밤부터 비",
+     "group": "weather",
+     "label": "날씨",
+     "id": "item-0-0",
+     "cat": "weather"
+    },
+    {
+     "start": 57.44,
+     "title": "뉴욕 혼조, 반도체 반등",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 101.94,
+     "title": "연준 인사들, 추가 인상 쪽",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 137.49,
+     "title": "원 달러 천삼백이십칠 원대",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 158.59,
+     "title": "코스피 오 퍼센트 급락",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-1",
+     "cat": "financial"
+    },
+    {
+     "start": 198.13,
+     "title": "투석 뗀 뒤 알도스테론 길항제 병용",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 250.52,
+     "title": "투석량과 사망, 성별과 나이에 따라",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 290.46,
+     "title": "미국 알에스브이 입원, 두 돌 전이 대부분",
+     "group": "health",
+     "label": "건강",
+     "id": "item-2-0",
+     "cat": "health"
+    },
+    {
+     "start": 323.86,
+     "title": "부커스 올해 마지막 배치",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 352.35,
+     "title": "라이 위스키는 호밀 오십일 퍼센트",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-2-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 374.46,
+     "title": "오픈에이아이 새 모델, 하루 넘게 혼자 일한다",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 411.78,
+     "title": "앤스로픽, 다음 모델 학습을 일월로 미뤘다",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-0",
+     "cat": "tech"
+    },
+    {
+     "start": 428.64,
+     "title": "나스닥은 반등, 코스피는 급락",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-2-0",
+     "cat": "tech"
+    },
+    {
+     "start": 455.64,
+     "title": "알뜰폰 정보 유출, 정부가 긴급 점검",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-4-0",
+     "cat": "tech"
+    },
+    {
+     "start": 473.77,
+     "title": "상급종합병원 이의신청, 십사일까지",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 516.66,
+     "title": "특사경법, 의협은 사전 조율 부인",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 552.21,
+     "title": "부산 동남권원자력의학원 인공신장실 확장",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-1",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 573.72,
+     "title": "수영구 아파트값, 한 주 만에 하락",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 610.13,
+     "title": "변동형 주담대가 고정형보다 비싸졌다",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-0-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 638.91,
+     "title": "부산 입주전망지수, 한 달 새 이십오 포인트 하락",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-1-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 667.6,
+     "title": "레이커스 역전패, 관심 팀 이 승 이 패",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 708.64,
+     "title": "삼성, 구자욱 보상으로 박시후 지명",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 727.13,
+     "title": "엔비에이 컵 결승, 오늘 오전 열 시",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-2-0",
+     "cat": "sports"
+    },
+    {
+     "start": 754.81,
+     "title": "독감, 초등학생 나이대가 가장 많다",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 791.41,
+     "title": "내년부터 삼 세 반도 무상교육과 보육",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-4-0",
+     "cat": "parenting"
+    }
+   ]
   }
  }
 }
