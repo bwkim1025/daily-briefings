@@ -109,8 +109,8 @@ test('briefings.js cache query and the service worker cache version moved forwar
     assert.equal(text.includes('briefings.js?v=34'), false, path.relative(root, file));
   }
   assert.ok(hits.length >= 10, 'expected a briefings.js query in the shells and sw.js');
-  for (const hit of hits) assert.match(hit, /briefings\.js\?v=40/);
+  for (const hit of hits) assert.match(hit, /briefings\.js\?v=41/);
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v52';/);
-  assert.equal((sw.match(/briefings\.js\?v=40/g) || []).length, 2);
+  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v53';/);
+  assert.equal((sw.match(/briefings\.js\?v=41/g) || []).length, 2);
 });
