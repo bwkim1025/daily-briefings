@@ -3825,6 +3825,262 @@
      "cat": "parenting"
     }
    ]
+  },
+  "2026-12-13": {
+   "date": "2026-12-13",
+   "title": "땡이네 뉴스 — 2026년 12월 13일",
+   "audio": "assets/daily-audio/2026-12-13-news.mp3",
+   "durationSec": 844,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "흐리고 저녁부터 비",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 40.52,
+     "title": "내일 오전까지 비",
+     "group": "weather",
+     "label": "날씨",
+     "id": "item-0-0",
+     "cat": "weather"
+    },
+    {
+     "start": 56.77,
+     "title": "내일 바다에 강풍",
+     "group": "weather",
+     "label": "날씨",
+     "id": "item-0-1",
+     "cat": "weather"
+    },
+    {
+     "start": 72.23,
+     "title": "이번 주 일정",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 132.76,
+     "title": "미국 임시예산안 통과",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 154.34,
+     "title": "나스닥 백 정기 개편",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-1",
+     "cat": "financial"
+    },
+    {
+     "start": 173.28,
+     "title": "원 달러 환율",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 198.27,
+     "title": "코스피 전망",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-1",
+     "cat": "financial"
+    },
+    {
+     "start": 214.94,
+     "title": "헤파린 없는 투석 두 방법",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 274.65,
+     "title": "신장이식과 에플레레논",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 304.34,
+     "title": "청소년 시간제한 식사",
+     "group": "health",
+     "label": "건강",
+     "id": "item-1-0",
+     "cat": "health"
+    },
+    {
+     "start": 328.49,
+     "title": "영아 호흡기 바이러스 항체주사",
+     "group": "health",
+     "label": "건강",
+     "id": "item-2-0",
+     "cat": "health"
+    },
+    {
+     "start": 360.73,
+     "title": "킹스 카운티 십이 년",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 385.38,
+     "title": "십이월의 새 병들",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-0-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 405.88,
+     "title": "노토의 햇술",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-1-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 424.25,
+     "title": "보틀드 인 본드",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-2-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 451.76,
+     "title": "오픈에이아이 매출 부진 보도",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 488.1,
+     "title": "앤스로픽 지수 편입",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-0-0",
+     "cat": "tech"
+    },
+    {
+     "start": 502.79,
+     "title": "화웨이 어센드",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-2-0",
+     "cat": "tech"
+    },
+    {
+     "start": 523.56,
+     "title": "미국 주정부 연쇄 해킹",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-4-0",
+     "cat": "tech"
+    },
+    {
+     "start": 555.96,
+     "title": "응급의료기관 평가",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 605.22,
+     "title": "특사경법 상정 보류",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 621.92,
+     "title": "상급종합병원 이의신청",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-1",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 636.26,
+     "title": "해운대 반여동 분양",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 677.26,
+     "title": "이번 주 부산 일정",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-1-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 692.17,
+     "title": "샌안토니오 컵 결승 패배",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 734.08,
+     "title": "삼성 외국인 구성",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 748.72,
+     "title": "메이저리그 직장폐쇄",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-1-0",
+     "cat": "sports"
+    },
+    {
+     "start": 767.8,
+     "title": "손흥민과 새 감독",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-3-0",
+     "cat": "sports"
+    },
+    {
+     "start": 795.8,
+     "title": "내년 보육 예산",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 829.78,
+     "title": "초등 틈새돌봄 신청",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-3-0",
+     "cat": "parenting"
+    }
+   ]
   }
  }
 }
