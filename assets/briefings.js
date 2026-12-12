@@ -193,17 +193,19 @@
   // 환경부 예보 등급: PM10 좋음 0–30 · 보통 31–80 · 나쁨 81–150 · 매우나쁨 151+ / PM2.5 좋음 0–15 · 보통 16–35 · 나쁨 36–75 · 매우나쁨 76+
   const AIR={pm10:{name:'미세먼지',short:'미세',cut:[30,80,150],top:300,art:'pm10'},pm25:{name:'초미세먼지',short:'초미세',cut:[15,35,75],top:150,art:'pm25'}};
   const GRADES=['좋음','보통','나쁨','매우나쁨'];
-  function airGrade(kind,v){const n=num(v);if(n===null)return null;const c=AIR[kind].cut,i=n<=c[0]?0:n<=c[1]?1:n<=c[2]?2:3,lo=i?c[i-1]:0,hi=i<3?c[i]:AIR[kind].top,f=Math.min(1,Math.max(0,(n-lo)/(hi-lo)));return {i,label:GRADES[i],cls:' g'+i,pos:Math.round(Math.min(98,Math.max(2,(i+f)*25)))};}
+  function airGrade(kind,v,srcGrade){const n=num(v);if(n===null){const sg=String(srcGrade||'').replace(/\s+/g,''),k=GRADES.indexOf(sg);return k<0?null:{i:k,label:GRADES[k],cls:' g'+k,pos:k*25+12,src:true};}const c=AIR[kind].cut,i=n<=c[0]?0:n<=c[1]?1:n<=c[2]?2:3,lo=i?c[i-1]:0,hi=i<3?c[i]:AIR[kind].top,f=Math.min(1,Math.max(0,(n-lo)/(hi-lo)));return {i,label:GRADES[i],cls:' g'+i,pos:Math.round(Math.min(98,Math.max(2,(i+f)*25)))};}
   function wxData(md){const m=String(md||'').match(/^```weather[ \t]*\r?\n([\s\S]*?)\r?\n```[ \t]*$/m);if(!m)return null;try{const d=JSON.parse(m[1]);return d&&typeof d==='object'?d:null;}catch{return null;}}
   const skyArt=sky=>{const s=String(sky||'');return /비|소나기|눈/.test(s)?'rain':/흐림/.test(s)?'cloud':/구름/.test(s)?'weather':/맑/.test(s)?'sun':'cloud';};
   const hourLabel=t=>{const m=String(t||'').match(/(\d{1,2})/);return m?String(Number(m[1])).padStart(2,'0')+'시':'';};
   const wxTile=(cls,name,label,value,note,noteCls)=>'<div class="'+cls+'"><div class="wx-k"><span class="tile-art">'+art(name,cls==='wx-box'?22:18)+'</span>'+label+'</div><div class="wx-v"><b>'+value+'</b>'+(note?'<em class="'+(noteCls||'').trim()+'">'+note+'</em>':'')+'</div></div>';
+  const airVal=(v,g,unit)=>num(v)===null&&g&&g.src?g.label:fmt(v,unit);
+  const airNote=g=>g?(g.src?'수치 미확인':g.label):'';
   const staleTag=d=>'<span class="stale-tag" title="'+C.esc(d)+' 발행분">지난 정보</span>';
   function weatherCard(result,missing){
     const url=catUrl('weather',result?result.date:missing),w=result?wxData(result.md):null;
     const link=loc=>'<a class="wx-link" href="'+url+'" aria-label="웨더 · '+loc+' 자세히 보기"></a>';
     if(!w)return '<article class="digest-card wx-card" data-category="weather">'+link('부산')+cardTop('weather','<span class="card-kind">· 부산</span>')+'<p class="card-excerpt">'+(missing?'이 날짜의 날씨 정보가 없습니다':'날씨 정보를 확인해 주세요')+'</p></article>';
-    const now=w.now||{},today=w.today||{},wind=w.wind||{},air=w.air||{},loc=C.esc(w.location||'부산'),g10=airGrade('pm10',air.pm10),g25=airGrade('pm25',air.pm25);
+    const now=w.now||{},today=w.today||{},wind=w.wind||{},air=w.air||{},loc=C.esc(w.location||'부산'),g10=airGrade('pm10',air.pm10,air.pm10_grade),g25=airGrade('pm25',air.pm25,air.pm25_grade);
     const hour=(String(w.asOf||'').match(/T(\d{2}):/)||[])[1];
     const tag=w.sample===true?'<span class="chip">샘플</span>':'<span class="card-date">'+result.date.slice(5).replace('-','.')+(hour?' '+hour+'시':'')+' 기준</span>';
     if(w.headline && w.summary){
@@ -211,7 +213,7 @@
     }
     const full='<div class="wx-full"><div class="wx-now"><span class="wx-temp">'+fmt(now.temp,'°')+'</span><div class="wx-sky"><strong>'+C.esc(now.sky||'')+'</strong><span>최고 '+fmt(today.max,'°')+' · 최저 '+fmt(today.min,'°')+'</span></div>'+art(skyArt(now.sky),44)+'</div><div class="wx-tiles">'
       +wxTile('wx-tile','rain','강수',fmt(today.pop,'%'),rainText(today.rain_mm))+wxTile('wx-tile','wind','바람',fmt(wind.speed_ms,' m/s',true),C.esc(wind.dir||''))
-      +wxTile('wx-tile','pm10','미세먼지',fmt(air.pm10,''),g10?g10.label:'',g10&&g10.cls)+wxTile('wx-tile','pm25','초미세먼지',fmt(air.pm25,''),g25?g25.label:'',g25&&g25.cls)+'</div></div>';
+      +wxTile('wx-tile','pm10','미세먼지',airVal(air.pm10,g10,''),airNote(g10),g10&&g10.cls)+wxTile('wx-tile','pm25','초미세먼지',airVal(air.pm25,g25,''),airNote(g25),g25&&g25.cls)+'</div></div>';
     const line='<div class="wx-line"><div class="wx-line-main"><span class="wl-loc">'+loc+(w.sample===true?' · 샘플':' · '+result.date.slice(5).replace('-','.')+(hour?' '+hour+'시':'')+' 기준')+'</span><strong class="wl-t">'+fmt(today.min,'°')+'<small> → '+fmt(today.max,'°')+'</small></strong><span class="wl-sub">'+C.esc(now.sky||'')+' · 강수 '+fmt(today.pop,'%')+(wind.dir?' · 바람 '+C.esc(wind.dir):'')+'</span><div class="wx-chips">'+(g10?'<span class="g-chip'+g10.cls+'">미세 '+g10.label+'</span>':'')+(g25?'<span class="g-chip'+g25.cls+'">초미세 '+g25.label+'</span>':'')+'</div></div>'+art(skyArt(now.sky),64)+'</div>';
     return '<article class="digest-card wx-card" data-category="weather">'+link(loc)+cardTop('weather','<span class="card-kind">· '+loc+'</span>'+tag)+full+line+'</article>';
   }
@@ -245,7 +247,7 @@
   function weatherView(w,date){
     const now=w.now||{},today=w.today||{},wind=w.wind||{},air=w.air||{},tm=w.tomorrow||{};
     if(w.headline && w.summary)return '';
-    const airBox=kind=>{const v=air[kind],g=airGrade(kind,v);return '<div class="wx-box"><div class="wx-k"><span class="tile-art">'+art(AIR[kind].art,22)+'</span>'+AIR[kind].name+'</div><div class="wx-v"><b>'+fmt(v,'')+(num(v)===null?'':'<span class="unit"> ㎍/㎥</span>')+'</b><em class="'+(g?g.cls.trim():'')+'">'+(g?g.label:'정보 없음')+'</em></div>'+(g?'<div class="g-scale" role="img" aria-label="'+AIR[kind].name+' 등급 '+g.label+'"><div class="bars"><span></span><span></span><span></span><span></span></div><i style="left:'+g.pos+'%"></i></div>':'')+'</div>';};
+    const airBox=kind=>{const v=air[kind],g=airGrade(kind,v,air[kind+'_grade']);return '<div class="wx-box"><div class="wx-k"><span class="tile-art">'+art(AIR[kind].art,22)+'</span>'+AIR[kind].name+'</div><div class="wx-v"><b>'+airVal(v,g,'')+(num(v)===null?'':'<span class="unit"> ㎍/㎥</span>')+'</b><em class="'+(g?g.cls.trim():'')+'">'+(g?airNote(g):'정보 없음')+'</em></div>'+(g?'<div class="g-scale" role="img" aria-label="'+AIR[kind].name+' 등급 '+g.label+'"><div class="bars"><span></span><span></span><span></span><span></span></div><i style="left:'+g.pos+'%"></i></div>':'')+'</div>';};
     const tmDate=/^\d{4}-\d{2}-\d{2}$/.test(tm.date||'')?tm.date:new Date(new Date(date+'T12:00:00Z').getTime()+86400000).toISOString().slice(0,10);
     const hours=Array.isArray(w.hourly)?w.hourly.slice(0,12):[];
     const src=(Array.isArray(w.sources)?w.sources:[]).map(s=>C.esc([s.name,s.base&&'발표 '+s.base,s.station&&'측정소 '+s.station,s.dataTime&&'측정 '+s.dataTime].filter(Boolean).join(' · '))).join(' / ');
