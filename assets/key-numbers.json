@@ -604,5 +604,65 @@
    "cat": "parenting",
    "id": "todays-story"
   }
+ ],
+ "2026-12-13": [
+  {
+   "label": "부산 오늘",
+   "value": "7~12도",
+   "note": "종일 흐림 · 저녁 6시 뒤 비, 내일 오전까지 5~10mm",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "미 임시예산안",
+   "value": "82대 14",
+   "note": "상원 가결 · 트럼프 서명, 셧다운 피했다. 다음 시한은 내년 3월 19일",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "나스닥100",
+   "value": "26,312.85",
+   "note": "11일 종가 · 21일부터 앤스로픽 등 5종목 편입, 코어위브 등 5종목 제외",
+   "cat": "financial",
+   "id": "item-0-1"
+  },
+  {
+   "label": "원·달러 주간 종가",
+   "value": "1,327.7원",
+   "note": "11일 종가 · 주말 새 종가 없음, 야간 종가는 확인하지 못했다",
+   "cat": "financial",
+   "id": "item-1-0"
+  },
+  {
+   "label": "무헤파린 투석 4시간 완료",
+   "value": "96% 대 83%",
+   "note": "구연산 국소 항응고 대 희석 전 HDF · 60명 시험, 차이는 유의하지 않았다",
+   "cat": "health",
+   "id": "todays-story"
+  },
+  {
+   "label": "응급의료기관 필수기준 충족률",
+   "value": "88.5%",
+   "note": "2024년 89.7%에서 하락 · 최종치료제공률은 91.5%로 올랐다",
+   "tone": "down",
+   "cat": "medpolicy",
+   "id": "todays-story"
+  },
+  {
+   "label": "해운대 반여4구역 84㎡",
+   "value": "8억 9,020만 원",
+   "note": "최고 분양가 · 21일 특별공급, 22일 1순위",
+   "cat": "realestate",
+   "id": "todays-story"
+  },
+  {
+   "label": "NBA컵 결승",
+   "value": "84–94",
+   "note": "샌안토니오, 보스턴에 패 · 웸반야마 30점, 2년 연속 준우승",
+   "tone": "down",
+   "cat": "sports",
+   "id": "todays-story"
+  }
  ]
 }
