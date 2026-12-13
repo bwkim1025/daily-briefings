@@ -664,5 +664,67 @@
    "cat": "sports",
    "id": "todays-story"
   }
+ ],
+ "2026-12-14": [
+  {
+   "label": "부산 오늘",
+   "value": "8~11도",
+   "note": "종일 흐리고 가끔 비 · 해안 순간풍속 시속 70km 이상, 내일 아침까지 5~20mm",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "미·중 무역 휴전 만료",
+   "value": "1월 10일",
+   "note": "현지 15일 저녁 트럼프·시진핑 만찬",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "나스닥 올해 원화 환산",
+   "value": "−6.4%",
+   "note": "달러로는 +1.5%, 환율 7.7% 하락",
+   "tone": "down",
+   "cat": "financial",
+   "id": "item-1-1"
+  },
+  {
+   "label": "혈액투석 뒤 복막투석 전환",
+   "value": "사망 1.45배",
+   "note": "처음부터 복막투석 대비 · 미국 26만 3,013명 코호트, 관찰 연구",
+   "tone": "up",
+   "cat": "health",
+   "id": "todays-story"
+  },
+  {
+   "label": "앤스로픽 15일 보호예수 해제",
+   "value": "최대 3억 300만 주",
+   "note": "11일 종가 121.64달러, 약 369억 달러어치",
+   "cat": "tech",
+   "id": "todays-story"
+  },
+  {
+   "label": "올해 부산 청약 경쟁률",
+   "value": "0.72대 1",
+   "note": "28건 가운데 20곳 미달(이투데이 집계)",
+   "tone": "down",
+   "cat": "realestate",
+   "id": "todays-story"
+  },
+  {
+   "label": "필라델피아–올랜도",
+   "value": "100–118",
+   "note": "올 시즌 첫 3연패, 18승 8패",
+   "tone": "down",
+   "cat": "sports",
+   "id": "todays-story"
+  },
+  {
+   "label": "겨울방학 틈새돌봄 참여 센터",
+   "value": "2,078곳",
+   "note": "오늘부터 센터에 직접 신청 · 초등학생 대상",
+   "cat": "parenting",
+   "id": "todays-story"
+  }
  ]
 }
