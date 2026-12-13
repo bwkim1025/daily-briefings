@@ -1,0 +1,240 @@
+[
+ {
+  "n": "날씨 1",
+  "id": "todays-story",
+  "title": "아침 8도 낮 11도, 종일 흐리고 가끔 비",
+  "covered": true,
+  "cat": "weather"
+ },
+ {
+  "n": "날씨 2",
+  "id": "item-0-0",
+  "title": "내일은 비 그치고 아침 5도",
+  "covered": true,
+  "cat": "weather"
+ },
+ {
+  "n": "날씨 3",
+  "id": "item-0-1",
+  "title": "부산 앞바다 물결 최고 4미터",
+  "covered": true,
+  "cat": "weather"
+ },
+ {
+  "n": "경제 1",
+  "id": "todays-story",
+  "title": "시진핑 마이애미 도착, 15일 저녁 만찬",
+  "covered": true,
+  "cat": "financial"
+ },
+ {
+  "n": "경제 2",
+  "id": "item-0-0",
+  "title": "카시카리 \"물가 여전히 너무 높다\"",
+  "covered": true,
+  "cat": "financial"
+ },
+ {
+  "n": "경제 3",
+  "id": "item-1-1",
+  "title": "나스닥, 달러로 오르고 원화로는 손실",
+  "covered": true,
+  "cat": "financial"
+ },
+ {
+  "n": "경제 4",
+  "id": "item-2-0",
+  "title": "오라클 내일 새벽 실적",
+  "covered": true,
+  "cat": "financial"
+ },
+ {
+  "n": "건강 1",
+  "id": "todays-story",
+  "title": "복막투석, 처음부터와 혈액투석 뒤 전환",
+  "covered": true,
+  "cat": "health"
+ },
+ {
+  "n": "건강 2",
+  "id": "item-0-0",
+  "title": "IgA 신병증 이프타코판, 동아시아 환자",
+  "covered": true,
+  "cat": "health"
+ },
+ {
+  "n": "건강 3",
+  "id": "item-1-0",
+  "title": "유방암 치료 뒤 식단과 운동",
+  "covered": true,
+  "cat": "health"
+ },
+ {
+  "n": "건강 4",
+  "id": "item-2-0",
+  "title": "아이 코골이와 코 스프레이",
+  "covered": true,
+  "cat": "health"
+ },
+ {
+  "n": "리쿼 1",
+  "id": "todays-story",
+  "title": "인도, 스카치 100만 리터 가까이 풀었다",
+  "covered": true,
+  "cat": "liquor"
+ },
+ {
+  "n": "리쿼 2",
+  "id": "item-0-0",
+  "title": "글렌터렛 설맞이 병 '파이어 고트'",
+  "covered": true,
+  "cat": "liquor"
+ },
+ {
+  "n": "리쿼 3",
+  "id": "item-1-0",
+  "title": "12월 햇술 생주 입하",
+  "covered": true,
+  "cat": "liquor"
+ },
+ {
+  "n": "리쿼 4",
+  "id": "item-2-0",
+  "title": "하루 지식 — 벌크 스카치",
+  "covered": true,
+  "cat": "liquor"
+ },
+ {
+  "n": "기술 1",
+  "id": "todays-story",
+  "title": "앤스로픽, 오늘 평가 개시·내일 3억 300만 주 해제",
+  "covered": true,
+  "cat": "tech"
+ },
+ {
+  "n": "기술 2",
+  "id": "item-0-0",
+  "title": "오픈AI, 내년 상반기 상장 추진",
+  "covered": true,
+  "cat": "tech"
+ },
+ {
+  "n": "기술 3",
+  "id": "item-2-0",
+  "title": "러트닉, 청문 앞두고 책임 공방",
+  "covered": true,
+  "cat": "tech"
+ },
+ {
+  "n": "기술 4",
+  "id": "item-4-0",
+  "title": "NHN 해킹, 기아샵 90만 명으로 번져",
+  "covered": true,
+  "cat": "tech"
+ },
+ {
+  "n": "의료 1",
+  "id": "todays-story",
+  "title": "상급종합병원 이의신청 오늘 마감",
+  "covered": true,
+  "cat": "medpolicy"
+ },
+ {
+  "n": "의료 2",
+  "id": "item-0-0",
+  "title": "특사경법과 의협 천막농성",
+  "covered": true,
+  "cat": "medpolicy"
+ },
+ {
+  "n": "의료 3",
+  "id": "item-0-1",
+  "title": "이번 주 복지부 일정",
+  "covered": true,
+  "cat": "medpolicy"
+ },
+ {
+  "n": "의료 4",
+  "id": "item-3-0",
+  "title": "지역거점공공병원 평가",
+  "covered": true,
+  "cat": "medpolicy"
+ },
+ {
+  "n": "부동산 1",
+  "id": "todays-story",
+  "title": "올해 부산 청약, 28건 중 20곳 미달",
+  "covered": true,
+  "cat": "realestate"
+ },
+ {
+  "n": "부동산 2",
+  "id": "item-0-0",
+  "title": "국토부 장관 \"전월세 추가 대책 연내 발표\"",
+  "covered": true,
+  "cat": "realestate"
+ },
+ {
+  "n": "부동산 3",
+  "id": "item-1-0",
+  "title": "부산 가구 순자산, 9년 새 34.5% 증가",
+  "covered": true,
+  "cat": "realestate"
+ },
+ {
+  "n": "부동산 4",
+  "id": "item-1-1",
+  "title": "이번 주 부산 일정",
+  "covered": true,
+  "cat": "realestate"
+ },
+ {
+  "n": "스포츠 1",
+  "id": "todays-story",
+  "title": "필라델피아 3연패, 골든스테이트 3연승",
+  "covered": true,
+  "cat": "sports"
+ },
+ {
+  "n": "스포츠 2",
+  "id": "item-1-0",
+  "title": "베츠 \"기도한다\", 하원은 질의서",
+  "covered": true,
+  "cat": "sports"
+ },
+ {
+  "n": "스포츠 3",
+  "id": "item-2-0",
+  "title": "샌안토니오, 폭스 없이 클리퍼스전",
+  "covered": true,
+  "cat": "sports"
+ },
+ {
+  "n": "스포츠 4",
+  "id": "item-3-0",
+  "title": "손흥민, 요리스에게 작별 인사",
+  "covered": true,
+  "cat": "sports"
+ },
+ {
+  "n": "육아 1",
+  "id": "todays-story",
+  "title": "겨울방학 틈새돌봄 신청, 오늘 시작",
+  "covered": true,
+  "cat": "parenting"
+ },
+ {
+  "n": "육아 2",
+  "id": "item-1-0",
+  "title": "온라인 취학통지서는 20일까지",
+  "covered": true,
+  "cat": "parenting"
+ },
+ {
+  "n": "육아 3",
+  "id": "item-3-0",
+  "title": "노로바이러스 3주 만에 두 배",
+  "covered": true,
+  "cat": "parenting"
+ }
+]
