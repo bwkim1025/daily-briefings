@@ -726,5 +726,84 @@
    "cat": "parenting",
    "id": "todays-story"
   }
+ ],
+ "2026-12-15": [
+  {
+   "label": "부산 오늘",
+   "value": "6~11도",
+   "note": "오전 9시까지 가끔 비 · 내일 오후부터 다시 5~20mm",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "필라델피아 반도체",
+   "value": "8,886.08",
+   "note": "−3.07% · 나스닥100 −1.37%, S&P500 −1.15%",
+   "tone": "down",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "오라클 분기 잉여현금흐름",
+   "value": "−244억 달러",
+   "note": "매출 220억 9,000만 달러로 예상 상회 · 시간외 약 4% 상승",
+   "tone": "down",
+   "cat": "financial",
+   "id": "item-2-0"
+  },
+  {
+   "label": "원·달러 14일 주간 종가",
+   "value": "1,322.3원",
+   "note": "5.4원 하락 · 코스피 5,131.24(+1.32%)",
+   "tone": "down",
+   "cat": "financial",
+   "id": "item-1-0"
+  },
+  {
+   "label": "정상 범위 알부민뇨 맨 위 구간",
+   "value": "사망 1.49배",
+   "note": "가장 낮은 구간 대비 · 스웨덴 만성콩팥병 1만 1,222명 코호트",
+   "tone": "up",
+   "cat": "health",
+   "id": "todays-story"
+  },
+  {
+   "label": "앤스로픽 목표가",
+   "value": "148~175달러",
+   "note": "주관사 첫 평가 · 현지 15일 최대 3억 300만 주 해제",
+   "cat": "tech",
+   "id": "todays-story"
+  },
+  {
+   "label": "의료질평가 입원 지원금",
+   "value": "58.6배 차이",
+   "note": "상급 1-가 2만 8,700원, 종합 5등급 490원 · 내년 1월 적용",
+   "cat": "medpolicy",
+   "id": "todays-story"
+  },
+  {
+   "label": "대연3구역 공사비 증액 통보",
+   "value": "1,800억 원",
+   "note": "입주 석 달 전 · 조합장 해임 발의",
+   "tone": "up",
+   "cat": "realestate",
+   "id": "todays-story"
+  },
+  {
+   "label": "웸반야마",
+   "value": "46점 15리바운드",
+   "note": "샌안토니오 111–106 연장 역전승 · 통산 5,000점",
+   "tone": "up",
+   "cat": "sports",
+   "id": "todays-story"
+  },
+  {
+   "label": "독감 입원(49주차)",
+   "value": "1,738명",
+   "note": "질병청 \"아직 정점 아니다\" · 7~12세 1,000명당 125.9명",
+   "tone": "up",
+   "cat": "parenting",
+   "id": "todays-story"
+  }
  ]
 }
