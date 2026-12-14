@@ -4361,6 +4361,326 @@
      "cat": "parenting"
     }
    ]
+  },
+  "2026-12-15": {
+   "date": "2026-12-15",
+   "title": "땡이네 뉴스 — 2026년 12월 15일",
+   "audio": "assets/daily-audio/2026-12-15-news.mp3",
+   "durationSec": 851,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "아침 육 도, 낮 십일 도, 아침에 가끔 비",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 37.61,
+     "title": "내일 오후부터 다시 비",
+     "group": "weather",
+     "label": "날씨",
+     "id": "item-0-0",
+     "cat": "weather"
+    },
+    {
+     "start": 51.73,
+     "title": "동쪽 해안 너울",
+     "group": "weather",
+     "label": "날씨",
+     "id": "item-0-1",
+     "cat": "weather"
+    },
+    {
+     "start": 64.1,
+     "title": "뉴욕 하락, 반도체 지수 삼 퍼센트 급락",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 113.54,
+     "title": "주요 이십 개국 회의 첫날, 관세 놓고 맞선 두 정상",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 136.73,
+     "title": "연준 무살렘 총재, 몇 차례 더 인상",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-1",
+     "cat": "financial"
+    },
+    {
+     "start": 155.55,
+     "title": "원 달러 천삼백이십이 원",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 172.57,
+     "title": "오라클, 매출은 예상 넘고 현금은 더 썼다",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-2-0",
+     "cat": "financial"
+    },
+    {
+     "start": 205.38,
+     "title": "코스피 오천백삼십일",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-3-0",
+     "cat": "financial"
+    },
+    {
+     "start": 224.15,
+     "title": "오늘 금통위 의사록",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-3-1",
+     "cat": "financial"
+    },
+    {
+     "start": 237.1,
+     "title": "알부민뇨, 정상 범위 안에서도 높을수록 나빴다",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 285.63,
+     "title": "신장병 환자의 호흡기세포융합바이러스 백신",
+     "group": "health",
+     "label": "건강",
+     "id": "item-0-0",
+     "cat": "health"
+    },
+    {
+     "start": 310.5,
+     "title": "녹색 지중해식과 췌장 지방",
+     "group": "health",
+     "label": "건강",
+     "id": "item-2-0",
+     "cat": "health"
+    },
+    {
+     "start": 335.03,
+     "title": "접종 뒤 열나는 어린 아기",
+     "group": "health",
+     "label": "건강",
+     "id": "item-3-0",
+     "cat": "health"
+    },
+    {
+     "start": 361.34,
+     "title": "조니워커 다이아몬드 주빌리, 블렌디드 경매 최고가",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 381.07,
+     "title": "인도, 붙잡은 스카치 전부 통관",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-0-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 393.22,
+     "title": "글렌터렛 설맞이 병, 한국에서도 판다",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-0-1",
+     "cat": "liquor"
+    },
+    {
+     "start": 406.95,
+     "title": "하루 지식, 술의 지리적 표시",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-2-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 433.74,
+     "title": "앤스로픽 첫 목표가, 오늘 물량 해제",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 473.2,
+     "title": "반도체주 일제히 하락",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-2-0",
+     "cat": "tech"
+    },
+    {
+     "start": 493.97,
+     "title": "애플, 내년 인공지능 기기 네 가지",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-3-0",
+     "cat": "tech"
+    },
+    {
+     "start": 512.67,
+     "title": "테슬라 자율주행 새 판",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-3-1",
+     "cat": "tech"
+    },
+    {
+     "start": 525.08,
+     "title": "법무부 전자여행허가 누리집 해킹",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-4-0",
+     "cat": "tech"
+    },
+    {
+     "start": 539.66,
+     "title": "의료질평가, 등급 따라 지원금 오십팔 배",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 571.29,
+     "title": "특사경, 불법 개설만 수사",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 590.54,
+     "title": "부산 필수의료 협력체계 심포지엄",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-1",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 607.4,
+     "title": "전공의 확보율 지표 급락",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-3-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 624.04,
+     "title": "대연삼구역 공사비 천팔백억 증액 통보",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 651.47,
+     "title": "부동산감독원 조속 설치",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-0-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 666.52,
+     "title": "우리은행, 변동형 금리는 올린다",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-0-1",
+     "cat": "realestate"
+    },
+    {
+     "start": 686.3,
+     "title": "부산 이천이십팔 년 입주 전망",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-1-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 700.26,
+     "title": "샌안토니오 연장 역전승, 웸반야마 사십육 점",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 732.06,
+     "title": "삼성 외국인 재계약",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 743.85,
+     "title": "양키스 마이너리거 영입, 오타니 인터뷰",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-1-0",
+     "cat": "sports"
+    },
+    {
+     "start": 761.52,
+     "title": "오늘 세 경기",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-2-0",
+     "cat": "sports"
+    },
+    {
+     "start": 778.44,
+     "title": "손흥민, 갤럽 조사 십 년 연속 일 위",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-3-0",
+     "cat": "sports"
+    },
+    {
+     "start": 790.02,
+     "title": "독감, 아직 정점 아니다",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 825.56,
+     "title": "영유아 호흡기 바이러스와 노로바이러스",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-3-0",
+     "cat": "parenting"
+    },
+    {
+     "start": 839.56,
+     "title": "부산교육청 어린이집 회계 컨설팅",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-4-0",
+     "cat": "parenting"
+    }
+   ]
   }
  }
 }
