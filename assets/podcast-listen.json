@@ -4681,6 +4681,294 @@
      "cat": "parenting"
     }
    ]
+  },
+  "2026-12-16": {
+   "date": "2026-12-16",
+   "title": "땡이네 뉴스 — 2026년 12월 16일",
+   "audio": "assets/daily-audio/2026-12-16-news.mp3",
+   "durationSec": 863,
+   "chapters": [
+    {
+     "start": 0.0,
+     "title": "오후부터 비, 내일 오전까지",
+     "group": "weather",
+     "label": "날씨",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 31.85,
+     "title": "내일 오전부터 갠다",
+     "group": "weather",
+     "label": "날씨",
+     "id": "item-0-0",
+     "cat": "weather"
+    },
+    {
+     "start": 47.22,
+     "title": "너울은 오늘 오전까지",
+     "group": "weather",
+     "label": "날씨",
+     "id": "item-0-1",
+     "cat": "weather"
+    },
+    {
+     "start": 64.86,
+     "title": "다우, 올해 상승분 반납",
+     "group": "financial",
+     "label": "경제",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 99.45,
+     "title": "물가와 연준",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-0",
+     "cat": "financial"
+    },
+    {
+     "start": 125.02,
+     "title": "주요 이십 개국 회의 폐막",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-1",
+     "cat": "financial"
+    },
+    {
+     "start": 139.54,
+     "title": "금통위 의사록",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-0-2",
+     "cat": "financial"
+    },
+    {
+     "start": 161.34,
+     "title": "환율 이십이 원 급등",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-1-0",
+     "cat": "financial"
+    },
+    {
+     "start": 182.17,
+     "title": "코스피 오천 선",
+     "group": "financial",
+     "label": "경제",
+     "id": "item-3-0",
+     "cat": "financial"
+    },
+    {
+     "start": 210.09,
+     "title": "투석 사이 체중과 동정맥루",
+     "group": "health",
+     "label": "건강",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 257.62,
+     "title": "걸음 수와 고강도 인터벌",
+     "group": "health",
+     "label": "건강",
+     "id": "item-1-0",
+     "cat": "health"
+    },
+    {
+     "start": 290.33,
+     "title": "키가 꺾이고 살이 찌는 아이",
+     "group": "health",
+     "label": "건강",
+     "id": "item-3-0",
+     "cat": "health"
+    },
+    {
+     "start": 327.97,
+     "title": "미국과 인도 무역 합의, 미국 위스키 관세",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "todays-story",
+     "cat": "liquor"
+    },
+    {
+     "start": 356.9,
+     "title": "새해 첫날 짜는 사케",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-1-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 373.99,
+     "title": "미국의 블렌디드 위스키",
+     "group": "liquor",
+     "label": "리쿼",
+     "id": "item-2-0",
+     "cat": "liquor"
+    },
+    {
+     "start": 395.64,
+     "title": "앤스로픽, 물량 풀린 날 올랐다",
+     "group": "tech",
+     "label": "기술",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 425.6,
+     "title": "맥을 대신 조작하는 스카이다이브",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-1-0",
+     "cat": "tech"
+    },
+    {
+     "start": 449.0,
+     "title": "엔비디아 오십이 주 최저",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-2-0",
+     "cat": "tech"
+    },
+    {
+     "start": 466.14,
+     "title": "상원 의원 넷, 수출 허가 취소 요구",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-2-1",
+     "cat": "tech"
+    },
+    {
+     "start": 485.37,
+     "title": "미국 정부기관 여든 곳 해킹",
+     "group": "tech",
+     "label": "기술",
+     "id": "item-4-0",
+     "cat": "tech"
+    },
+    {
+     "start": 507.22,
+     "title": "상급종합병원 점수 공개",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 543.34,
+     "title": "특사경법, 남은 본회의는 두 번",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-0-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 570.59,
+     "title": "기획조사, 예순아홉 곳 적발",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-1-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 594.62,
+     "title": "헴제닉스, 허가 이 년째 급여 밖",
+     "group": "medpolicy",
+     "label": "의료",
+     "id": "item-2-0",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 611.14,
+     "title": "코픽스 석 달째 상승",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 647.88,
+     "title": "표준 공시가격안 열람",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-0-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 667.18,
+     "title": "부산 주택사업 전망 급락",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-1-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 691.09,
+     "title": "남천동 단독주택 부산 일위",
+     "group": "realestate",
+     "label": "부동산",
+     "id": "item-2-0",
+     "cat": "realestate"
+    },
+    {
+     "start": 706.53,
+     "title": "필라델피아 사 연패",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 729.89,
+     "title": "삼성 외국인 재계약",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-0-0",
+     "cat": "sports"
+    },
+    {
+     "start": 750.94,
+     "title": "커리 사십 점에도 패배",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-2-0",
+     "cat": "sports"
+    },
+    {
+     "start": 773.48,
+     "title": "레이커스, 돈치치 없이 승리",
+     "group": "sports",
+     "label": "스포츠",
+     "id": "item-2-1",
+     "cat": "sports"
+    },
+    {
+     "start": 795.74,
+     "title": "단기 육아휴직 석 달",
+     "group": "parenting",
+     "label": "육아",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 826.22,
+     "title": "아동수당 신청 절차",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-0-0",
+     "cat": "parenting"
+    },
+    {
+     "start": 844.51,
+     "title": "부산 체험학습 안전요원",
+     "group": "parenting",
+     "label": "육아",
+     "id": "item-1-0",
+     "cat": "parenting"
+    }
+   ]
   }
  }
 }
