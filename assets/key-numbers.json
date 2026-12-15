@@ -805,5 +805,91 @@
    "cat": "parenting",
    "id": "todays-story"
   }
+ ],
+ "2026-12-16": [
+  {
+   "label": "부산 오늘",
+   "value": "7~12도",
+   "note": "오후부터 비 · 내일 오전까지 5~30mm",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "S&P500",
+   "value": "6,893.46",
+   "note": "−1.30% · 나스닥100 −0.86%, 필라델피아 반도체 −0.52%",
+   "tone": "down",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "다우",
+   "value": "47,713.51",
+   "note": "−786.04(−1.62%) · 올해 상승분 반납",
+   "tone": "down",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "원·달러 15일 주간 종가",
+   "value": "1,344.4원",
+   "note": "22.1원 상승, 9개월 만에 최대 폭 · 코스피 5,010.04(−2.36%)",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-1-0"
+  },
+  {
+   "label": "체중 증가율 높은 군 동정맥루 기능부전",
+   "value": "53.1%",
+   "note": "낮은 군 2.0% · 혈액투석 148명 후향 코호트",
+   "tone": "up",
+   "cat": "health",
+   "id": "todays-story"
+  },
+  {
+   "label": "인도의 미국 증류주 관세",
+   "value": "150%",
+   "note": "버번은 100% · 14일 무역 합의, 새 세율은 미공개",
+   "cat": "liquor",
+   "id": "todays-story"
+  },
+  {
+   "label": "앤스로픽 종가",
+   "value": "129.22달러",
+   "note": "보호예수 해제 당일 +4.88% · 다음 해제 1월 5일",
+   "tone": "up",
+   "cat": "tech",
+   "id": "todays-story"
+  },
+  {
+   "label": "부산·울산 권역 병상 초과",
+   "value": "210병상",
+   "note": "상급종합 후보 7곳 6,526 대 소요 6,316 · 의학신문 보도",
+   "cat": "medpolicy",
+   "id": "todays-story"
+  },
+  {
+   "label": "11월 코픽스(신규 취급액)",
+   "value": "3.74%",
+   "note": "석 달째 상승 · 오늘부터 변동형 주담대에 반영",
+   "tone": "up",
+   "cat": "realestate",
+   "id": "todays-story"
+  },
+  {
+   "label": "필라델피아–올랜도",
+   "value": "101–133",
+   "note": "시즌 최장 4연패 · 18승 9패 동부 3위",
+   "tone": "down",
+   "cat": "sports",
+   "id": "todays-story"
+  },
+  {
+   "label": "단기 육아휴직 사용",
+   "value": "405명",
+   "note": "석 달 집계, 70%가 아빠 · 까닭의 49%는 아이 입원",
+   "cat": "parenting",
+   "id": "todays-story"
+  }
  ]
 }
