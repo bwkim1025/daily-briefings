@@ -1,4 +1,22 @@
 (function () {
+  // 오늘 회차 듣기 칩 순서는 assets/briefings.js config 키 순서와 같다.
+  // tests/category-order.test.cjs 가 같은 출처를 검사한다. 목록에 없는 키(공부 과목)는 나온 순서를 유지한다.
+  const CATEGORY_ORDER = ['weather', 'financial', 'health', 'liquor', 'tech', 'medpolicy', 'realestate', 'sports', 'parenting', 'fashion', 'international', 'medical'];
+  function categoryRank(key) {
+    const name = String(key || '').replace(/^all-/, '');
+    const i = CATEGORY_ORDER.indexOf(name);
+    return i < 0 ? CATEGORY_ORDER.length : i;
+  }
+  function orderByCategory(items, keyOf, tieOf) {
+    return items
+      .map((item, index) => ({ item, index, tie: tieOf ? Number(tieOf(item)) || 0 : index }))
+      .sort((a, b) => categoryRank(keyOf(a.item)) - categoryRank(keyOf(b.item)) || a.tie - b.tie || a.index - b.index)
+      .map((row) => row.item);
+  }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { CATEGORY_ORDER, categoryRank, orderByCategory };
+    return;
+  }
   // 땡이네 듣기 v2 — 뉴스·공부 공용 재생기.
   // episode.chapters가 있으면 한 음원 안에서 장(챕터)으로 이동한다. 없으면 예전 방식(분야별 클립 파일)으로 동작한다.
   const script = document.currentScript;
@@ -85,7 +103,7 @@
       if (!seen[c.group]) { seen[c.group] = { key: c.group, label: c.label || c.group, start: c.start, end: c.end, first: c.i, last: c.i }; out.push(seen[c.group]); }
       else { seen[c.group].end = c.end; seen[c.group].last = c.i; }
     });
-    return out;
+    return orderByCategory(out, (g) => g.key, (g) => g.start);
   }
 
   // 화면에서 보기: 뉴스는 분야 화면의 해당 항목, 공부는 같은 화면의 해당 항목.
@@ -425,7 +443,7 @@
     box.id = 'podcast-listen';
     box.setAttribute('aria-labelledby', 'podcast-listen-title');
     const clips = Array.isArray(ep.clips) ? ep.clips : [];
-    const groups = clips.filter((c) => c.kind === 'group' && c.audio);
+    const groups = orderByCategory(clips.filter((c) => c.kind === 'group' && c.audio), (g) => g.group || g.key);
     const full = { key: '__full', label: '전체', audio: ep.audio };
     const byKey = { __full: full };
     groups.forEach((g) => { byKey[g.key] = { key: g.key, label: g.label || '', audio: g.audio }; });
