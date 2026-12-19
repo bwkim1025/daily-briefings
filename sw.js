@@ -14,23 +14,64 @@ self.addEventListener('install', event => {
     await self.skipWaiting();
   })());
 });
+// Since v27 the only offline copy of a briefing can be in Cache Storage.
+// Prefer the newest retained copy. Never recover scripts or page shells from it.
+const RAW_BASE = '/bwkim1025/daily-briefings/main/';
+function isReading(request) {
+  const url = new URL(request.url);
+  const prefix = url.origin === self.location.origin ? BASE
+    : url.origin === 'https://raw.githubusercontent.com' ? RAW_BASE : null;
+  if (!prefix || !url.pathname.startsWith(prefix)) return false;
+  const path = url.pathname.slice(prefix.length);
+  return /(^|\/)briefings\/\d{4}-\d{2}-\d{2}[^/]*\.md$/.test(path)
+    || path.startsWith('assets/illustrations/');
+}
+
+async function previousCaches() {
+  return (await caches.keys()).filter(name => name !== CACHE_VERSION
+    && name.startsWith(CACHE_PREFIX) && /^v\d+$/.test(name.slice(CACHE_PREFIX.length))).reverse();
+}
+
+async function migrateReadings() {
+  const current = await caches.open(CACHE_VERSION);
+  for (const name of await previousCaches()) {
+    const old = await caches.open(name);
+    const keys = await old.keys();
+    for (const request of keys) {
+      if (!isReading(request) || (await current.match(request))?.ok) continue;
+      const copy = await old.match(request);
+      if (!copy?.ok) return;
+      await current.put(request, copy);
+      if (!(await current.match(request))?.ok) return;
+    }
+    // Retain this cache if older clients added a reading while we copied it.
+    for (const request of await old.keys()) {
+      if (isReading(request) && !(await current.match(request))?.ok) return;
+    }
+    await caches.delete(name);
+  }
+}
+
+async function previousReading(request) {
+  if (!isReading(request)) return;
+  for (const name of await previousCaches()) {
+    try {
+      const copy = await caches.match(request, {cacheName:name});
+      if (copy?.ok) return copy;
+    } catch { /* Try the next copy if this cache is unreadable. */ }
+  }
+}
+
 self.addEventListener('activate', event => {
-  // v27: 읽은 브리핑 본문(.md)은 이제 이 캐시만 오프라인 사본이다(앱이 localStorage 사본을 지움).
-  // 그래서 옛 버전 캐시를 지우기 전에 본문만 새 캐시로 옮긴다(화면 파일은 새 버전으로 다시 받았으므로 옮기지 않음).
-  const isArticle=url=>/\/briefings\/\d{4}-\d{2}-\d{2}[^/]*\.md$/.test(new URL(url).pathname);
-  event.waitUntil(caches.keys().then(async keys=>{
-    const old=keys.filter(key=>key.startsWith(CACHE_PREFIX)&&key!==CACHE_VERSION);
-    const cur=await caches.open(CACHE_VERSION);
-    for(const key of old){try{const c=await caches.open(key);for(const req of await c.keys()){const path=new URL(req.url).pathname;const keep=isArticle(req.url)||path.startsWith(BASE+'assets/illustrations/');if(!keep||await cur.match(req))continue;const res=await c.match(req);if(res)await cur.put(req,res);}}catch{}}
-    await Promise.all(old.map(key=>caches.delete(key)));
-  }).catch(()=>{}).then(()=>self.clients.claim()));
+  // On an error (including quota), keep the failed cache and all older ones.
+  event.waitUntil(migrateReadings().catch(() => {}).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   const request=event.request;
   if(request.method!=='GET')return;
   const url=new URL(request.url);
   const own=url.origin===self.location.origin&&url.pathname.startsWith(BASE);
-  const raw=url.origin==='https://raw.githubusercontent.com'&&url.pathname.startsWith('/bwkim1025/daily-briefings/main/');
+  const raw=url.origin==='https://raw.githubusercontent.com'&&url.pathname.startsWith(RAW_BASE);
   if(!own&&!raw)return;
   if(request.headers.has('range') || url.pathname.endsWith('.mp3'))return;
   // Network-first also for JS, CSS, manifest, and icons: updated assets must not remain stale indefinitely.
@@ -45,6 +86,8 @@ self.addEventListener('fetch', event => {
     }catch{
       const cached=await read(request,{ignoreSearch:request.mode==='navigate'});
       if(cached)return cached;
+      const previous=await previousReading(request).catch(()=>undefined);
+      if(previous)return previous;
       if(request.mode==='navigate'){
         const path=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname;
         const shell=await read(path)||await read(path.replace(/index\.html$/,''));
