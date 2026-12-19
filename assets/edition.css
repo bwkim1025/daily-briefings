@@ -86,3 +86,53 @@ html.dark body.morning-edition{--paper:#101b2d;--surface:#16253b;--ink:#e9effc;-
 .morning-cover #datebar #db-next,.morning-cover #datebar #db-prev{width:28px}
 }
 @media print{.morning-actions,.morning-search,.morning-dialog{display:none!important}}
+
+/* First screen: compact controls, dated weather & evidence. */
+@media screen{
+.morning-edition .morning-cover{order:-9;min-height:154px;margin-bottom:14px}
+.morning-edition .home-feed .am-desk{order:-8}
+.am-desk{margin:0 0 21px;padding:14px 16px;background:var(--soft);border:1px solid var(--line);border-radius:18px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
+.am-line,.am-actions,.am-settings form{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.am-line strong{color:var(--brand-ink);font-size:.94rem}
+.am-line span{font-size:1rem;font-weight:700;white-space:pre-wrap;letter-spacing:-.025em}
+.am-meta,.am-settings,.am-look small,.am-metrics small{color:var(--muted);font-size:.81rem}
+.am-meta{margin:3px 0 11px}
+.am-metrics a,.am-meta a{color:var(--brand-ink);text-decoration:underline;text-underline-offset:3px}
+.am-actions{gap:6px;display:grid;grid-template-columns:1.15fr 1fr 1fr}
+.am-desk button,.am-settings input{font:inherit;color:var(--brand-ink);background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:7px 6px;min-height:42px;max-width:100%}
+.am-desk button{font-weight:700;cursor:pointer;font-size:.88rem;letter-spacing:-.04em}
+.am-desk button:disabled{color:var(--muted);background:transparent;cursor:default}
+.am-fit summary{padding:11px 0 0;font-size:.93rem;cursor:pointer;font-weight:700;min-height:36px}
+.am-fit[open]>summary{color:var(--brand-ink)}
+.am-look p{font-size:.92rem;color:var(--text);margin:7px 0;line-height:1.55}
+.am-outfit{display:grid;grid-template-columns:minmax(85px,30%) minmax(0,1fr);align-items:center;gap:10px;margin-top:10px;background:var(--surface);border-radius:14px;padding:8px}
+.am-outfit svg{width:100%;height:auto;max-height:236px}
+.am-outfit strong{color:var(--muted);font-size:.79rem}
+.am-settings input{font-size:16px;display:block;width:100%;margin:5px 0}
+.am-settings form label{flex:1 1 90px}
+.am-settings form,.am-settings button{margin:5px 0}
+.am-settings summary{font-size:.84rem;color:var(--brand-ink)}
+.am-settings [role=status]{display:block;font-weight:700}
+.morning-edition :is(#news-focus,.cat-rounds,#sched){scroll-margin-top:86px}
+.morning-edition .focus-grid article:has(.am-metrics):before{display:none}
+.morning-edition .focus-grid .focus-meta{gap:.6rem;flex-wrap:wrap}
+.morning-edition .focus-grid .focus-meta a{overflow-wrap:anywhere}
+.morning-edition .focus-grid .am-metrics{clear:both;margin:11px 0 3px;padding:11px 12px;border-radius:12px;background:var(--soft);font-size:.84rem;color:var(--text);line-height:1.45;overflow-wrap:anywhere}
+.morning-edition .focus-grid .am-metrics dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(114px,100%),1fr));gap:7px 12px;margin:8px 0}
+.morning-edition .focus-grid .am-metrics dl>div{padding:0;border:0}
+.morning-edition .focus-grid .am-metrics dt{font-size:.82rem;font-weight:500;color:var(--muted);margin:0}
+.morning-edition .focus-grid .am-metrics dd{margin:2px 0;color:var(--ink);font-size:1.04rem;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums}
+.morning-edition .focus-grid .am-metrics dd span{display:block;color:var(--brand-ink);font-size:.83rem;font-weight:500}
+.morning-edition .focus-grid .am-metrics small{display:block;line-height:1.5;margin:0}
+@media(max-width:760px){
+.morning-edition .morning-cover{padding:13px 16px;min-height:145px}
+.am-desk{padding:12px;margin-bottom:16px}
+.am-line{gap:4px 8px}
+.am-line span{font-size:.94rem}
+.am-desk button{font-size:.84rem}
+.morning-edition .focus-grid .am-metrics dl{display:flex;flex-direction:column}
+.morning-edition .focus-grid .am-metrics dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:3px 12px;flex-wrap:wrap}
+.morning-edition .focus-grid .am-metrics dd{font-size:.94rem;margin:0}
+.morning-edition .focus-grid .am-metrics dd span{display:inline-block;font-size:.8rem;margin-left:6px}
+}
+}

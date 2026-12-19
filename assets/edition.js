@@ -58,7 +58,7 @@
     const duration = box?.querySelector('.pl-total')?.textContent.match(/\d+:\d{2}/)?.[0];
     const markup = valid && !error
       ? (listening ? pause+'일시정지' : play+'브리핑 듣기') + (duration ? '<span>'+duration+'</span>' : '')
-      : (error || missing) ? '음원 확인' : '';
+      : (error || missing) ? '음원 재시도' : '';
     if (button.dataset.view !== markup) {
       button.innerHTML = markup;
       button.dataset.view = markup;
@@ -74,7 +74,11 @@
   }
   button.addEventListener('click', () => {
     const box = player();
-    if (!box || box.querySelector('.podcast-no')) return showPanel(q('.podcast-no'));
+    if (!box || box.querySelector('.podcast-no')) {
+      const retry=q('.podcast-no button');
+      if(retry)retry.click();else showPanel(q('.podcast-no'));
+      return;
+    }
     q('.pl-top')?.click();
   });
   chapters.addEventListener('click', () => {
