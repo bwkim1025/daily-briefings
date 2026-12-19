@@ -531,7 +531,22 @@
       box.remove();
       onRetry();
     });
-    box.append(note, button);
+    const actions = document.createElement('div');
+    actions.className = 'pl-chips';
+    actions.append(button);
+    // Open only the app home. Never forward the edition, audio URL or credentials.
+    const home = 'https://ddang-podcast.bwkim1025.workers.dev/';
+    if (!host.querySelector('a[href="' + home + '"]')) {
+      const link = document.createElement('a');
+      link.className = 'pl-chip';
+      link.href = home;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.referrerPolicy = 'no-referrer';
+      link.textContent = '팟캐스트 앱에서 열기';
+      actions.append(link);
+    }
+    box.append(note, actions);
     host.prepend(box);
   }
 
