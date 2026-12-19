@@ -1,3 +1,16 @@
+/* Six links fit a 390px screen. Extra sections stay in one swipeable row. */
+@media screen and (max-width:760px){
+  body[data-page=home] .home-feed .cat-rounds{
+    display:flex!important;gap:6px;flex-wrap:nowrap;overflow-x:auto;
+    padding:3px 0 5px;scroll-snap-type:x proximity;scrollbar-width:thin;
+    overscroll-behavior-inline:contain
+  }
+  body[data-page=home] .home-feed .cat-rounds a{
+    flex:1 0 54px;scroll-snap-align:start;padding-inline:1px;border-radius:14px
+  }
+  body[data-page=home] .home-feed .cat-rounds .lbl{font-size:11.5px}
+  body[data-page=home] .home-feed .cat-rounds a:focus-visible{outline-offset:-3px}
+}
 /* 당일 기사만 한 묶음으로 보여 준다. */
 #news-focus,.public-market{min-width:0;color:var(--ink);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 #news-focus header,.focus-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;justify-content:space-between}
