@@ -1,0 +1,74 @@
+name: Gemini Flash TTS authentication check
+on:
+  push:
+    branches: ['test/gemini-flash-tts-auth-20261220']
+    paths: ['.github/workflows/check-gemini-flash-tts.yml']
+permissions: {}
+jobs:
+  verify:
+    if: github.actor == 'bwkim1025' && github.repository_owner == 'bwkim1025'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify Google API access without publishing
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        shell: python
+        run: |
+          import array, base64, http.client, io, json, os, re, wave
+          key = os.environ.pop('GEMINI_API_KEY', '')
+          if not key:
+              raise SystemExit('CHECK secret missing')
+          model = 'gemini-3.8-flash-tts'
+          def call(path, body=None):
+              c = http.client.HTTPSConnection('generativelanguage.googleapis.com', timeout=65)
+              try:
+                  c.request('POST' if body else 'GET', '/v1beta/' + path,
+                            json.dumps(body) if body else None,
+                            {'x-goog-api-key':key, 'Content-Type':'application/json'})
+                  r = c.getresponse()
+                  data = json.loads(r.read())
+                  print('CHECK', path, r.status)
+                  if r.status != 200:
+                      e = data.get('error', {})
+                      reasons = [e.get('status', '')] + [d.get('reason','') for d in e.get('details', [])]
+                      print('CHECK reasons', [x for x in reasons if re.fullmatch('[A-Z_]{2,65}', x)])
+                  return r.status, data
+              finally:
+                  c.close()
+          code, info = call('models/' + model)
+          accessible = code == 200 and info.get('name') in ('models/' + model, model)
+          if not accessible:
+              if code not in (400, 404, 405):
+                  raise SystemExit('CHECK model metadata failed')
+              status, page = call('models?pageSize=1000')
+              names = [m['name'] for m in page.get('models',[]) if re.fullmatch(r'models/gemini-[a-z0-9.-]*tts[a-z0-9.-]*',m.get('name',''))]
+              print('CHECK visible TTS models', names[:15])
+              accessible = status == 200 and 'models/' + model in names
+          if os.environ['GITHUB_REPOSITORY'] == 'bwkim1025/study':
+              if not accessible:
+                  raise SystemExit('CHECK requested model unavailable')
+              print('CHECK model verified', model)
+          else:
+              request = {'model': model, 'store': False,
+                         'input': [{'type':'user_input','content':[{
+                             'type':'text','text':'안녕하세요. 오늘의 주요 소식을 전해 드립니다.',
+                             'annotations':[{'type':'speech_metadata','style':'차분하고 자연스러운 한국어 뉴스 진행'}]}]}],
+                         'response_format': {'type':'audio'},
+                         'generation_config': {'speech_config':[{'voice':'Kore'}]}}
+              status, result = call('interactions', request)
+              if status != 200:
+                  raise SystemExit('CHECK synthesis failed')
+              parts = [p for step in result.get('steps',[]) if step.get('type') == 'model_output'
+                       for p in step.get('content',[]) if p.get('type') == 'audio']
+              if not parts:
+                  raise SystemExit('CHECK no audio output')
+              with wave.open(io.BytesIO(base64.b64decode(parts[-1]['data'])), 'rb') as wav:
+                  rate = wav.getframerate()
+                  if wav.getsampwidth()!=2 or wav.getnchannels()!=1:
+                      raise SystemExit('CHECK unexpected WAV format')
+                  samples = array.array('h',wav.readframes(wav.getnframes()))
+                  seconds = len(samples)/rate
+                  if not 0.5 < seconds < 30 or max(map(abs,samples)) < 100:
+                      raise SystemExit('CHECK silent or invalid audio')
+                  print('CHECK audio verified', model, 'WAV', rate, 'Hz', round(seconds,2), 'seconds')
