@@ -131,7 +131,7 @@
     box.innerHTML =
       (G
         ? '<div class="podcast-listen-head"><h2 id="podcast-listen-title">' + esc(G.label) + ' 듣기</h2><span class="pl-total">' + mmss(span) + ' · ' + list.length + '개 장</span>' + (homeHref ? '<a class="pl-all" href="' + esc(homeHref) + '">전체 듣기</a>' : '') + '</div>'
-        : '<div class="podcast-listen-head"><h2 id="podcast-listen-title">' + (kind === 'study' ? '오늘 공부 듣기' : '오늘 브리핑 듣기') + '</h2><span class="pl-total">' + (total ? '전체 ' + mmss(total) + ' · ' : '') + chs.length + '개 장</span></div>') +
+        : '<div class="podcast-listen-head"><h2 id="podcast-listen-title">' + esc(ep.date) + (kind === 'study' ? ' 공부 듣기' : ' 뉴스 듣기') + '</h2><span class="pl-total">' + (total ? '전체 ' + mmss(total) + ' · ' : '') + chs.length + '개 장</span></div>') +
       '<button type="button" class="pl-resume" data-pl-resume hidden></button>' +
       (G ? '' : '<div class="pl-chips" role="group" aria-label="' + unit + '별로 바로 가기">' +
         '<button type="button" class="pl-chip" aria-pressed="false" data-pl-group="__all">처음부터</button>' + groups.map(chipHtml).join('') + '</div>') +
@@ -274,7 +274,9 @@
       const d = dur();
       if (!force && Math.abs(t - lastSaved) < 5) return;
       lastSaved = t;
-      if (d && t > d - 15) ls.del(posKey); else if (t > 10) ls.set(posKey, String(Math.floor(t)));
+      // A fixed 15-second end margin discards the middle of short editions.
+      if (d && t > d - Math.min(15, d * 0.12)) ls.del(posKey);
+      else if (t > Math.min(10, d ? d * 0.2 : 10)) ls.set(posKey, String(Math.floor(t)));
     }
     function seek(t, play) {
       const d = dur();
@@ -343,7 +345,7 @@
     // 이어 듣기
     const resumeBtn = $('[data-pl-resume]');
     const saved = Number(ls.get(posKey)) || 0;
-    if (saved > 10 && (!G || (saved >= lo && saved < hi - 5))) {
+    if (saved > Math.min(10, total ? total * 0.2 : 10) && (!total || saved < total) && (!G || (saved >= lo && saved < hi - Math.min(5, span * 0.12)))) {
       const c = chs[chapterAt(saved)];
       resumeBtn.hidden = false;
       resumeBtn.innerHTML = '<b>이어 듣기 ' + mmss(saved) + '</b>' + (c ? '<span>' + esc((c.label ? c.label + ' · ' : '') + c.title) + '</span>' : '');
@@ -431,7 +433,7 @@
     groups.forEach((g) => { byKey[g.key] = { key: g.key, label: g.label || '', audio: g.audio }; });
     const chip = (key, text, sec) => '<button type="button" class="pl-chip" aria-pressed="false" data-pl-key="' + esc(key) + '">' + esc(text) + (sec ? '<small>' + mmss(sec) + '</small>' : '') + '</button>';
     box.innerHTML =
-      '<div class="podcast-listen-head"><h2 id="podcast-listen-title">' + (kind === 'study' ? '오늘 공부 듣기' : '오늘 브리핑 듣기') + '</h2></div>' +
+      '<div class="podcast-listen-head"><h2 id="podcast-listen-title">' + esc(ep.date) + (kind === 'study' ? ' 공부 듣기' : ' 뉴스 듣기') + '</h2></div>' +
       '<p class="pl-hint">\'전체\'는 처음부터 순서대로, ' + (kind === 'study' ? '과목을' : '분야를') + ' 누르면 그것만 바로 재생돼요.</p>' +
       '<div class="pl-chips" role="group">' + (ep.audio ? chip('__full', '전체', 0) : '') + groups.map((g) => chip(g.key, g.label, g.durationSec)).join('') + '</div>' +
       '<div class="pl-actions"><div class="pl-speed" role="group" aria-label="재생 속도">' + RATES.map((r) => '<button type="button" data-pl-rate="' + r + '" aria-pressed="' + (r === savedRate()) + '">' + rateText(r) + '</button>').join('') + '</div></div>' +
@@ -511,6 +513,43 @@
     tools.insertBefore(b, tools.firstChild);
   }
 
+  // Keep the article and saved position intact if the audio host is unavailable.
+  function retryPanel(host, date, message, onRetry) {
+    const box = document.createElement('div');
+    box.className = 'podcast-no';
+    box.dataset.date = date;
+    const note = document.createElement('p');
+    note.className = 'pl-hint';
+    note.setAttribute('role', 'status');
+    note.textContent = date + ' · ' + message;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pl-chip';
+    button.textContent = '음원만 다시 시도';
+    button.addEventListener('click', () => {
+      if (date !== dateFromPage()) return;
+      box.remove();
+      onRetry();
+    });
+    const actions = document.createElement('div');
+    actions.className = 'pl-chips';
+    actions.append(button);
+    // Open only the app home. Never forward the edition, audio URL or credentials.
+    const home = 'https://ddang-podcast.bwkim1025.workers.dev/';
+    if (!host.querySelector('a[href="' + home + '"]')) {
+      const link = document.createElement('a');
+      link.className = 'pl-chip';
+      link.href = home;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.referrerPolicy = 'no-referrer';
+      link.textContent = '팟캐스트 앱에서 열기';
+      actions.append(link);
+    }
+    box.append(note, actions);
+    host.prepend(box);
+  }
+
   let current = null;
   function mount(cfg) {
     const ep = cfg && cfg.episode;
@@ -538,20 +577,36 @@
     current = api;
     topButton(api);
     document.querySelectorAll('.podcast-no').forEach((el) => el.remove());
+    const audio = api.audio;
+    const failed = () => {
+      if (current !== api || api.box.querySelector('.podcast-no')) return;
+      retryPanel(api.box, date, '재생할 수 없습니다. 연결 상태와 음원 접근 권한을 확인하세요.', () => {
+        const position = audio.currentTime;
+        audio.load();
+        if (position > 0) audio.currentTime = position;
+        audio.play().catch(() => { if (audio.error) failed(); });
+      });
+    };
+    audio.addEventListener('error', failed);
+    audio.addEventListener('playing', () => api.box.querySelector('.podcast-no')?.remove());
+    if (audio.error) failed();
     if (hasCh) attachItemButtons(api, kind, pageCat, onHome);
     const hash = hashId();
     if (hash) openTarget(hash);
   }
 
   function boot(localCfg) {
-    const kind = (localCfg && localCfg.kind) || 'study';
-    const listenBase = ((localCfg && localCfg.listenBase) || '').replace(/\/$/, '');
+    const kind = document.body.hasAttribute('data-page') ? 'news' : 'study';
+    if (localCfg.kind && localCfg.kind !== kind) localCfg = {};
     let timer = null;
     let requestVersion = 0;
     let pendingDate = null;
     let emptyDate = null;
     async function loadForPage() {
       const date = dateFromPage();
+      const missing = document.querySelector('.podcast-no');
+      if (missing && missing.dataset.date !== date) (missing.closest('.pl-missing') || missing).remove();
+      if (emptyDate && (date !== emptyDate || !missing)) emptyDate = null;
       if (!date) {
         ++requestVersion;
         pendingDate = null;
@@ -571,23 +626,49 @@
       pendingDate = date;
       emptyDate = null;
       const version = ++requestVersion;
+      const listenBase = String(localCfg.listenBase || '').replace(/\/$/, '');
       const published = localCfg.episodes && localCfg.episodes[date];
       let cfg = null;
+      let reason = '해당 호의 음원을 찾지 못했습니다.';
       try {
-        if (published && published.date === date) {
+        if (published && published.date === date && published.audio) {
           const episode = Object.assign({}, published, { audio: new URL(published.audio, appRoot).href });
           cfg = { kind, episode };
         } else if (listenBase) {
           const response = await fetch(listenBase + '/' + kind + '/' + date + '.json', { cache: 'no-cache' });
           if (response.ok) cfg = await response.json();
+          else if ([401,403].includes(response.status)) reason = '음원 접근 권한을 확인하세요.';
+          else if (response.status !== 404) reason = '음원 목록을 불러오지 못했습니다.';
         }
-      } catch (_) { /* The bundled legacy episode is available when the feed is offline. */ }
+      } catch (_) { reason = '음원 목록을 불러오지 못했습니다.'; }
       if (version !== requestVersion) return;
       pendingDate = null;
       if (date !== dateFromPage()) return;
-      if (!cfg || !cfg.episode || cfg.episode.date !== date) cfg = localCfg;
-      if (cfg.episode && cfg.episode.date === date) mount(Object.assign({ kind }, cfg));
-      else emptyDate = date;
+      if (!cfg || (cfg.kind && cfg.kind !== kind) || cfg.episode?.date !== date) cfg = localCfg;
+      const ep = cfg.episode;
+      if (ep && ep.date === date && (ep.audio || (Array.isArray(ep.clips) && ep.clips.some(c => c?.audio)))) {
+        mount(Object.assign({}, cfg, { kind }));
+      } else {
+        emptyDate = date;
+        const host = document.querySelector('.home-feed') || document.getElementById('content') || document.querySelector('main');
+        if (!host) return;
+        const slot = document.createElement('aside');
+        slot.className = 'podcast-listen pl-missing';
+        host.append(slot);
+        retryPanel(slot, date, reason, async () => {
+          const attempt = ++requestVersion;
+          pendingDate = date;
+          slot.remove();
+          try {
+            const response = await fetch(localSrc.href, { cache: 'no-cache' });
+            const fresh = response.ok && await response.json();
+            if (attempt === requestVersion && fresh && (!fresh.kind || fresh.kind === kind)) localCfg = fresh;
+          } catch (_) { /* Retry the last known episode provider. */ }
+          if (attempt !== requestVersion) return;
+          emptyDate = pendingDate = null;
+          loadForPage();
+        });
+      }
     }
     const run = () => { clearTimeout(timer); timer = setTimeout(loadForPage, 30); };
     const observe = (el) => { if (el) new MutationObserver(run).observe(el, { childList: true, subtree: false }); };

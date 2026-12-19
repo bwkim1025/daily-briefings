@@ -78,14 +78,14 @@
   const articleUrls=(cat,date)=>(cat==='medical'?['.md','-journal.md','-policy.md']:['.md']).flatMap(suffix=>{const path=cat+'/briefings/'+date+suffix;return [[path,new URL(path,base).href],[path,'https://raw.githubusercontent.com/bwkim1025/daily-briefings/main/'+path]];});
   async function fromCache(cat,date){
     if(!('caches' in window))return null;
-    for(const [path,url] of articleUrls(cat,date)){try{const hit=await caches.match(url,{ignoreSearch:true});if(!hit||!hit.ok)continue;const md=await hit.text();if(/^#\s+\d{4}-\d{2}-\d{2}/m.test(md))return{date,md,path,cached:true};}catch{}}
+    for(const [path,url] of articleUrls(cat,date)){try{const hit=await caches.match(url,{ignoreSearch:true});if(!hit||!hit.ok)continue;const md=await hit.text();if(/^#\s+(\d{4}-\d{2}-\d{2})/m.exec(md)?.[1]===date)return{date,md,path,cached:true};}catch{}}
     return null;
   }
   async function fetchDate(cat,date){
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return null;
     if(!navigator.onLine)return fromCache(cat,date);
     for(const [path,url] of articleUrls(cat,date)){
-      try{const md=await request(url);if(!/^#\s+\d{4}-\d{2}-\d{2}/m.test(md))continue;return{date,md,path,cached:false};}catch{}
+      try{const md=await request(url);if(/^#\s+(\d{4}-\d{2}-\d{2})/m.exec(md)?.[1]!==date)continue;return{date,md,path,cached:false};}catch{}
     }
     return fromCache(cat,date);
   }
@@ -256,6 +256,59 @@
       +(src?'<p class="wx-source">'+src+'</p>':'')+'</div>';
   }
   // ---- Home: card feed + archive calendar + 오늘의 흐름 ----
+  // Only the public lead story is eligible. Never read portfolio or household
+  // data, author notes, or the old "나에게" / family-specific sections here.
+  const focusOrder=['financial','medpolicy','health','liquor','tech','realestate','parenting'];
+  function focusStory(cat,result){
+    const data=P(result);
+    if(data.date!==result.date||!data.story)return null;
+    const [intro,...parts]=data.story.replace(/```[\s\S]*?```/g,'').split(/^####[ \t]+/m);
+    const fields=parts.map(s=>{const [title,...body]=s.split('\n');return [title.trim(),body.join('\n').trim()];});
+    const get=re=>fields.find(([key])=>re.test(key))?.[1]||'';
+    const line=s=>plain(s.replace(/^[-*>]\s*/,'').split(/\n/)[0]);
+    const headline=plain(C.lead(intro).headline);
+    if(!headline)return null;
+    const delta=line(get(/^(전일 대비|어제와 달라진 점|전일 대비 변화)$/));
+    const fact=line(get(/^확인된 사실$/));
+    const summary=line(intro.match(/^>[ \t]+(.+)$/m)?.[1]||'');
+    const relevance=line(get(/^(왜 중요한가|시장 영향|생활에 미치는 영향|Why it matters)$/i));
+    const unknown=line(get(/^(아직 모르는 점|미확인|불확실성)$/));
+    const src=get(/^(출처|원문|sources?)$/i).match(/https?:\/\/[^\s<>"'\])]+/i)?.[0];
+    let source='';
+    try{
+      const url=new URL(src);
+      if(['https:','http:'].includes(url.protocol)&&!url.username&&!url.password)source=url.href;
+    }catch{}
+    const stamp=data.preamble.match(/\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}\s*KST/)?.[0]||result.date+' 발행';
+    return {cat,headline,delta,fact,summary,relevance,unknown,source,stamp};
+  }
+  function drawFocus(results,date){
+    const host=$('#news-focus');if(!host)return;
+    const picks=focusOrder.filter(k=>results[k]?.date===date).map(k=>focusStory(k,results[k])).filter(Boolean)
+      .sort((a,b)=>Number(!!b.delta&&!!b.source)-Number(!!a.delta&&!!a.source)).slice(0,3);
+    host.hidden=!picks.length;
+    if(!picks.length)return;
+    const title=date===C.kstDate()?'오늘 나에게 중요한 변화':'지난 호의 주요 변화';
+    const key=date+'-'+picks.map(p=>p.cat).join('-');
+    if(host.dataset.key===key)return;
+    host.dataset.key=key;
+    const opened=new Map(Array.from(host.querySelectorAll('details[data-edited]'),el=>[el.dataset.section,el.open]));
+    const row=(key,msg)=>'<div><dt>'+key+'</dt><dd>'+C.esc(msg)+'</dd></div>';
+    const cards=picks.map((p,i)=>{
+      const link=p.source?'<a href="'+C.esc(p.source)+'" target="_blank" rel="noopener noreferrer">원문 ↗</a>':'<span>원문 링크 없음</span>';
+      const url=catUrl(p.cat,date)+'#todays-story';
+      return '<article><div class="focus-meta"><b>'+config[p.cat].short+'</b>'+link+'</div>'
+        +'<h3><a href="'+url+'">'+C.esc(p.delta||p.headline)+'</a></h3>'
+        +(p.delta?'':'<small>원고에 전일 비교가 없습니다.</small>')
+        +'<details data-section="'+p.cat+'"'+((opened.get(p.cat)??(i===0||!mobile()))?' open':'')+'><summary>사실과 영향</summary><dl>'
+        +row(p.fact?'확인된 사실':'기사 요약',p.fact||p.summary||p.headline)
+        +row('자산·생활과의 관련성',p.relevance||'기사에 별도 설명이 없습니다.')
+        +row('아직 모르는 점',p.unknown||'원고에서 따로 다루지 않았습니다.')
+        +'</dl><small>'+C.esc(p.stamp)+'</small></details></article>';
+    }).join('');
+    host.innerHTML='<header><h2 id="focus-title">'+title+'</h2><span>'+C.esc(date)+' · 일반 기사</span></header><div class="focus-grid">'+cards+'</div>';
+    host.querySelectorAll('summary').forEach(s=>s.addEventListener('click',()=>{s.parentNode.dataset.edited='1';}));
+  }
   const homeCards=()=>LISTED.slice();
   const skeletons=CARDS=>CARDS.map(cat=>'<article id="card-'+cat+'" class="digest-card'+(cat==='financial'?' lead-card':cat==='weather'?' wx-card':'')+'" data-category="'+cat+'">'+(cat==='financial'?'<div class="lead-bar" aria-hidden="true"></div>':'')+cardTop(cat)+'<div class="card-main"><div class="skeleton title"></div><div class="skeleton short"></div><div class="card-excerpt">최신 브리핑 확인 중…</div></div></article>').join('');
   async function home(ready){
@@ -263,6 +316,7 @@
     $('#main').innerHTML='<h1 class="sr-only">땡이네 뉴스</h1><div class="home-layout"><div class="home-feed">'+rounds()+'<div class="wx-top" id="wx-top">'+skeletons(['weather'])+'</div><div class="feed" id="feed">'+skeletons(homeCards().filter(c=>c!=='weather'))+'</div><section class="sched-card" id="sched" aria-labelledby="sched-title" hidden></section></div>'
       +'<aside class="home-rail"><section class="home-cal" id="home-archive" aria-label="지난 호 달력"><div class="cal-head"><h2 id="cal-title"></h2><div class="cal-nav"><button id="cal-prev" type="button" aria-label="이전 달">'+svg('back')+'</button><button id="cal-next" type="button" aria-label="다음 달">'+svg('back','flip')+'</button></div></div><div class="cal-grid" id="cal-grid"></div><details class="archive-all"><summary>지난 호 전체 보기</summary><ul class="archive-list" id="archive-list"></ul></details><button class="text-button" id="close-calendar" type="button">달력 닫기</button></section>'
       +'<section class="flow-card" aria-labelledby="flow-title"><h2 id="flow-title">오늘의 흐름</h2><div id="flow-list"><p class="flow-wait">불러오는 중…</p></div></section></aside></div>';
+    $('#wx-top').insertAdjacentHTML('beforebegin','<section id="news-focus" aria-labelledby="focus-title" hidden></section>');
     $('#cal-prev').addEventListener('click',()=>{view=new Date(Date.UTC(view.getUTCFullYear(),view.getUTCMonth()-1,1,12));renderCalendar();});
     $('#cal-next').addEventListener('click',()=>{view=new Date(Date.UTC(view.getUTCFullYear(),view.getUTCMonth()+1,1,12));renderCalendar();});
     $('#close-calendar').addEventListener('click',()=>closeHomeCal(true));
@@ -278,6 +332,8 @@
   }
   async function loadHome(date,push=false){
     const id=++homeId,feed=$('#feed'),label=$('#date-label');
+    const focus=$('#news-focus');
+    focus.hidden=true;focus.replaceChildren();delete focus.dataset.key;
     publishReadingDate('');
     $('#home-empty')?.remove();
     feed.hidden=false;
@@ -286,6 +342,7 @@
     if(push){const url=new URL(location.href);if(date)url.searchParams.set('date',date);else url.searchParams.delete('date');history.pushState({},'',url);}
     const CARDS=homeCards();
     feed.innerHTML=skeletons(CARDS.filter(c=>c!=='weather'));{const top=$('#wx-top');if(top)top.innerHTML=skeletons(['weather']);}
+    if(!CARDS.includes('weather'))$('#wx-top').replaceChildren();
     {const sb=$('#sched');if(sb){sb.hidden=true;sb.innerHTML='';}} // [GPT] 느린 연결에서 이전 날짜 일정이 남지 않게
     renderCalendar();renderArchiveList();
     const results={};
@@ -295,6 +352,7 @@
       else{const dates=await dateIndex(cat);dates.forEach(d=>homeDates.add(d));result=await latest(cat,dates);}
       if(id!==homeId)return;
       results[cat]=result;if(result)homeDates.add(result.date);
+      if(result)drawFocus(results,date||Object.values(results).filter(Boolean).map(r=>r.date).sort().pop());
       const slot=$('#card-'+cat);if(slot)slot.outerHTML=cat==='weather'?weatherCard(result,date)+outfitCard(result):card(cat,result,date,cat==='financial');
       // [GPT] 최신 호 보기인데 오늘 것이 아직 없으면 '지난 정보' 표시
       if(!date&&result&&result.date<C.kstDate()){const top=$('.home-feed [data-category="'+cat+'"] .card-top');if(top)top.insertAdjacentHTML('beforeend',staleTag(result.date));}
@@ -302,6 +360,8 @@
     if(id!==homeId)return;
     if(!date){const days=Object.values(results).filter(Boolean).map(r=>r.date).sort();selected=days[days.length-1]||'';if(selected){view=new Date(selected.slice(0,7)+'-01T12:00:00Z');if(label)label.textContent=shortDate(selected);}}
     flow(results);balance(CARDS.filter(c=>c!=='weather').length);schedules(results);syncHomeDates();
+    drawFocus(results,selected);
+    $('#flow-title').textContent=selected===C.kstDate()?'오늘의 흐름':'해당 호의 흐름';
     // [M7] 아무 분야도 없는 날짜(?date=로 연 경우): 카드 6장의 '없습니다' 대신 안내 하나 + 최신 호·다시 시도 버튼
     if(Object.values(results).some(Boolean))publishReadingDate(selected);
     if(date&&!Object.values(results).some(Boolean)){
