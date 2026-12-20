@@ -109,10 +109,12 @@ test('briefings.js cache query and the service worker cache version moved forwar
     assert.equal(text.includes('briefings.js?v=34'), false, path.relative(root, file));
   }
   assert.ok(hits.length >= 10, 'expected a briefings.js query in the shells and sw.js');
-  // 3.1: 홈(index.html)은 v=41, 분야 화면은 기존 주소(v=40)를 유지한다.
-  for (const hit of hits) assert.match(hit, hit.startsWith('index.html') ? /briefings\.js\?v=41/ : /briefings\.js\?v=4[01]/);
+  // 홈과 날씨는 v42, 나머지 분야는 기존 주소를 유지한다.
+  for (const hit of hits) assert.match(hit, /^(?:weather[\\/])?index\.html/.test(hit) ? /briefings\.js\?v=42/ : /briefings\.js\?v=40/);
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v54';/);
+  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v57';/);
+  assert.equal((sw.match(/morning\.js\?v=1/g) || []).length, 2);
+  assert.equal((sw.match(/briefings\.js\?v=42/g) || []).length, 2);
   assert.equal((sw.match(/briefings\.js\?v=41/g) || []).length, 2);
   assert.equal((sw.match(/briefings\.js\?v=40/g) || []).length, 2);
 });
