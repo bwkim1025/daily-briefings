@@ -759,11 +759,6 @@ body{background:var(--paper);color:var(--ink)}
 .datebar button:disabled{opacity:.38}
 .datebar .db-date{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 22%,var(--surface));color:var(--brand-ink);font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
 .datebar .db-date svg{width:17px;height:17px}
-@media (max-width:360px){
-  body:not([data-page=home]) .datebar{gap:4px}
-  body:not([data-page=home]) .datebar button{padding-inline:6px}
-  body:not([data-page=home]) .datebar .db-date{gap:3px}
-}
 /* 분야 격자 5×2 */
 .cat-rounds,body[data-page=home] .cat-rounds,body:not([data-page=home]) .cat-rounds{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:8px;margin:0 0 14px;padding:0;overflow:visible}
 .cat-rounds a,.cat-rounds a.pc-only{display:flex!important;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:9px 2px 8px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);text-decoration:none}

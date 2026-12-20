@@ -30,22 +30,7 @@
   const svg=(name,cls='')=>'<svg class="'+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[name]||icons.book)+'</svg>';
   // Colour illustration icons (A, 2026-12) (assets/icons/*.svg, viewBox 40) for categories and weather.
   const art=(name,size)=>name?'<img class="art" src="'+new URL('assets/icons/'+name+'.svg',base).href+'" alt="" width="'+size+'" height="'+size+'" decoding="async">':svg('cross','art');
-  // One outline family for the section strip, bottom menu, digest and nearby stories.
-  const marks = {
-    all:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
-    weather:'<path d="M6 11a4.5 4.5 0 1 1 8-3M9 2v1M2 9h1m1-5 1 1m9 0 1-1"/><path d="M7.8 20a3.8 3.8 0 1 1 .5-7.6 5.6 5.6 0 0 1 10.6 1.1A3.3 3.3 0 0 1 19 20Z"/>',
-    financial:'<path d="M3 20h18M5 16v-3m5 3V9m5 7v-4m5 4V7M3 9l6-5 5 3 6-5"/>',
-    health:'<path d="M3 11C.1 4.7 7.9 1 12 6c4.1-5 11.9-1.3 9 5.2-1.3 3.1-5.8 6.8-9 9.3l-5.3-4.4M2 13h6l2.2-3.7 3.1 6 1.8-3H18"/>',
-    liquor:'<path d="M6.4 3h11.2l.9 5a6.6 6.6 0 0 1-13 0l.9-5ZM6 8c4-3 8 3 12 0m-6 7v6m-4 0h8"/>',
-    tech:'<rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/>',
-    medpolicy:'<path d="M6 3h12a2 2 0 0 1 2 2v16H4V5a2 2 0 0 1 2-2ZM2 21h20M12 6v6m-3-3h6m-5 12v-5h4v5"/>',
-    realestate:'<path d="m2 11 10-8 10 8M5 9v10a2 2 0 0 0 2 2h3v-7h4v7h3a2 2 0 0 0 2-2V9"/>',
-    sports:'<path d="M6 3h12v5c0 4-2.2 7-6 7s-6-3-6-7V3Zm0 2H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v5m-4 1h8"/>',
-    parenting:'<path d="M4 9a8.4 8.4 0 0 1 16 0 2.6 2.6 0 0 1 0 5 8.4 8.4 0 0 1-16 0 2.6 2.6 0 0 1 0-5Zm7-5c-.7 2 1.4 3.8 3 2.5M9 11v.5m6-.5v.5M10 15q2 2 4 0"/>'
-  };
-  const catArt=(cat,size)=>marks[cat]
-    ? '<svg class="art section-mark" aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+marks[cat]+'</svg>'
-    : art(config[cat]&&config[cat].art,size);
+  const catArt=(cat,size)=>art(config[cat]&&config[cat].art,size);
   const storage={get(key){try{return localStorage.getItem(key);}catch{return null;}},set(key,value){try{localStorage.setItem(key,value);}catch{}}};
   // H1 이관: 예전 버전이 쌓아 둔 본문 사본(daily-briefings-article-*)을 한 번 지운다. 다른 앱·다른 키는 건드리지 않는다.
   setTimeout(()=>{try{const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||'';if(k.startsWith('daily-briefings-article-'))old.push(k);}old.forEach(k=>localStorage.removeItem(k));}catch{}},3000);
@@ -93,17 +78,16 @@
   const articleUrls=(cat,date)=>(cat==='medical'?['.md','-journal.md','-policy.md']:['.md']).flatMap(suffix=>{const path=cat+'/briefings/'+date+suffix;return [[path,new URL(path,base).href],[path,'https://raw.githubusercontent.com/bwkim1025/daily-briefings/main/'+path]];});
   async function fromCache(cat,date){
     if(!('caches' in window))return null;
-    for(const [path,url] of articleUrls(cat,date)){try{const hit=await caches.match(url,{ignoreSearch:true});if(!hit||!hit.ok)continue;const md=await hit.text();if(/^#\s+(\d{4}-\d{2}-\d{2})/m.exec(md)?.[1]===date)return{date,md,path,cached:true};}catch{}}
+    for(const [path,url] of articleUrls(cat,date)){try{const hit=await caches.match(url,{ignoreSearch:true});if(!hit||!hit.ok)continue;const md=await hit.text();if(/^#\s+\d{4}-\d{2}-\d{2}/m.test(md))return{date,md,path,cached:true};}catch{}}
     return null;
   }
   async function fetchDate(cat,date){
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return null;
     if(!navigator.onLine)return fromCache(cat,date);
-    let missing=0;const targets=articleUrls(cat,date);
-    for(const [path,url] of targets){
-      try{const md=await request(url);if(/^#\s+(\d{4}-\d{2}-\d{2})/m.exec(md)?.[1]!==date)continue;return{date,md,path,cached:false};}catch(e){if(['404','410'].includes(e?.message))missing++;}
+    for(const [path,url] of articleUrls(cat,date)){
+      try{const md=await request(url);if(!/^#\s+\d{4}-\d{2}-\d{2}/m.test(md))continue;return{date,md,path,cached:false};}catch{}
     }
-    return missing===targets.length?null:fromCache(cat,date);
+    return fromCache(cat,date);
   }
   async function latest(cat,dates){
     const today=C.kstDate();
@@ -117,14 +101,14 @@
   const catCur=key=>page===key?' aria-current="page" title="다시 누르면 전체로" aria-label="'+config[key].short+' (지금 보는 분야) · 누르면 전체 브리핑으로"':'';
   function navigation(){return '<nav class="nav" aria-label="브리핑 카테고리">'+LISTED.map(key=>'<a href="'+catHref(key)+'"'+catCur(key)+'>'+catArt(key,24)+config[key].short+'</a>').join('')+'</nav>';}
   // Mobile icon row: identical on home and category pages; only the ring of the active category changes.
-  function rounds(){return '<nav class="cat-rounds" aria-label="분야 바로가기"><a href="'+base.href+'"'+(HOME?' aria-current="page"':'')+'><span class="ring">'+catArt('all',44)+'</span><span class="lbl">전체</span></a>'+LISTED.map(key=>'<a href="'+catHref(key)+'"'+catCur(key)+' data-cat="'+key+'"><span class="ring">'+catArt(key,44)+'</span><span class="lbl">'+config[key].short+'</span></a>').join('')+'</nav>';}
+  function rounds(){return '<nav class="cat-rounds" aria-label="분야 바로가기"><a href="'+base.href+'"'+(HOME?' aria-current="page"':'')+'><span class="ring">'+art('all',44)+'</span><span class="lbl">전체</span></a>'+LISTED.map(key=>'<a href="'+catHref(key)+'"'+catCur(key)+' data-cat="'+key+'"><span class="ring">'+catArt(key,44)+'</span><span class="lbl">'+config[key].short+'</span></a>').join('')+'</nav>';}
   // Mobile bottom tabs: 오늘 / 분야 (sheet) / 지난 호 (calendar). Hidden on PC by CSS.
   function tabbar(){
     return '<nav class="tabbar" aria-label="빠른 이동"><a class="tab" href="'+base.href+'"'+(HOME?' aria-current="page"':'')+'>'+svg('home')+'<span>오늘</span></a>'
       +'<details class="tab-cats'+(!HOME&&config[page]?' is-here':'')+'"><summary class="tab">'+svg('layers')+'<span>분야</span></summary><div class="cat-sheet">'+sheetLinks()+'</div></details>'
       +'<a class="tab" id="tab-archive" href="'+base.href+'#archive">'+svg('calendar')+'<span>지난 호</span></a></nav>';
   }
-  function sheetLinks(){return '<div class="sheet-title"><strong>분야별 뉴스</strong><button type="button" aria-label="분야 닫기" data-close-sections>×</button></div>'+LISTED.map(key=>'<a href="'+new URL(key+'/',base).href+'"'+(page===key?' aria-current="page"':'')+'>'+catArt(key,30)+'<span>'+config[key].short+'</span></a>').join('');}
+  function sheetLinks(){return LISTED.map(key=>'<a href="'+new URL(key+'/',base).href+'"'+(page===key?' aria-current="page"':'')+'>'+catArt(key,30)+'<span>'+config[key].short+'</span></a>').join('');}
   // Gate resolved after the first paint: redraw only the category menus if the listed set changed.
   function refreshNav(){const n=$('.nav');if(n)n.outerHTML=navigation();document.querySelectorAll('.cat-rounds').forEach(r=>{r.outerHTML=rounds();});const s=$('.cat-sheet');if(s)s.innerHTML=sheetLinks();}
   function savedDates(cat){try{const saved=JSON.parse(localStorage.getItem('daily-briefings-dates-'+cat)||'null');return saved&&Array.isArray(saved.dates)?saved.dates:[];}catch{return [];}}
@@ -151,12 +135,7 @@
     $('#db-prev').addEventListener('click',()=>dbGo(-1));$('#db-next').addEventListener('click',()=>dbGo(1));
     $('#theme-toggle').addEventListener('click',()=>{const dark=!document.documentElement.classList.contains('dark');setTheme(dark);storage.set('eb-theme',dark?'dark':'light');});
     const closeSheets=except=>document.querySelectorAll('.tab-cats[open]').forEach(d=>{if(!except||!d.contains(except))d.open=false;});
-    document.addEventListener('click',e=>{
-      if(e.target.closest('[data-close-sections]')){
-        closeSheets();$('.tab-cats summary')?.focus({preventScroll:true});return;
-      }
-      closeSheets(e.target);
-    });
+    document.addEventListener('click',e=>closeSheets(e.target));
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets();});
     ['#tab-archive','#cal-btn','#date-pill','#db-open'].forEach(sel=>{const el=$(sel);if(el)el.addEventListener('click',openArchive);});
   }
@@ -182,14 +161,6 @@
   const splitHeadline=text=>{const h=String(text),i=h.indexOf(' — ');return i>0?[h.slice(0,i),h.slice(i+3)]:[h,''];};
   const plain=text=>String(text||'').replace(/```[\s\S]*?```/g,' ').replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\*\*|__|`/g,'').replace(/\s+/g,' ').trim();
   const firstSentence=text=>{const s=plain(text),m=s.match(/^(.+?[.!?])(?=\s|$)/);return m?m[1]:s;};
-  // Excerpts should be readable even without the two-line CSS clamp.
-  function cardSummary(story) {
-    const intro=String(story||'').replace(/```[\s\S]*?(?:```|$)/g,'').split(/^####\s+/m,1)[0];
-    const takeaway=intro.match(/^>[ \t]*(\S.*)$/m);
-    if(takeaway) return plain(takeaway[1]);
-    const body=intro.split('\n').find(line=>line.trim()&&!/^\s*(?:[#>|]|-{3,}|!\[|[-*] )/.test(line));
-    return firstSentence(body);
-  }
   // Lead summary = the first sentence of the story's own "Why it matters" and implication/takeaway blocks. Nothing is written here.
   function storyPoints(story){
     const blocks=String(story||'').split(/^####\s+/m).slice(1).map(b=>{const nl=b.indexOf('\n');return {title:(nl<0?b:b.slice(0,nl)).trim().toLowerCase(),body:nl<0?'':b.slice(nl+1)};});
@@ -209,7 +180,7 @@
   const cardTop=(cat,extra)=>'<div class="card-top"><span class="category-symbol">'+catArt(cat,22)+'</span><span class="category-name">'+config[cat].short+'</span>'+(extra||'')+'</div>';
   function card(cat,result,missing,isLead){
     const c=config[cat];let title=missing?'이 날짜의 브리핑이 없습니다':'새 브리핑을 확인해 주세요',excerpt=missing?'':c.subtitle,sub='',points=[],date='',count='';
-    if(result){const data=P(result),secs=visible(cat,data.sections),lead=C.lead(data.story),parts=splitHeadline(lead.headline||secs.flatMap(s=>s.items)[0]?.headline||c.name);title=parts[0];sub=parts[1];excerpt=parts[1]||cardSummary(data.story)||c.subtitle;date=result.date.slice(5).replace('-','.');count=secs.reduce((n,s)=>n+s.items.length,0)+'개 이슈 · '+C.sourceCount(result.md)+'개 출처 도메인';if(isLead)points=storyPoints(data.story);}
+    if(result){const data=P(result),secs=visible(cat,data.sections),lead=C.lead(data.story),parts=splitHeadline(lead.headline||secs.flatMap(s=>s.items)[0]?.headline||c.name);title=parts[0];sub=parts[1];excerpt=parts[1]||lead.paragraph||c.subtitle;date=result.date.slice(5).replace('-','.');count=secs.reduce((n,s)=>n+s.items.length,0)+'개 이슈 · '+C.sourceCount(result.md)+'개 출처 도메인';if(isLead)points=storyPoints(data.story);}
     const url=catUrl(cat,result?result.date:missing);
     const body=isLead?'<h2 class="card-headline"><a href="'+url+'">'+C.esc(title)+'</a></h2>'+(sub?'<p class="lead-sub">'+C.esc(sub)+'</p>':'')+(points.length?'<ol class="lead-points">'+points.map(p=>'<li>'+C.esc(p)+'</li>').join('')+'</ol>':(!sub&&excerpt?'<p class="card-excerpt">'+C.esc(excerpt)+'</p>':''))
       :'<h3 class="card-headline"><a href="'+url+'">'+C.esc(title)+'</a></h3>'+(excerpt?'<p class="card-excerpt">'+C.esc(excerpt)+'</p>':'');
@@ -247,12 +218,8 @@
   // ---- 오늘 코디: weather 파일의 ```outfit JSON 블록(추천하는 옷 종류와 색) ----
   function outfitData(md){const m=String(md||'').match(/^```outfit[ \t]*\r?\n([\s\S]*?)\r?\n```[ \t]*$/m);if(!m)return null;try{const d=JSON.parse(m[1]);if(!d)return null;
     // v2: people[{who,from,items,tips,swap}] — 예전 형식(items만)은 한 사람으로 읽는다.
-    const parsedPeople=(Array.isArray(d.people)?d.people:[{who:'',from:d.from,items:d.items,tips:d.tips,swap:d.swap}]).filter(x=>x&&Array.isArray(x.items)&&x.items.length);
-    // Keep prior issues readable, but never re-propose an unavailable item or a conflicting bundle.
-    const unavailable=x=>/OU02\b|오피서\s*코트|officer\s*coat|카키\s*코트/i.test(JSON.stringify(x));
-    const people=parsedPeople.filter(p=>!unavailable(p)&&!p.items.some(i=>!i||i.owned===false||i.sold||i.returned||/판매|반품|미보유/.test(String(i.status||''))));
-    const adjusted=people.length!==parsedPeople.length||unavailable(d.title)||unavailable(d.basis);
-    return people.length?Object.assign({},d,adjusted?{title:'발행 당시 코디',basis:'현재 보유 여부는 패션 앱에서 확인하세요.'}:{},{people}):null;}catch{return null;}}
+    const people=(Array.isArray(d.people)?d.people:[{who:'',from:d.from,items:d.items,tips:d.tips,swap:d.swap}]).filter(x=>x&&Array.isArray(x.items)&&x.items.length);
+    return people.length?Object.assign({},d,{people}):null;}catch{return null;}}
   const SLOT_ART={outer:'outer',knit:'knit',shirt:'shirt',pants:'pants',shoes:'shoes',scarf:'scarf'};
   const OF_KEY='eb-outfit-who';
   function outfitPerson(p,i,on,full){
@@ -267,14 +234,14 @@
   function outfitBody(o,stacked){
     const ps=o.people;let on=0;try{const w=localStorage.getItem(OF_KEY);const k=ps.findIndex(p=>p.who===w);if(k>=0)on=k;}catch{}
     const seg=!stacked&&ps.length>1?'<div class="of-seg" role="group" aria-label="누구 옷차림">'+ps.map((p,i)=>'<button type="button" data-of-who="'+i+'" aria-pressed="'+(i===on)+'">'+C.esc(p.who||String(i+1))+'</button>').join('')+'</div>':'';
-    return '<div class="of-head"><span class="of-chip">발행 당시 코디</span>'+seg+'</div><h2 class="of-title">'+C.esc(o.title||'오늘 코디')+'</h2>'+(o.basis?'<p class="of-basis">'+C.esc(o.basis)+'</p>':'')
+    return '<div class="of-head"><span class="of-chip">오늘 뭐 입지</span>'+seg+'</div><h2 class="of-title">'+C.esc(o.title||'오늘 코디')+'</h2>'+(o.basis?'<p class="of-basis">'+C.esc(o.basis)+'</p>':'')
       +ps.map((p,i)=>(stacked&&p.who?'<h3 class="of-who">'+C.esc(p.who)+'</h3>':'')+outfitPerson(p,i,stacked||i===on,stacked)).join('');
   }
   // 부부 코디 전환 — 고른 사람은 기기에 기억한다.
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-of-who]');if(!b)return;const card=b.closest('.of-card');if(!card)return;const i=b.getAttribute('data-of-who');
     card.querySelectorAll('[data-of-who]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));card.querySelectorAll('[data-of-person]').forEach(x=>{x.hidden=x.getAttribute('data-of-person')!==i;});
     try{localStorage.setItem(OF_KEY,b.textContent.trim());}catch{}});
-  function outfitCard(result){const o=result?outfitData(result.md):null;return o?'<article class="digest-card of-card" data-category="weather" aria-label="발행 당시 코디">'+outfitBody(o)+'</article>':'';}
+  function outfitCard(result){const o=result?outfitData(result.md):null;return o?'<article class="digest-card of-card" data-category="weather" aria-label="오늘 코디">'+outfitBody(o)+'</article>':'';}
   function weatherView(w,date){
     const now=w.now||{},today=w.today||{},wind=w.wind||{},air=w.air||{},tm=w.tomorrow||{};
     if(w.headline && w.summary)return '';
@@ -289,61 +256,6 @@
       +(src?'<p class="wx-source">'+src+'</p>':'')+'</div>';
   }
   // ---- Home: card feed + archive calendar + 오늘의 흐름 ----
-  // Only the public lead story is eligible. Never read portfolio or household
-  // data, author notes, or the old "나에게" / family-specific sections here.
-  const focusOrder=['financial','medpolicy','health','liquor','tech','realestate','parenting'];
-  function focusStory(cat,result){
-    const data=P(result);
-    if(data.date!==result.date||!data.story)return null;
-    const figures=window.MorningDesk?.evidence(data.story,window.ContentVisuals);
-    const [intro,...parts]=data.story.replace(/```[\s\S]*?```/g,'').split(/^####[ \t]+/m);
-    const fields=parts.map(s=>{const [title,...body]=s.split('\n');return [title.trim(),body.join('\n').trim()];});
-    const get=re=>fields.find(([key])=>re.test(key))?.[1]||'';
-    const line=s=>plain(s.replace(/^[-*>]\s*/,'').split(/\n/)[0]);
-    const headline=plain(C.lead(intro).headline);
-    if(!headline)return null;
-    const delta=line(get(/^(전일 대비|어제와 달라진 점|전일 대비 변화)$/));
-    const fact=line(get(/^확인된 사실$/));
-    const summary=line(intro.match(/^>[ \t]+(.+)$/m)?.[1]||'');
-    const relevance=line(get(/^(왜 중요한가|시장 영향|생활에 미치는 영향|임상 적용|Why it matters)$/i));
-    const unknown=line(get(/^(아직 모르는 점|미확인|불확실성|주의할 점|한계)$/));
-    const src=get(/^(출처|원문|sources?)$/i).match(/https?:\/\/[^\s<>"'\])]+/i)?.[0];
-    let source='';
-    try{
-      const url=new URL(src);
-      if(['https:','http:'].includes(url.protocol)&&!url.username&&!url.password)source=url.href;
-    }catch{}
-    const stamp=data.preamble.match(/\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}\s*KST/)?.[0]||result.date+' 발행';
-    return {cat,headline,delta,fact,summary,relevance,unknown,source,stamp,figures};
-  }
-  function drawFocus(results,date){
-    const host=$('#news-focus');if(!host)return;
-    const picks=focusOrder.filter(k=>results[k]?.date===date).map(k=>focusStory(k,results[k])).filter(Boolean)
-      .sort((a,b)=>Number(!!b.delta&&!!b.source)-Number(!!a.delta&&!!a.source)).slice(0,3);
-    host.hidden=!picks.length;
-    if(!picks.length)return;
-    const title=date===C.kstDate()?'오늘 나에게 중요한 변화':'지난 호의 주요 변화';
-    const key=date+'-'+picks.map(p=>p.cat).join('-');
-    if(host.dataset.key===key)return;
-    host.dataset.key=key;
-    const opened=new Map(Array.from(host.querySelectorAll('details[data-edited]'),el=>[el.dataset.section,el.open]));
-    const row=(key,msg)=>'<div><dt>'+key+'</dt><dd>'+C.esc(msg)+'</dd></div>';
-    const cards=picks.map((p,i)=>{
-      const link=p.source?'<a href="'+C.esc(p.source)+'" target="_blank" rel="noopener noreferrer" >'+C.esc(new URL(p.source).hostname.replace(/^www\./,''))+' ↗</a>':'<span>원문 링크 없음</span>';
-      const url=catUrl(p.cat,date)+'#todays-story';
-      return '<article><div class="focus-meta"><b>'+config[p.cat].short+'</b>'+link+'</div>'
-        +'<h3><a href="'+url+'">'+C.esc(p.delta||p.headline)+'</a></h3>'
-        +(p.figures?window.MorningDesk.figures(p.figures):'')
-        +(p.delta?'':'<small>원고에 전일 비교가 없습니다.</small>')
-        +'<details data-section="'+p.cat+'"'+((opened.get(p.cat)??(i===0||!mobile()))?' open':'')+'><summary>사실과 영향</summary><dl>'
-        +row(p.fact?'확인된 사실':'기사 요약',p.fact||p.summary||p.headline)
-        +row('자산·생활과의 관련성',p.relevance||'영향에 대한 별도 분석이 없습니다.')
-        +row('아직 모르는 점',p.unknown||'원고에서 따로 다루지 않았습니다.')
-        +'</dl><small>'+C.esc(p.stamp)+'</small></details></article>';
-    }).join('');
-    host.innerHTML='<header><h2 id="focus-title">'+title+'</h2><span>'+C.esc(date)+' · 일반 기사</span></header><div class="focus-grid">'+cards+'</div>';
-    host.querySelectorAll('summary').forEach(s=>s.addEventListener('click',()=>{s.parentNode.dataset.edited='1';}));
-  }
   const homeCards=()=>LISTED.slice();
   const skeletons=CARDS=>CARDS.map(cat=>'<article id="card-'+cat+'" class="digest-card'+(cat==='financial'?' lead-card':cat==='weather'?' wx-card':'')+'" data-category="'+cat+'">'+(cat==='financial'?'<div class="lead-bar" aria-hidden="true"></div>':'')+cardTop(cat)+'<div class="card-main"><div class="skeleton title"></div><div class="skeleton short"></div><div class="card-excerpt">최신 브리핑 확인 중…</div></div></article>').join('');
   async function home(ready){
@@ -351,7 +263,6 @@
     $('#main').innerHTML='<h1 class="sr-only">땡이네 뉴스</h1><div class="home-layout"><div class="home-feed">'+rounds()+'<div class="wx-top" id="wx-top">'+skeletons(['weather'])+'</div><div class="feed" id="feed">'+skeletons(homeCards().filter(c=>c!=='weather'))+'</div><section class="sched-card" id="sched" aria-labelledby="sched-title" hidden></section></div>'
       +'<aside class="home-rail"><section class="home-cal" id="home-archive" aria-label="지난 호 달력"><div class="cal-head"><h2 id="cal-title"></h2><div class="cal-nav"><button id="cal-prev" type="button" aria-label="이전 달">'+svg('back')+'</button><button id="cal-next" type="button" aria-label="다음 달">'+svg('back','flip')+'</button></div></div><div class="cal-grid" id="cal-grid"></div><details class="archive-all"><summary>지난 호 전체 보기</summary><ul class="archive-list" id="archive-list"></ul></details><button class="text-button" id="close-calendar" type="button">달력 닫기</button></section>'
       +'<section class="flow-card" aria-labelledby="flow-title"><h2 id="flow-title">오늘의 흐름</h2><div id="flow-list"><p class="flow-wait">불러오는 중…</p></div></section></aside></div>';
-    $('#wx-top').insertAdjacentHTML('beforebegin','<section id="news-focus" aria-labelledby="focus-title" hidden></section>');
     $('#cal-prev').addEventListener('click',()=>{view=new Date(Date.UTC(view.getUTCFullYear(),view.getUTCMonth()-1,1,12));renderCalendar();});
     $('#cal-next').addEventListener('click',()=>{view=new Date(Date.UTC(view.getUTCFullYear(),view.getUTCMonth()+1,1,12));renderCalendar();});
     $('#close-calendar').addEventListener('click',()=>closeHomeCal(true));
@@ -366,10 +277,7 @@
     if(location.hash==='#archive'){history.replaceState(history.state,'',location.pathname+location.search);openArchive();}
   }
   async function loadHome(date,push=false){
-    window.MorningDesk?.reset();
     const id=++homeId,feed=$('#feed'),label=$('#date-label');
-    const focus=$('#news-focus');
-    focus.hidden=true;focus.replaceChildren();delete focus.dataset.key;
     publishReadingDate('');
     $('#home-empty')?.remove();
     feed.hidden=false;
@@ -378,35 +286,22 @@
     if(push){const url=new URL(location.href);if(date)url.searchParams.set('date',date);else url.searchParams.delete('date');history.pushState({},'',url);}
     const CARDS=homeCards();
     feed.innerHTML=skeletons(CARDS.filter(c=>c!=='weather'));{const top=$('#wx-top');if(top)top.innerHTML=skeletons(['weather']);}
-    if(!CARDS.includes('weather'))$('#wx-top').replaceChildren();
     {const sb=$('#sched');if(sb){sb.hidden=true;sb.innerHTML='';}} // [GPT] 느린 연결에서 이전 날짜 일정이 남지 않게
     renderCalendar();renderArchiveList();
     const results={};
-    const newsDay=()=>STORIES.map(c=>results[c]?.date).filter(Boolean).sort().pop()||'';
-    function morning(ready=false){
-      if(id!==homeId)return;
-      window.MorningDesk?.render(wxData(results.weather?.md),results.weather?.date,date||'',!$('#sched').hidden,newsDay(),ready);
-    }
-    const early=setTimeout(()=>morning(),1000);
     await Promise.all(CARDS.map(async cat=>{
       let result;
       if(date)result=await fetchDate(cat,date);
       else{const dates=await dateIndex(cat);dates.forEach(d=>homeDates.add(d));result=await latest(cat,dates);}
       if(id!==homeId)return;
       results[cat]=result;if(result)homeDates.add(result.date);
-      if(result)drawFocus(results,date||newsDay()||result.date);
-      if(cat==='weather'){clearTimeout(early);morning();}
       const slot=$('#card-'+cat);if(slot)slot.outerHTML=cat==='weather'?weatherCard(result,date)+outfitCard(result):card(cat,result,date,cat==='financial');
       // [GPT] 최신 호 보기인데 오늘 것이 아직 없으면 '지난 정보' 표시
       if(!date&&result&&result.date<C.kstDate()){const top=$('.home-feed [data-category="'+cat+'"] .card-top');if(top)top.insertAdjacentHTML('beforeend',staleTag(result.date));}
     }));
-    clearTimeout(early);
     if(id!==homeId)return;
-    if(!date){const days=Object.values(results).filter(Boolean).map(r=>r.date).sort();selected=newsDay()||days[days.length-1]||'';if(selected){view=new Date(selected.slice(0,7)+'-01T12:00:00Z');if(label)label.textContent=shortDate(selected);}}
+    if(!date){const days=Object.values(results).filter(Boolean).map(r=>r.date).sort();selected=days[days.length-1]||'';if(selected){view=new Date(selected.slice(0,7)+'-01T12:00:00Z');if(label)label.textContent=shortDate(selected);}}
     flow(results);balance(CARDS.filter(c=>c!=='weather').length);schedules(results);syncHomeDates();
-    drawFocus(results,selected);
-    morning(true);
-    $('#flow-title').textContent=selected===C.kstDate()?'오늘의 흐름':'해당 호의 흐름';
     // [M7] 아무 분야도 없는 날짜(?date=로 연 경우): 카드 6장의 '없습니다' 대신 안내 하나 + 최신 호·다시 시도 버튼
     if(Object.values(results).some(Boolean))publishReadingDate(selected);
     if(date&&!Object.values(results).some(Boolean)){
@@ -417,7 +312,7 @@
     }
   }
   function flow(results){
-    const items=STORIES.map(cat=>{const r=results[cat];if(!r)return '';const one=P(r).oneLiner.trim().split(/\n\s*\n/)[0].replace(/\s+/g,' ');return one?'<div class="flow-item"><span class="flow-k">'+config[cat].short+(r.date===selected?'':' · '+C.esc(r.date))+'</span><span class="flow-v">'+C.inline(one)+'</span></div>':'';}).join('');
+    const items=STORIES.map(cat=>{const r=results[cat];if(!r)return '';const one=P(r).oneLiner.trim().split(/\n\s*\n/)[0].replace(/\s+/g,' ');return one?'<div class="flow-item"><span class="flow-k">'+config[cat].short+'</span><span class="flow-v">'+C.inline(one)+'</span></div>':'';}).join('');
     $('#flow-list').innerHTML=items||'<p class="flow-wait">'+(selected&&selected<C.kstDate()?'이 날짜의 한 줄 요약이 없습니다':'한 줄 요약이 아직 없습니다')+'</p>';
   }
   // One card per live category, no fillers. Odd leftovers in the last grid row widen the last card (CSS reads data-r2/data-r3).
@@ -434,7 +329,7 @@
   function schedules(results){
     const box=$('#sched');if(!box)return;
     const groups=STORIES.map(cat=>{const r=results[cat];if(!r||(selected&&r.date!==selected))return '';const items=schedOf(P(r));return items.length?'<div class="sched-group" data-category="'+cat+'"><h3>'+catArt(cat,20)+config[cat].short+'</h3>'+(cat==='sports'?compactSched(items,r.date):schedList(items))+'</div>':'';}).join('');
-    box.hidden=!groups;box.innerHTML=groups?'<h2 id="sched-title">' +(selected===C.kstDate()?'오늘의 주요 일정':'해당 호의 일정')+' <span>'+C.esc(shortDate(selected))+' · 한국 시간</span></h2>'+groups:'';
+    box.hidden=!groups;box.innerHTML=groups?'<h2 id="sched-title">오늘의 주요 일정 <span>'+C.esc(shortDate(selected))+' · 한국 시간</span></h2>'+groups:'';
   }
   function syncHomeDates(){if(!HOME)return;available=[...homeDates].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=C.kstDate()).sort().reverse();renderCalendar();renderArchiveList();}
   function renderArchiveList(){
@@ -474,7 +369,7 @@
     const total=sections.reduce((n,s)=>n+s.items.length,0);
     let html=(result.cached?'<p class="offline-note" role="status">연결을 확인할 수 없어 저장해 둔 브리핑을 표시합니다.</p>':'');
     if(data.date && data.date!==result.date)html+='<p class="offline-note">선택한 발행일 '+C.esc(result.date)+' · 원문 표기일 '+C.esc(data.date)+'</p>';
-    if(wx){const w=wxData(result.md),of=outfitData(result.md);html+=w?weatherView(w,result.date)+(of?'<section class="of-card of-page" aria-label="발행 당시 코디">'+outfitBody(of,true)+'</section>':''):'<section class="empty"><h2>날씨 데이터가 없습니다</h2><p>이 날짜 파일에 weather 블록이 없습니다.</p></section>';if(data.story)html+='<section class="wx-note prose" id="todays-story">'+C.markdown(data.story)+'</section>';}
+    if(wx){const w=wxData(result.md),of=outfitData(result.md);html+=w?weatherView(w,result.date)+(of?'<section class="of-card of-page" aria-label="오늘 코디">'+outfitBody(of,true)+'</section>':''):'<section class="empty"><h2>날씨 데이터가 없습니다</h2><p>이 날짜 파일에 weather 블록이 없습니다.</p></section>';if(data.story)html+='<section class="wx-note prose" id="todays-story">'+C.markdown(data.story)+'</section>';}
     else html+=story(data.story);
     if(data.preamble)html+='<div class="source-note prose">'+C.markdown(data.preamble)+'</div>';
     if(!wx||sections.length)html+='<div class="reading-tools"><span>'+total+'개 이슈 · '+C.sourceCount(result.md)+'개 출처 도메인</span><button class="text-button" id="expand-all" aria-expanded="false">모두 펼치기</button></div>';
@@ -508,8 +403,8 @@
     document.querySelectorAll('.ov-open').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.target);if(!el)return;el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});el.querySelector('summary').focus({preventScroll:true});}));
     const expand=$('#expand-all');if(expand)expand.addEventListener('click',event=>{const button=event.currentTarget,open=button.getAttribute('aria-expanded')!=='true';document.querySelectorAll('.article').forEach(el=>el.open=open);button.setAttribute('aria-expanded',String(open));button.textContent=open?'모두 접기':'모두 펼치기';});
   }
-  // 넓은 화면(1180px 이상)에서만: 분야 화면 오른쪽에 '같은 날 다른 분야' 카드(홈 카드와 같은 모양). 좁은 화면에서는 만들지도, 받지도 않는다.
-  const WIDE=matchMedia('(min-width:1180px)');let sideId=0;
+  // 2026-11-16 넓은 PC(1600px 이상)에서만: 분야 화면 오른쪽에 '같은 날 다른 분야' 카드(홈 카드와 같은 모양). 좁은 화면에서는 만들지도, 받지도 않는다.
+  const WIDE=matchMedia('(min-width:1600px)');let sideId=0;
   async function sideRail(){
     if(HOME||!config[page])return;
     const shell=$('.shell');if(!shell)return;

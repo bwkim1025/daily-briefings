@@ -45,17 +45,6 @@ function between(source, from, to) {
   return source.slice(start, end);
 }
 
-test('section cards read the editorial takeaway and never expose chart markup', () => {
-  const source = appSource();
-  const summary = vm.runInNewContext(between(source, 'const plain=', '// Lead summary') + '\ncardSummary;');
-  const figure = '\n\n```visual\n{"items":[{"value":530}]}\n```\n';
-  assert.equal(summary('### 제목\n> **오늘** 확인할 수치입니다.\n본문' + figure), '오늘 확인할 수치입니다.');
-  assert.equal(summary('### 제목\n' + figure + '지난주보다 1.4% 내렸습니다. 두 번째 문장입니다.'), '지난주보다 1.4% 내렸습니다.');
-  assert.equal(summary('### 제목\n```visual\n{"items":'), '');
-  assert.equal(summary('### 제목\n#### 출처\n- [원문](https://example.org)'), '');
-  assert.match(source, /excerpt=parts\[1\]\|\|cardSummary\(data.story\)/);
-});
-
 test('config keys follow the reading order and medical stays hidden', () => {
   const config = JSON.parse(JSON.stringify(configFrom(appSource())));
   assert.deepEqual(Object.keys(config), ORDER);
@@ -120,19 +109,8 @@ test('briefings.js cache query and the service worker cache version moved forwar
     assert.equal(text.includes('briefings.js?v=34'), false, path.relative(root, file));
   }
   assert.ok(hits.length >= 10, 'expected a briefings.js query in the shells and sw.js');
-  for (const cat of ['home', ...LISTED_ORDER]) {
-    const file = cat === 'home' ? 'index.html' : cat + '/index.html';
-    const html = fs.readFileSync(path.join(root, file), 'utf8');
-    for (const asset of ['briefings.js?v=44', 'edition.css?v=2', 'sections.css?v=1',
-                         'edition.js?v=3', 'podcast-listen.js?v=27', 'reading.js?v=4']) {
-      assert.ok(html.includes('assets/' + asset + '"'), file + ' missing ' + asset);
-    }
-    assert.ok(html.indexOf('edition.css') < html.indexOf('sections.css'));
-    assert.ok(html.indexOf('podcast-listen.js') < html.indexOf('edition.js'));
-  }
+  for (const hit of hits) assert.match(hit, /briefings\.js\?v=40/);
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v59';/);
-  for (const asset of ['morning.js?v=1','briefings.js?v=44','briefings.js?v=40','edition.js?v=3','sections.css?v=1']) {
-    assert.equal(sw.split("'assets/" + asset + "'").length - 1, 2, asset);
-  }
+  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v60-grok-restore';/);
+  assert.equal((sw.match(/briefings\.js\?v=40/g) || []).length, 2);
 });
