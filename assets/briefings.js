@@ -182,6 +182,14 @@
   const splitHeadline=text=>{const h=String(text),i=h.indexOf(' — ');return i>0?[h.slice(0,i),h.slice(i+3)]:[h,''];};
   const plain=text=>String(text||'').replace(/```[\s\S]*?```/g,' ').replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\*\*|__|`/g,'').replace(/\s+/g,' ').trim();
   const firstSentence=text=>{const s=plain(text),m=s.match(/^(.+?[.!?])(?=\s|$)/);return m?m[1]:s;};
+  // Excerpts should be readable even without the two-line CSS clamp.
+  function cardSummary(story) {
+    const intro=String(story||'').replace(/```[\s\S]*?(?:```|$)/g,'').split(/^####\s+/m,1)[0];
+    const takeaway=intro.match(/^>[ \t]*(\S.*)$/m);
+    if(takeaway) return plain(takeaway[1]);
+    const body=intro.split('\n').find(line=>line.trim()&&!/^\s*(?:[#>|]|-{3,}|!\[|[-*] )/.test(line));
+    return firstSentence(body);
+  }
   // Lead summary = the first sentence of the story's own "Why it matters" and implication/takeaway blocks. Nothing is written here.
   function storyPoints(story){
     const blocks=String(story||'').split(/^####\s+/m).slice(1).map(b=>{const nl=b.indexOf('\n');return {title:(nl<0?b:b.slice(0,nl)).trim().toLowerCase(),body:nl<0?'':b.slice(nl+1)};});
@@ -201,7 +209,7 @@
   const cardTop=(cat,extra)=>'<div class="card-top"><span class="category-symbol">'+catArt(cat,22)+'</span><span class="category-name">'+config[cat].short+'</span>'+(extra||'')+'</div>';
   function card(cat,result,missing,isLead){
     const c=config[cat];let title=missing?'이 날짜의 브리핑이 없습니다':'새 브리핑을 확인해 주세요',excerpt=missing?'':c.subtitle,sub='',points=[],date='',count='';
-    if(result){const data=P(result),secs=visible(cat,data.sections),lead=C.lead(data.story),parts=splitHeadline(lead.headline||secs.flatMap(s=>s.items)[0]?.headline||c.name);title=parts[0];sub=parts[1];excerpt=parts[1]||lead.paragraph||c.subtitle;date=result.date.slice(5).replace('-','.');count=secs.reduce((n,s)=>n+s.items.length,0)+'개 이슈 · '+C.sourceCount(result.md)+'개 출처 도메인';if(isLead)points=storyPoints(data.story);}
+    if(result){const data=P(result),secs=visible(cat,data.sections),lead=C.lead(data.story),parts=splitHeadline(lead.headline||secs.flatMap(s=>s.items)[0]?.headline||c.name);title=parts[0];sub=parts[1];excerpt=parts[1]||cardSummary(data.story)||c.subtitle;date=result.date.slice(5).replace('-','.');count=secs.reduce((n,s)=>n+s.items.length,0)+'개 이슈 · '+C.sourceCount(result.md)+'개 출처 도메인';if(isLead)points=storyPoints(data.story);}
     const url=catUrl(cat,result?result.date:missing);
     const body=isLead?'<h2 class="card-headline"><a href="'+url+'">'+C.esc(title)+'</a></h2>'+(sub?'<p class="lead-sub">'+C.esc(sub)+'</p>':'')+(points.length?'<ol class="lead-points">'+points.map(p=>'<li>'+C.esc(p)+'</li>').join('')+'</ol>':(!sub&&excerpt?'<p class="card-excerpt">'+C.esc(excerpt)+'</p>':''))
       :'<h3 class="card-headline"><a href="'+url+'">'+C.esc(title)+'</a></h3>'+(excerpt?'<p class="card-excerpt">'+C.esc(excerpt)+'</p>':'');
