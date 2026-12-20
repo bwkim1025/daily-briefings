@@ -109,12 +109,19 @@ test('briefings.js cache query and the service worker cache version moved forwar
     assert.equal(text.includes('briefings.js?v=34'), false, path.relative(root, file));
   }
   assert.ok(hits.length >= 10, 'expected a briefings.js query in the shells and sw.js');
-  // 홈과 날씨는 v42, 나머지 분야는 기존 주소를 유지한다.
-  for (const hit of hits) assert.match(hit, /^(?:weather[\\/])?index\.html/.test(hit) ? /briefings\.js\?v=42/ : /briefings\.js\?v=40/);
+  for (const cat of ['home', ...LISTED_ORDER]) {
+    const file = cat === 'home' ? 'index.html' : cat + '/index.html';
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    for (const asset of ['briefings.js?v=43', 'edition.css?v=2', 'sections.css?v=1',
+                         'edition.js?v=3', 'podcast-listen.js?v=27', 'reading.js?v=4']) {
+      assert.ok(html.includes('assets/' + asset + '"'), file + ' missing ' + asset);
+    }
+    assert.ok(html.indexOf('edition.css') < html.indexOf('sections.css'));
+    assert.ok(html.indexOf('podcast-listen.js') < html.indexOf('edition.js'));
+  }
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v57';/);
-  assert.equal((sw.match(/morning\.js\?v=1/g) || []).length, 2);
-  assert.equal((sw.match(/briefings\.js\?v=42/g) || []).length, 2);
-  assert.equal((sw.match(/briefings\.js\?v=41/g) || []).length, 2);
-  assert.equal((sw.match(/briefings\.js\?v=40/g) || []).length, 2);
+  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v58';/);
+  for (const asset of ['morning.js?v=1','briefings.js?v=43','briefings.js?v=40','edition.js?v=3','sections.css?v=1']) {
+    assert.equal(sw.split("'assets/" + asset + "'").length - 1, 2, asset);
+  }
 });

@@ -2,25 +2,32 @@
 (() => {
   'use strict';
   const q = selector => document.querySelector(selector);
-  const feed = q('.home-feed');
+  const home = document.body.dataset.page === 'home';
+  const feed = q(home ? '.home-feed' : '#main');
   const bar = q('#datebar');
   const main = q('#main');
-  if (!feed || !bar || !main || !q('.topbar .tools')) return;
+  if (!feed || !bar || !main || !q('.topbar .tools') || (!home && !q('.cat-hero'))) return;
 
   const icon = (d, fill='none') => '<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" fill="'+fill+'"><path d="'+d+'"/></svg>';
   const play = icon('M6 4 20 12 6 20Z','currentColor');
   const pause = icon('M6 4H9V20H6ZM15 4H18V20H15Z','currentColor');
   const list = icon('M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4');
   const dateButton = q('#db-open');
-  const hero = document.createElement('section');
-  hero.className = 'morning-cover';
-  hero.setAttribute('aria-label','뉴스 브리핑');
-  hero.innerHTML = '<h2>오늘의 브리핑</h2><div class="morning-actions"><button type="button" id="morning-play" hidden></button><button type="button" id="morning-contents" hidden>'+list+'챕터</button></div>';
-  feed.prepend(hero);
+  const hero = home ? document.createElement('section') : q('.cat-hero');
+  hero.classList.add('morning-cover');
+  if (home) {
+    hero.setAttribute('aria-label','뉴스 브리핑');
+    hero.innerHTML='<h2>오늘의 브리핑</h2>';
+    feed.prepend(hero);
+  } else {
+    document.body.classList.add('section-edition');
+    hero.after(q('.cat-rounds'));
+  }
+  hero.insertAdjacentHTML('beforeend','<div class="morning-actions"><button type="button" id="morning-play" hidden></button><button type="button" id="morning-contents" hidden>'+list+'챕터</button></div>');
   hero.prepend(bar);
   q('#db-prev').innerHTML = icon('M15 5 8 12 15 19');
   q('#db-next').innerHTML = icon('M9 5 16 12 9 19');
-  q('.brand img').src = 'assets/edition/news.png';
+  q('.brand img').src = (home?'':'../')+'assets/edition/news.png';
 
   const button = q('#morning-play'), chapters = q('#morning-contents');
   const heading = hero.querySelector('h2');
@@ -34,11 +41,11 @@
     const current = date === window.BriefingCore.kstDate();
     hero.classList.toggle('is-ready', valid);
     const hour = Number(new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'Asia/Seoul'}).format(new Date()));
-    heading.textContent = !valid ? '뉴스 브리핑' : hour >= 15 ? '퇴근길 브리핑' : '출근길 브리핑';
+    if (home) heading.textContent = !valid ? '뉴스 브리핑' : hour >= 15 ? '퇴근길 브리핑' : '출근길 브리핑';
     if (valid) {
       const dt = new Date(date+'T12:00:00+09:00');
       const stamp = new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long',timeZone:'Asia/Seoul'}).format(dt);
-      label.textContent = stamp + ' · 부산' + (current ? '' : ' · 지난 호');
+      label.textContent = stamp + (home ? ' · 부산' : '') + (current ? '' : ' · 지난 호');
       dateButton.setAttribute('aria-label',date+' 달력 · 지난 호');
     } else label.textContent = '';
     sync();
@@ -57,7 +64,7 @@
     const error = box?.querySelector('.podcast-no');
     const duration = box?.querySelector('.pl-total')?.textContent.match(/\d+:\d{2}/)?.[0];
     const markup = valid && !error
-      ? (listening ? pause+'일시정지' : play+'브리핑 듣기') + (duration ? '<span>'+duration+'</span>' : '')
+      ? (listening ? pause+'일시정지' : play+(home||!box?.querySelector('.pl-all')?'브리핑 듣기':'이 분야 듣기')) + (duration ? '<span>'+duration+'</span>' : '')
       : (error || missing) ? '음원 재시도' : '';
     if (button.dataset.view !== markup) {
       button.innerHTML = markup;
@@ -97,7 +104,7 @@
     }
   }
   const watch = new MutationObserver(changes => {
-    if (changes.some(m => m.target.id === 'news-focus')) compactFocus();
+    if (home && changes.some(m => m.target.id === 'news-focus')) compactFocus();
     if (changes.some(m => m.target === feed || m.target.matches?.('.tools,#podcast-listen'))) sync();
   });
   watch.observe(feed,{childList:true,subtree:true});
@@ -118,7 +125,22 @@
     results.replaceChildren();
     const query = input.value.trim().toLocaleLowerCase('ko');
     const seen = new Set();
-    for (const a of document.querySelectorAll('#news-focus h3 a,.card-headline a,.wx-card a.wx-link,.cat-rounds a[data-cat]')) {
+    if (!home) {
+      for (const article of main.querySelectorAll('#todays-story,.article')) {
+        const title=article.querySelector('h3')?.textContent?.trim();
+        if (!title || !article.textContent.toLocaleLowerCase('ko').includes(query)) continue;
+        const link=document.createElement('a');
+        link.textContent=title;
+        link.href='#'+article.id;
+        link.addEventListener('click', () => {
+          if(article.tagName==='DETAILS') article.open=true;
+          panel.close();
+        });
+        results.append(link);
+        seen.add(link.href);
+      }
+    }
+    for (const a of document.querySelectorAll('#news-focus h3 a,.card-headline a,.wx-card a.wx-link,.cat-rounds a[data-cat]:not([aria-current])')) {
       const title = a.textContent.trim() || a.getAttribute('aria-label');
       if (!title || seen.has(a.href) || !title.toLocaleLowerCase('ko').includes(query)) continue;
       const el = document.createElement('a');
@@ -133,6 +155,6 @@
   input.addEventListener('input',draw);
   document.addEventListener('briefing-date-change',()=>{ if (panel.open) panel.close(); });
   document.body.classList.add('morning-edition');
-  compactFocus();
+  if (home) compactFocus();
   updateDate();
 })();

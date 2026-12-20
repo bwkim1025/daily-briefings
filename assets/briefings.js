@@ -30,7 +30,22 @@
   const svg=(name,cls='')=>'<svg class="'+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[name]||icons.book)+'</svg>';
   // Colour illustration icons (A, 2026-12) (assets/icons/*.svg, viewBox 40) for categories and weather.
   const art=(name,size)=>name?'<img class="art" src="'+new URL('assets/icons/'+name+'.svg',base).href+'" alt="" width="'+size+'" height="'+size+'" decoding="async">':svg('cross','art');
-  const catArt=(cat,size)=>art(config[cat]&&config[cat].art,size);
+  // One outline family for the section strip, bottom menu, digest and nearby stories.
+  const marks = {
+    all:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+    weather:'<path d="M6 11a4.5 4.5 0 1 1 8-3M9 2v1M2 9h1m1-5 1 1m9 0 1-1"/><path d="M7.8 20a3.8 3.8 0 1 1 .5-7.6 5.6 5.6 0 0 1 10.6 1.1A3.3 3.3 0 0 1 19 20Z"/>',
+    financial:'<path d="M3 20h18M5 16v-3m5 3V9m5 7v-4m5 4V7M3 9l6-5 5 3 6-5"/>',
+    health:'<path d="M3 11C.1 4.7 7.9 1 12 6c4.1-5 11.9-1.3 9 5.2-1.3 3.1-5.8 6.8-9 9.3l-5.3-4.4M2 13h6l2.2-3.7 3.1 6 1.8-3H18"/>',
+    liquor:'<path d="M6.4 3h11.2l.9 5a6.6 6.6 0 0 1-13 0l.9-5ZM6 8c4-3 8 3 12 0m-6 7v6m-4 0h8"/>',
+    tech:'<rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/>',
+    medpolicy:'<path d="M6 3h12a2 2 0 0 1 2 2v16H4V5a2 2 0 0 1 2-2ZM2 21h20M12 6v6m-3-3h6m-5 12v-5h4v5"/>',
+    realestate:'<path d="m2 11 10-8 10 8M5 9v10a2 2 0 0 0 2 2h3v-7h4v7h3a2 2 0 0 0 2-2V9"/>',
+    sports:'<path d="M6 3h12v5c0 4-2.2 7-6 7s-6-3-6-7V3Zm0 2H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v5m-4 1h8"/>',
+    parenting:'<path d="M4 9a8.4 8.4 0 0 1 16 0 2.6 2.6 0 0 1 0 5 8.4 8.4 0 0 1-16 0 2.6 2.6 0 0 1 0-5Zm7-5c-.7 2 1.4 3.8 3 2.5M9 11v.5m6-.5v.5M10 15q2 2 4 0"/>'
+  };
+  const catArt=(cat,size)=>marks[cat]
+    ? '<svg class="art section-mark" aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+marks[cat]+'</svg>'
+    : art(config[cat]&&config[cat].art,size);
   const storage={get(key){try{return localStorage.getItem(key);}catch{return null;}},set(key,value){try{localStorage.setItem(key,value);}catch{}}};
   // H1 이관: 예전 버전이 쌓아 둔 본문 사본(daily-briefings-article-*)을 한 번 지운다. 다른 앱·다른 키는 건드리지 않는다.
   setTimeout(()=>{try{const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||'';if(k.startsWith('daily-briefings-article-'))old.push(k);}old.forEach(k=>localStorage.removeItem(k));}catch{}},3000);
@@ -102,14 +117,14 @@
   const catCur=key=>page===key?' aria-current="page" title="다시 누르면 전체로" aria-label="'+config[key].short+' (지금 보는 분야) · 누르면 전체 브리핑으로"':'';
   function navigation(){return '<nav class="nav" aria-label="브리핑 카테고리">'+LISTED.map(key=>'<a href="'+catHref(key)+'"'+catCur(key)+'>'+catArt(key,24)+config[key].short+'</a>').join('')+'</nav>';}
   // Mobile icon row: identical on home and category pages; only the ring of the active category changes.
-  function rounds(){return '<nav class="cat-rounds" aria-label="분야 바로가기"><a href="'+base.href+'"'+(HOME?' aria-current="page"':'')+'><span class="ring">'+art('all',44)+'</span><span class="lbl">전체</span></a>'+LISTED.map(key=>'<a href="'+catHref(key)+'"'+catCur(key)+' data-cat="'+key+'"><span class="ring">'+catArt(key,44)+'</span><span class="lbl">'+config[key].short+'</span></a>').join('')+'</nav>';}
+  function rounds(){return '<nav class="cat-rounds" aria-label="분야 바로가기"><a href="'+base.href+'"'+(HOME?' aria-current="page"':'')+'><span class="ring">'+catArt('all',44)+'</span><span class="lbl">전체</span></a>'+LISTED.map(key=>'<a href="'+catHref(key)+'"'+catCur(key)+' data-cat="'+key+'"><span class="ring">'+catArt(key,44)+'</span><span class="lbl">'+config[key].short+'</span></a>').join('')+'</nav>';}
   // Mobile bottom tabs: 오늘 / 분야 (sheet) / 지난 호 (calendar). Hidden on PC by CSS.
   function tabbar(){
     return '<nav class="tabbar" aria-label="빠른 이동"><a class="tab" href="'+base.href+'"'+(HOME?' aria-current="page"':'')+'>'+svg('home')+'<span>오늘</span></a>'
       +'<details class="tab-cats'+(!HOME&&config[page]?' is-here':'')+'"><summary class="tab">'+svg('layers')+'<span>분야</span></summary><div class="cat-sheet">'+sheetLinks()+'</div></details>'
       +'<a class="tab" id="tab-archive" href="'+base.href+'#archive">'+svg('calendar')+'<span>지난 호</span></a></nav>';
   }
-  function sheetLinks(){return LISTED.map(key=>'<a href="'+new URL(key+'/',base).href+'"'+(page===key?' aria-current="page"':'')+'>'+catArt(key,30)+'<span>'+config[key].short+'</span></a>').join('');}
+  function sheetLinks(){return '<div class="sheet-title"><strong>분야별 뉴스</strong><button type="button" aria-label="분야 닫기" data-close-sections>×</button></div>'+LISTED.map(key=>'<a href="'+new URL(key+'/',base).href+'"'+(page===key?' aria-current="page"':'')+'>'+catArt(key,30)+'<span>'+config[key].short+'</span></a>').join('');}
   // Gate resolved after the first paint: redraw only the category menus if the listed set changed.
   function refreshNav(){const n=$('.nav');if(n)n.outerHTML=navigation();document.querySelectorAll('.cat-rounds').forEach(r=>{r.outerHTML=rounds();});const s=$('.cat-sheet');if(s)s.innerHTML=sheetLinks();}
   function savedDates(cat){try{const saved=JSON.parse(localStorage.getItem('daily-briefings-dates-'+cat)||'null');return saved&&Array.isArray(saved.dates)?saved.dates:[];}catch{return [];}}
@@ -136,7 +151,12 @@
     $('#db-prev').addEventListener('click',()=>dbGo(-1));$('#db-next').addEventListener('click',()=>dbGo(1));
     $('#theme-toggle').addEventListener('click',()=>{const dark=!document.documentElement.classList.contains('dark');setTheme(dark);storage.set('eb-theme',dark?'dark':'light');});
     const closeSheets=except=>document.querySelectorAll('.tab-cats[open]').forEach(d=>{if(!except||!d.contains(except))d.open=false;});
-    document.addEventListener('click',e=>closeSheets(e.target));
+    document.addEventListener('click',e=>{
+      if(e.target.closest('[data-close-sections]')){
+        closeSheets();$('.tab-cats summary')?.focus({preventScroll:true});return;
+      }
+      closeSheets(e.target);
+    });
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets();});
     ['#tab-archive','#cal-btn','#date-pill','#db-open'].forEach(sel=>{const el=$(sel);if(el)el.addEventListener('click',openArchive);});
   }
@@ -480,8 +500,8 @@
     document.querySelectorAll('.ov-open').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.target);if(!el)return;el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});el.querySelector('summary').focus({preventScroll:true});}));
     const expand=$('#expand-all');if(expand)expand.addEventListener('click',event=>{const button=event.currentTarget,open=button.getAttribute('aria-expanded')!=='true';document.querySelectorAll('.article').forEach(el=>el.open=open);button.setAttribute('aria-expanded',String(open));button.textContent=open?'모두 접기':'모두 펼치기';});
   }
-  // 2026-11-16 넓은 PC(1600px 이상)에서만: 분야 화면 오른쪽에 '같은 날 다른 분야' 카드(홈 카드와 같은 모양). 좁은 화면에서는 만들지도, 받지도 않는다.
-  const WIDE=matchMedia('(min-width:1600px)');let sideId=0;
+  // 넓은 화면(1180px 이상)에서만: 분야 화면 오른쪽에 '같은 날 다른 분야' 카드(홈 카드와 같은 모양). 좁은 화면에서는 만들지도, 받지도 않는다.
+  const WIDE=matchMedia('(min-width:1180px)');let sideId=0;
   async function sideRail(){
     if(HOME||!config[page])return;
     const shell=$('.shell');if(!shell)return;
