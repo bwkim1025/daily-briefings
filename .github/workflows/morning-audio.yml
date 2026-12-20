@@ -1,0 +1,52 @@
+name: Morning audio
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Korean date (YYYY-MM-DD), blank for today'
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - 'audio/scripts/*.json'
+permissions:
+  contents: write
+concurrency:
+  group: morning-audio
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Prepare audio tools
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          fi
+      - name: Synthesize and verify Korean chapters
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AIR_DATE: ${{ inputs.date }}
+        run: python3 -I scripts/morning_audio.py
+      - name: Publish only the validated episode
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish verified Gemini Flash audio with chapter timings'
+          for n in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 4
+          done
+          exit 1
