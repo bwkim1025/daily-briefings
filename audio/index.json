@@ -1,0 +1,87 @@
+{
+  "episodes": [
+    {
+      "date": "2026-12-20",
+      "title": "12월 20일 뉴스 · 부산 비·눈 예보와 한 주의 시장",
+      "durationSec": 307,
+      "feed": "news",
+      "duration": "5:07",
+      "bytes": 3072382,
+      "clips": [
+        {
+          "key": "ch01",
+          "label": "부산 날씨",
+          "title": "부산 오전 10시 체감 영하 0.1도, 오후부터 비나 눈",
+          "startSec": 0.0,
+          "durationSec": 24.1,
+          "kind": "item"
+        },
+        {
+          "key": "ch02",
+          "label": "파이낸셜",
+          "title": "나스닥 종합 한 주 5.5% 반등, S&P500은 전고점까지 얼마나 남았나",
+          "startSec": 24.6,
+          "durationSec": 30.1,
+          "kind": "item"
+        },
+        {
+          "key": "ch03",
+          "label": "의료 정책",
+          "title": "부산·울산 상급종합병원 지정, 17일 마감은 병원협회 의견수렴이었다",
+          "startSec": 55.2,
+          "durationSec": 40.14,
+          "kind": "item"
+        },
+        {
+          "key": "ch04",
+          "label": "헬스",
+          "title": "투석혈관 시술 뒤 혈류량이 높을수록 다음 시술까지 더 오래 걸렸다",
+          "startSec": 95.84,
+          "durationSec": 35.46,
+          "kind": "item"
+        },
+        {
+          "key": "ch05",
+          "label": "테크",
+          "title": "설명 도중 화면이 바뀌어도 대화를 이어 가는 GPT-Live-1.2",
+          "startSec": 131.8,
+          "durationSec": 30.94,
+          "kind": "item"
+        },
+        {
+          "key": "ch06",
+          "label": "부동산",
+          "title": "부산 수영구, 매매는 0.04% 내리고 전세는 0.05% 올랐다",
+          "startSec": 163.24,
+          "durationSec": 32.26,
+          "kind": "item"
+        },
+        {
+          "key": "ch07",
+          "label": "스포츠",
+          "title": "삼성, 후라도와 디아즈 재계약 완료…두 선수 보장액 합계 300만 달러",
+          "startSec": 196.0,
+          "durationSec": 26.36,
+          "kind": "item"
+        },
+        {
+          "key": "ch08",
+          "label": "육아",
+          "title": "독감 의심 환자는 7주 만에 증가세가 꺾였지만 노로바이러스 환자는 33.6% 늘었다",
+          "startSec": 222.86,
+          "durationSec": 41.26,
+          "kind": "item"
+        },
+        {
+          "key": "ch09",
+          "label": "와인",
+          "title": "같은 생선이라도 버터 소스가 올라가면 꺼낼 샴페인이 달라진다",
+          "startSec": 264.62,
+          "durationSec": 42.03,
+          "kind": "item"
+        }
+      ],
+      "model": "gemini-3.8-flash-tts"
+    }
+  ]
+}

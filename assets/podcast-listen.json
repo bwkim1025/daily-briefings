@@ -4969,6 +4969,86 @@
      "cat": "parenting"
     }
    ]
+  },
+  "2026-12-20": {
+   "date": "2026-12-20",
+   "title": "12월 20일 뉴스 · 부산 비·눈 예보와 한 주의 시장",
+   "durationSec": 307,
+   "audio": "audio/2026-12-20.mp3",
+   "chapters": [
+    {
+     "start": 0.0,
+     "label": "부산 날씨",
+     "title": "부산 오전 10시 체감 영하 0.1도, 오후부터 비나 눈",
+     "group": "weather",
+     "id": "todays-story",
+     "cat": "weather"
+    },
+    {
+     "start": 24.6,
+     "label": "파이낸셜",
+     "title": "나스닥 종합 한 주 5.5% 반등, S&P500은 전고점까지 얼마나 남았나",
+     "group": "financial",
+     "id": "todays-story",
+     "cat": "financial"
+    },
+    {
+     "start": 55.2,
+     "label": "의료 정책",
+     "title": "부산·울산 상급종합병원 지정, 17일 마감은 병원협회 의견수렴이었다",
+     "group": "medpolicy",
+     "id": "todays-story",
+     "cat": "medpolicy"
+    },
+    {
+     "start": 95.84,
+     "label": "헬스",
+     "title": "투석혈관 시술 뒤 혈류량이 높을수록 다음 시술까지 더 오래 걸렸다",
+     "group": "health",
+     "id": "todays-story",
+     "cat": "health"
+    },
+    {
+     "start": 131.8,
+     "label": "테크",
+     "title": "설명 도중 화면이 바뀌어도 대화를 이어 가는 GPT-Live-1.2",
+     "group": "tech",
+     "id": "todays-story",
+     "cat": "tech"
+    },
+    {
+     "start": 163.24,
+     "label": "부동산",
+     "title": "부산 수영구, 매매는 0.04% 내리고 전세는 0.05% 올랐다",
+     "group": "realestate",
+     "id": "todays-story",
+     "cat": "realestate"
+    },
+    {
+     "start": 196.0,
+     "label": "스포츠",
+     "title": "삼성, 후라도와 디아즈 재계약 완료…두 선수 보장액 합계 300만 달러",
+     "group": "sports",
+     "id": "todays-story",
+     "cat": "sports"
+    },
+    {
+     "start": 222.86,
+     "label": "육아",
+     "title": "독감 의심 환자는 7주 만에 증가세가 꺾였지만 노로바이러스 환자는 33.6% 늘었다",
+     "group": "parenting",
+     "id": "todays-story",
+     "cat": "parenting"
+    },
+    {
+     "start": 264.62,
+     "label": "와인",
+     "title": "같은 생선이라도 버터 소스가 올라가면 꺼낼 샴페인이 달라진다",
+     "group": "liquor",
+     "id": "todays-story",
+     "cat": "liquor"
+    }
+   ]
   }
  }
 }
