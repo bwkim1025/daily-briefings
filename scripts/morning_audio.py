@@ -131,7 +131,8 @@ def main():
     record = dict(date=day, title=script['title'], durationSec=seconds)
     player['episodes'][day] = dict(**record, audio=out.as_posix(), chapters=chapters)
     episodes.append(dict(**record, feed=feed, duration='%d:%02d' % divmod(seconds,60),
-                         bytes=size, clips=clips, model=MODEL))
+                         bytes=size, clips=clips, model=MODEL,
+                         publishedAt=datetime.now(ZoneInfo('Asia/Seoul')).isoformat(timespec='seconds')))
     episodes.sort(key=lambda ep:ep['date'], reverse=True)
     write(idx, archive)
     write(app, player, 1 if feed == 'news' else 2)

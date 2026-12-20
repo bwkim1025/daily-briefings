@@ -12,7 +12,7 @@
           "key": "ch01",
           "label": "부산 날씨",
           "title": "부산 오전 10시 체감 영하 0.1도, 오후부터 비나 눈",
-          "startSec": 0.0,
+          "startSec": 0,
           "durationSec": 24.1,
           "kind": "item"
         },
@@ -60,7 +60,7 @@
           "key": "ch07",
           "label": "스포츠",
           "title": "삼성, 후라도와 디아즈 재계약 완료…두 선수 보장액 합계 300만 달러",
-          "startSec": 196.0,
+          "startSec": 196,
           "durationSec": 26.36,
           "kind": "item"
         },
@@ -81,7 +81,8 @@
           "kind": "item"
         }
       ],
-      "model": "gemini-3.8-flash-tts"
+      "model": "gemini-3.8-flash-tts",
+      "publishedAt": "2026-12-20T03:54:07Z"
     }
   ]
 }
