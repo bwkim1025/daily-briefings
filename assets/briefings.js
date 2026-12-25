@@ -251,11 +251,13 @@
     setTheme(document.documentElement.classList.contains('dark'));syncScale();
   }
   // PC 왼쪽 길잡이: 앱 이름, 날짜(전날·다음 날), 늘 떠 있는 달력, 분야 차례, 듣기·글자·테마·협의실.
+  // PC 옆줄 날짜 아래: 지난 호를 볼 때는 '최신 호로' 단추를 함께 둔다
+  const railStatus=()=>wantDate&&wantDate<C.kstDate()?'보관된 브리핑 · <button type="button" class="r-latest" data-act="d-latest">최신 호로</button>':'최신 호';
   function rail(){
     const el=$('#rail');if(!el)return;
     const large=document.documentElement.classList.contains('text-l'),dark=document.documentElement.classList.contains('dark'),cur=shownDate();
     el.innerHTML='<a class="brand" href="'+homeUrl()+'"><img src="'+asset('icon-v3-192.png?v=30')+'" alt="" width="35" height="35"><span><span class="brand-name">땡이네 뉴스</span><span class="brand-caption">'+LISTED.length+'개 분야 데일리 브리핑</span></span></a>'
-      +'<div class="r-date"><button class="tap" type="button" data-act="d-prev" aria-label="전날 브리핑">'+svg('left')+'</button><b class="num"><span data-date-label>'+shortDate(cur)+'</span><small id="rail-status">'+(wantDate&&wantDate<C.kstDate()?'보관된 브리핑':'최신 호')+'</small></b><button class="tap" type="button" data-act="d-next" aria-label="다음 날 브리핑"'+(cur>=C.kstDate()?' disabled':'')+'>'+svg('right')+'</button></div>'
+      +'<div class="r-date"><button class="tap" type="button" data-act="d-prev" aria-label="전날 브리핑">'+svg('left')+'</button><b class="num"><span data-date-label>'+shortDate(cur)+'</span><small id="rail-status">'+railStatus()+'</small></b><button class="tap" type="button" data-act="d-next" aria-label="다음 날 브리핑"'+(cur>=C.kstDate()?' disabled':'')+'>'+svg('right')+'</button></div>'
       +'<section class="r-cal home-cal" id="home-archive" aria-label="지난 호 달력"><div class="cal-box"></div><details class="cal-all archive-all"><summary>지난 호 전체 보기</summary><div class="cal-list archive-list"></div></details></section>'
       +navigation()
       +'<div class="r-tools"><button class="tap" type="button" data-act="listen" hidden><span data-pl-ico>'+PLAY+'</span><span data-pl-lab>듣기</span></button>'
@@ -472,7 +474,8 @@
     const ps=o.people;let on=0;try{const w=localStorage.getItem(OF_KEY);const k=ps.findIndex(p=>p.who===w);if(k>=0)on=k;}catch{}
     const seg=!stacked&&ps.length>1?'<div class="of-seg seg" role="group" aria-label="누구 옷차림">'+ps.map((p,i)=>'<button type="button" data-of-who="'+i+'" aria-pressed="'+(i===on)+'">'+C.esc(p.who||String(i+1))+'</button>').join('')+'</div>':'';
     return '<div class="of-head sec-h"><h2><span class="of-chip">오늘 뭐 입지</span></h2>'+seg+'</div><p class="of-title">'+C.esc(o.title||'오늘 코디')+'</p>'+(o.basis?'<p class="of-basis">'+C.esc(o.basis)+'</p>':'')
-      +ps.map((p,i)=>(stacked&&p.who?'<h3 class="of-who">'+C.esc(p.who)+'</h3>':'')+outfitPerson(p,i,stacked||i===on,stacked)).join('');
+      +(stacked?'<div class="of-ps" data-n="'+ps.length+'">'+ps.map((p,i)=>'<div class="of-p">'+(p.who?'<h3 class="of-who">'+C.esc(p.who)+'</h3>':'')+outfitPerson(p,i,true,true)+'</div>').join('')+'</div>'
+        :ps.map((p,i)=>outfitPerson(p,i,i===on,false)).join(''));
   }
   // 부부 코디 전환 — 고른 사람은 기기에 기억한다.
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-of-who]');if(!b)return;const card=b.closest('.of-card');if(!card)return;const i=b.getAttribute('data-of-who');
@@ -618,7 +621,7 @@
   function updateControls(){
     const status=$('#read-status');
     if(status&&!status.dataset.busy){status.textContent=selected===C.kstDate()?'오늘 발행':selected?'보관된 브리핑':'';status.hidden=!status.textContent;}
-    const rs=$('#rail-status');if(rs)rs.textContent=wantDate&&wantDate<C.kstDate()?'보관된 브리핑':'최신 호';
+    const rs=$('#rail-status');if(rs)rs.innerHTML=railStatus();
   }
   function setStatus(text,busy){const el=$('#read-status');if(!el)return;el.textContent=text;if(busy)el.dataset.busy='1';else delete el.dataset.busy;el.hidden=!text;}
   // 달력: 발행된 날은 점, 고른 날은 강조. 지난 날짜는 목록이 낡았어도 모두 누를 수 있다(미래만 막는다).
@@ -802,6 +805,11 @@
   }
   document.addEventListener('ddang-listen-change',()=>{syncListen();fill($('.cat-cols'));});
   ['play','pause','ended'].forEach(type=>document.addEventListener(type,e=>{if(e.target&&e.target.tagName==='AUDIO')syncListen();},true));
+  // 듣기를 누른 직후에 음원을 받지 못하면(연결 끊김·아직 올라오지 않은 회차) 조용히 멈추지 않고 한 줄로 알린다.
+  // 화면을 열 때 미리 읽다가 실패한 것은 알리지 않는다.
+  let listenTap=0;
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#podcast-listen,[data-act="listen"],.pl-item-btn,.pl-mini'))listenTap=Date.now();},true);
+  document.addEventListener('error',e=>{const a=e.target;if(a&&a.tagName==='AUDIO'){syncListen();if(Date.now()-listenTap<20000){listenTap=0;toast((Nav&&Nav.audioNote)||'음원을 불러오지 못했어요. 연결을 확인해 주세요');}}},true);
 
   // ───────── 읽는 위치 따라가기(홈): 지금 보고 있는 분야 단추를 진하게 ─────────
   let spyCur=null,spyT=0,spyPin=null;

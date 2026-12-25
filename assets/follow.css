@@ -6,6 +6,13 @@
 .fw-list{list-style:none;margin:0;padding:0;display:grid}
 .fw-row{display:grid;gap:.2rem;padding:.9rem 0;border-top:.06rem solid var(--line)}
 .fw-list:first-of-type>.fw-row:first-child{border-top:0;padding-top:0}
+/* 넓은 화면: 두 줄로 나눠 오른쪽이 비지 않게 한다. 홀수로 남는 마지막 줄은 가로 전체를 쓴다 */
+.follow-card{container-type:inline-size}
+@container (min-width:52rem){
+  .fw-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.25rem}
+  .fw-list:first-of-type>.fw-row:nth-child(2){border-top:0;padding-top:0}
+  .fw-row:last-child:nth-child(odd){grid-column:1/-1}
+}
 .fw-top{display:flex;align-items:center;gap:.45rem;font-size:.6875rem;font-weight:700;color:var(--ink-3)}
 .fw-st{padding:.1rem .45rem;border-radius:.35rem;background:var(--chip);color:var(--ink-3);white-space:nowrap}
 .fw-st.new{background:var(--accent);color:#fff}
