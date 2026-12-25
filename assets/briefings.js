@@ -401,7 +401,7 @@
     const ts=h.map(x=>num(x.temp)),lo=Math.min(...ts),hi=Math.max(...ts),n=h.length,y=t=>hi===lo?50:8+(1-(t-lo)/(hi-lo))*84,x=i=>(i+.5)/n*100;
     let d='';h.forEach((p,i)=>{const X0=x(i),Y0=y(ts[i]);if(!i)d+='M'+X0+' '+Y0;else{const px=x(i-1),py=y(ts[i-1]),mx=(px+X0)/2;d+='C'+mx+' '+py+' '+mx+' '+Y0+' '+X0+' '+Y0;}});
     return '<section class="hrs wx-hourly" aria-label="시간별 예보"><div class="hrs-in" style="--n:'+n+'"><svg class="curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'
-      +h.map((p,i)=>'<div class="hr"><span class="t num">'+(hourOf(p.time)===null?'':hourOf(p.time)+'시')+'</span>'+wxIcon(p.sky,hourOf(p.time))+'<span class="sr-only">'+C.esc(p.sky||'')+'</span><span class="gap"></span><b class="num">'+deg(p.temp)+'</b><span class="p num">'+(num(p.pop)?fmt(p.pop,'%'):'')+'</span><i class="dot" style="left:'+x(i)+'%;top:calc(3.45rem + '+(y(ts[i])*.024).toFixed(3)+'rem)"></i></div>').join('')+'</div></section>';
+      +h.map((p,i)=>'<div class="hr"><span class="t num">'+(hourOf(p.time)===null?'':hourOf(p.time)+'시')+'</span>'+wxIcon(p.sky,hourOf(p.time))+'<span class="sr-only">'+C.esc(p.sky||'')+'</span><span class="gap"></span><b class="num">'+deg(p.temp)+'</b><span class="p num">'+(num(p.pop)?fmt(p.pop,'%'):'')+'</span><i class="dot" style="left:'+x(i)+'%;top:calc(var(--ct) + var(--ch) * '+(y(ts[i])/100).toFixed(4)+')"></i></div>').join('')+'</div></section>';
   }
   // 하늘 아래 세 줄. 날씨 원고에 '## FOR_ME'가 있으면 그 줄('오늘 나에게'), 없으면 그날 발행된 분야의 머리기사 제목(분야 순서대로 세 건).
   function seaLines(results){
