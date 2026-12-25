@@ -487,6 +487,7 @@
     }
     if (box) box.remove();
     document.querySelectorAll('.podcast-no,.pl-item-btn,.pl-mini,.pl-top').forEach((el) => el.remove());
+    document.dispatchEvent(new CustomEvent('ddang-listen-change'));
   }
   // 화면 맨 위 '듣기' 버튼: 누르면 재생이 시작되고 아래 조작 막대가 뜬다.
   function topButton(api) {
@@ -534,13 +535,17 @@
     const feed = onHome ? document.querySelector('.home-feed') : null;
     if (old) old.remove();
     // 앱에서 직접 들을 일은 드물어 화면 맨 아래에 둔다(재생 중엔 작은 막대가 따라다님).
-    (feed || host).appendChild(api.box);
+    // 새 화면 틀에는 듣기 칸 자리(#listen-slot)가 따로 있다. 없으면 예전처럼 홈 목록 끝이나 본문 끝에 둔다.
+    (document.getElementById('listen-slot') || feed || host).appendChild(api.box);
+    api.box.dataset.pageCat = pageCat || '';
     current = api;
     topButton(api);
+    document.dispatchEvent(new CustomEvent('ddang-listen-change'));
     document.querySelectorAll('.podcast-no').forEach((el) => el.remove());
     if (hasCh) attachItemButtons(api, kind, pageCat, onHome);
     const hash = hashId();
-    if (hash) openTarget(hash);
+    // 뉴스 앱의 새 화면 틀(BriefingHome)은 주소 끝 #항목을 스스로 연다. 공부 앱 등 예전 틀에서는 여기서 연다.
+    if (hash && !window.BriefingHome) openTarget(hash);
   }
 
   function boot(localCfg) {
@@ -558,7 +563,10 @@
         if (current) unmount();
         return;
       }
-      const mounted = current && current.box.isConnected && current.box.dataset.epKey === kind + ':' + date;
+      // 같은 문서 안에서 홈 ↔ 분야 화면이 바뀌면(뉴스 앱 새 틀) 그 화면에 맞는 칸으로 다시 만든다. 재생 중이면 끊지 않고 그대로 둔다.
+      const pageNow = document.body.getAttribute('data-page') || '';
+      const mounted = current && current.box.isConnected && current.box.dataset.epKey === kind + ':' + date &&
+        (current.box.dataset.pageCat === pageNow || !current.audio.paused);
       if (mounted) {
         if (current.chs.length && !document.querySelector('.pl-item-btn')) {
           const pageCat = document.body.getAttribute('data-page');
@@ -596,7 +604,7 @@
     observe(document.getElementById('content'));
     observe(document.getElementById('app'));
     observe(document.getElementById('main'));
-    window.addEventListener('hashchange', () => openTarget(hashId()));
+    window.addEventListener('hashchange', () => { if (!window.BriefingHome) openTarget(hashId()); });
     document.addEventListener('briefing-date-change', () => {
       if (current && current.box.isConnected && current.chs.length && current.box.dataset.epKey === kind + ':' + dateFromPage()) {
         const cat = document.body.getAttribute('data-page');

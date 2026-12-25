@@ -1,57 +1,16 @@
-/* 글자 크게 */
-html.text-l main{zoom:1.12}
-.text-btn{font-size:13px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
-.text-btn[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
-/* 오늘 숫자 */
-.key-numbers{margin:2px 0 4px}
-.kn-title{font-size:15px;letter-spacing:-.4px;margin:0 2px 8px}
-.kn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.kn-tile{display:flex;flex-direction:column;gap:2px;padding:13px 14px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink);min-width:0}
-.kn-label{font-size:11.5px;font-weight:700;color:var(--muted)}
-.kn-value{font-size:22px;line-height:1.25;letter-spacing:-.6px;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
-.kn-value i{font-style:normal;font-size:11px;transform:translateY(-3px)}
-.kn-up .kn-value i{color:#d6453a}.kn-down .kn-value i{color:#1d63c4}
-.kn-note{font-size:11px;line-height:1.45;color:var(--muted)}
-@media(min-width:900px){.kn-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-/* 한 줄 결론 */
-.article-summary>blockquote:first-child,.story .prose>blockquote:first-of-type{margin:4px 0 10px;padding:11px 14px;border:0;border-radius:12px;background:var(--accent-bg);color:var(--ink);font-size:14.5px;font-weight:650;line-height:1.6;letter-spacing:-.2px}
-.article-summary>blockquote:first-child p,.story .prose>blockquote:first-of-type p{margin:0;color:inherit}
-.story .prose>blockquote:first-of-type,.article-summary>blockquote:first-child{background:var(--cat-soft,var(--brand-soft));color:var(--ink);border-left:4px solid var(--cat,var(--brand));border-radius:4px 14px 14px 4px}
+/* 읽기 도우미: 글자 크게, 스포츠 점수 가리기 (크기는 rem — 화면 틀 assets/briefings.css의 색 변수를 쓴다) */
+/* 글자 크게: html.text-l이 붙으면 화면 틀의 기준 글자 크기(rem)가 커진다. 여기서는 단추 모양만. */
+.text-btn [data-lab]{letter-spacing:-.03em}
+/* 한 줄 결론(본문 맨 앞 인용문) */
+.article-summary>blockquote:first-child,.lead-body>blockquote:first-of-type{padding:.7rem .9rem;border:0;border-left:.25rem solid var(--accent);border-radius:.25rem .9rem .9rem .25rem;background:var(--accent-soft);color:var(--ink);font-size:.9375rem;font-weight:700;line-height:1.6;letter-spacing:-.02em}
+.article-summary>blockquote:first-child p,.lead-body>blockquote:first-of-type p{margin:0;color:inherit}
 /* 점수 가리기 */
-.spoil-btn{display:inline-flex;align-items:center;min-height:32px;margin:8px 0 0;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px;font-weight:700}
+.spoil-btn{display:inline-flex;align-items:center;min-height:2rem;margin:.5rem 0 0;padding:0 .8rem;border-radius:99rem;background:var(--accent-soft);color:var(--accent-ink);font-size:.75rem;font-weight:700;white-space:nowrap}
 html:not(.scores-hidden) .spoil-btn{display:none}
-.scores-hidden .spoil:not(.spoil-open) .sc{filter:blur(6px);user-select:none}
-.scores-hidden .spoil.article:not(.spoil-open) .article-summary,.scores-hidden .spoil.one-liner:not(.spoil-open) .prose,.scores-hidden .spoil.fw-item:not(.spoil-open) p{filter:blur(7px);user-select:none;pointer-events:none}
-.spoil-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:12.5px;color:var(--muted)}
-.spoil-bar button{min-height:36px;padding:0 14px;border-radius:999px;background:var(--ink);color:var(--surface);font-size:12.5px;font-weight:700;white-space:nowrap}
-.article-summary>blockquote:first-child{margin-right:-47px}
-
-/* v3 (2026-12-03): 오늘 숫자 — 좁은 화면에서는 한 줄에 하나씩(개수가 홀수여도 한 칸만 남지 않게) */
-@media(max-width:899px){
-  .key-numbers{margin-bottom:14px}
-  .key-numbers .kn-grid{display:block;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-  .key-numbers .kn-grid .kn-tile,.key-numbers .kn-grid .kn-tile[data-cat]{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label value" "note value";align-items:center;column-gap:12px;row-gap:1px;padding:12px 16px 12px 14px;border:0;border-top:1px solid var(--line);border-left:4px solid var(--cat,var(--brand));border-radius:0;box-shadow:none;background:none}
-  .key-numbers .kn-grid .kn-tile:first-child{border-top:0}
-  .key-numbers .kn-label{grid-area:label;font-size:13.5px;color:var(--ink)}
-  .key-numbers .kn-note{grid-area:note;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .key-numbers .kn-value{grid-area:value;font-size:21px;white-space:nowrap;flex-wrap:nowrap}
-  .key-numbers .kn-label,.key-numbers .kn-note{min-width:0}
-}
-
-/* Local editorial illustrations in article text. */
-.briefing-plate { margin: 1rem 0; max-width: 100%; }
-.briefing-plate img { display: block; width: 100%; height: auto; border-radius: 6px; }
-.briefing-plate figcaption {
-  margin-top: .45rem;
-  color: var(--muted);
-  font-size: .84375rem;
-  line-height: 1.55;
-  word-break: keep-all;
-  text-wrap: pretty;
-}
-
-.article > summary:has(.briefing-plate) { position: relative; display: block; }
-.article > summary:has(.briefing-plate) h3 { padding-inline-end: 2.25rem; text-wrap: balance; }
-.article > summary:has(.briefing-plate) .toggle { position: absolute; inset: 18px 20px auto auto; }
-.article-summary:has(.briefing-plate) > blockquote:first-child { margin-right: 0; }
-.article-summary:has(.briefing-plate) > .content-visual { max-width: 100%; }
+.scores-hidden .spoil:not(.spoil-open) .sc{filter:blur(.42em);user-select:none}
+.scores-hidden .spoil.article:not(.spoil-open) .article-summary,.scores-hidden .spoil.reader-art:not(.spoil-open) .article-summary,.scores-hidden .spoil.story:not(.spoil-open) .lead-body,.scores-hidden .spoil.one-liner:not(.spoil-open) .prose,.scores-hidden .spoil.flow-item:not(.spoil-open) .flow-v,.scores-hidden .spoil.fw-row:not(.spoil-open) .fw-body{filter:blur(.45em);user-select:none;pointer-events:none}
+.flow-item .spoil-btn{grid-column:2;justify-self:start;margin-top:0}
+.spoil-bar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;font-size:.8125rem;color:var(--ink-2);background:var(--card);border-radius:1rem;padding:.6rem .7rem .6rem 1rem;box-shadow:var(--shadow-card)}
+.spoil-bar span{flex:1;min-width:0}
+.spoil-bar button{min-height:2.5rem;padding:0 .9rem;border-radius:99rem;background:var(--ink);color:var(--card);font-size:.8125rem;font-weight:700;white-space:nowrap}
+#spoil-slot:empty{display:none}
