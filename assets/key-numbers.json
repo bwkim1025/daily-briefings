@@ -891,5 +891,82 @@
    "cat": "parenting",
    "id": "todays-story"
   }
+ ],
+ "2026-12-28": [
+  {
+   "label": "1월 기업경기전망",
+   "value": "95.9",
+   "note": "12월 100.6에서 한 달 만에 다시 부정 · 제조업 95.4",
+   "tone": "down",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "부산 오늘",
+   "value": "−1.2~8.1도",
+   "note": "강수확률 0% · 아침 2.4도, 체감 영하 1.1도",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "서울 아파트값 12월",
+   "value": "+0.22%",
+   "note": "상승 폭 4개월 연속 축소, 올해 최저 · KB부동산",
+   "tone": "up",
+   "cat": "realestate",
+   "id": "item-0-0"
+  },
+  {
+   "label": "멤피스–LA 클리퍼스",
+   "value": "122–100",
+   "note": "테일러 헨드릭스 23점 · 미국 12/26",
+   "cat": "sports",
+   "id": "todays-story"
+  },
+  {
+   "label": "나스닥100 12/24 마감",
+   "value": "28,003.51",
+   "note": "+0.50% · S&P500 7,430.93(+0.71%), 필라델피아 반도체 9,743.25(−0.90%)",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "1분기 수출산업경기전망",
+   "value": "101.7",
+   "note": "6분기 연속 기준선 위 · 반도체 143.3",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-1-1"
+  },
+  {
+   "label": "주말 전사형 운동 사망 위험비",
+   "value": "0.76",
+   "note": "운동 안 하는 경우 대비 · BMJ Evidence-Based Medicine 메타분석",
+   "tone": "down",
+   "cat": "health",
+   "id": "item-0-0"
+  },
+  {
+   "label": "세르비아 대선 초기 집계",
+   "value": "83.7%",
+   "note": "사이치치 당선 예측 · 투표율 33%",
+   "cat": "international",
+   "id": "item-3-0"
+  },
+  {
+   "label": "경남 첫 아이 아이맞이지원금",
+   "value": "1,500만 원",
+   "note": "셋째 이상 2,000만 원 · 경남도 2027년 시책 발표",
+   "cat": "parenting",
+   "id": "todays-story"
+  },
+  {
+   "label": "삼성디스플레이 QD-OLED",
+   "value": "1,100Hz",
+   "note": "CES 2027 공개 · 27형 듀얼 모드",
+   "cat": "tech",
+   "id": "item-1-0"
+  }
  ]
 }
