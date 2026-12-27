@@ -217,8 +217,15 @@
     const row=$('#ix');if(row){const x=row.scrollLeft;row.outerHTML=rounds();const now=$('#ix');if(now)now.scrollLeft=x;}
     const grid=$('#catgrid');if(grid)grid.innerHTML=sheetLinks();
     const sum=$('#ix-sum');if(sum){const list=contents(),un=unreadTotal(list);sum.textContent=un?'안 읽은 글 '+un+'건':list.some(x=>x.state==='done')?'오늘 글을 다 읽었어요':'';}
-    spyCur=null;spy();
+    spyCur=null;spy();fxDone();
   }
+  const fxState={};
+  function fxDone(){
+    contents().forEach(x=>{const k=(wantDate||'')+'|'+x.key,was=fxState[k];fxState[k]=x.state;
+      if(was==='new'&&x.state==='done')$$('#ix [data-ix="'+x.key+'"],.r-cats [data-ix="'+x.key+'"]').forEach(el=>el.classList.add('fx-done'));});
+  }
+  // 꾸밈 움직임은 화면이 보일 때만 돈다
+  document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('fx-pause',document.hidden));
   function savedDates(cat){try{const saved=JSON.parse(localStorage.getItem('daily-briefings-dates-'+cat)||'null');return saved&&Array.isArray(saved.dates)?saved.dates:[];}catch{return [];}}
   async function gate(){
     let index=null;try{index=await readIssueIndex();}catch{}
@@ -393,8 +400,8 @@
     const cx=332,cy=160,rays=[-158,-124,-90,-56,-22].map(a=>{const r=a*Math.PI/180;return '<path d="M'+(cx+62*Math.cos(r)).toFixed(1)+' '+(cy+62*Math.sin(r)).toFixed(1)+'L'+(cx+78*Math.cos(r)).toFixed(1)+' '+(cy+78*Math.sin(r)).toFixed(1)+'"/>';}).join('');
     const cloud=(x,y,s,o,c)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><g class="cl '+(c||'')+'" fill="#fff" opacity="'+o+'"><ellipse cx="0" cy="12" rx="54" ry="15"/><circle cx="-24" cy="2" r="17"/><circle cx="4" cy="-9" r="23"/><circle cx="31" cy="4" r="15"/></g></g>';
     const heavy=kind==='rain'||kind==='snow';
-    const sky=night?'<circle cx="318" cy="62" r="60" fill="url(#gl)"/><circle cx="318" cy="62" r="24" fill="#F3EBD6"/><g fill="#fff" opacity=".7"><circle cx="60" cy="40" r="1.4"/><circle cx="140" cy="22" r="1.1"/><circle cx="210" cy="58" r="1.3"/><circle cx="262" cy="18" r="1"/><circle cx="380" cy="30" r="1.2"/></g>'
-      :'<circle cx="'+cx+'" cy="'+cy+'" r="118" fill="url(#gl)"/>'+(kind==='sun'?'<g stroke="#FFF6E4" stroke-width="7" stroke-linecap="round" opacity=".92">'+rays+'</g>':'')+'<circle cx="'+cx+'" cy="'+cy+'" r="47" fill="#FFF6E4" opacity="'+(heavy?.9:1)+'"/>';
+    const sky=night?'<circle class="fx-halo" cx="318" cy="62" r="60" fill="url(#gl)"/><circle class="fx-ring" cx="318" cy="62" r="24" fill="none" stroke="#F3EBD6" stroke-width="1"/><circle cx="318" cy="62" r="24" fill="#F3EBD6"/><g fill="#fff" opacity=".7"><circle cx="60" cy="40" r="1.4"/><circle cx="140" cy="22" r="1.1"/><circle cx="210" cy="58" r="1.3"/><circle cx="262" cy="18" r="1"/><circle cx="380" cy="30" r="1.2"/></g>'
+      :'<circle class="fx-halo" cx="'+cx+'" cy="'+cy+'" r="118" fill="url(#gl)"/><circle class="fx-ring" cx="'+cx+'" cy="'+cy+'" r="47" fill="none" stroke="#FFF6E4" stroke-width="1.5"/>'+(kind==='sun'?'<g stroke="#FFF6E4" stroke-width="7" stroke-linecap="round" opacity=".92">'+rays+'</g>':'')+'<circle cx="'+cx+'" cy="'+cy+'" r="47" fill="#FFF6E4" opacity="'+(heavy?.9:1)+'"/>';
     const clouds=kind==='sun'?cloud(236,104,.5,.34):kind==='cloud'||kind==='part'?cloud(300,118,.95,.93)+cloud(378,84,.6,.5,'b'):cloud(296,118,1.05,.95)+cloud(380,92,.66,.62,'b')+cloud(228,128,.5,.4);
     const snow=kind==='snow'?'<g fill="#fff" opacity=".85">'+Array.from({length:16},(_,i)=>'<circle cx="'+((i*53)%400)+'" cy="'+(20+(i*37)%130)+'" r="'+(1.4+(i%3)*.6)+'"/>').join('')+'</g>':'';
     return '<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#FFF6E4" stop-opacity=".5"/><stop offset="1" stop-color="#FFF6E4" stop-opacity="0"/></radialGradient></defs>'+sky
