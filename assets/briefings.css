@@ -83,7 +83,8 @@ img,svg{display:block;max-width:100%}
 .sky{position:relative;padding:calc(.7rem + env(safe-area-inset-top)) 1.25rem 6.6rem;background:linear-gradient(180deg,var(--sky-a),var(--sky-b))}
 .hero.s-cloud,.hero.s-part{--sky-a:#8BB7E2;--sky-b:#5990CE;--sea-a:#4A80C2;--sea-b:#3766A8}
 .hero.s-rain{--sky-a:#7AA5D6;--sky-b:#4A7FC3;--sea-a:#3C70B6;--sea-b:#2C599C}
-.hero.s-snow{--sky-a:#A9C8EA;--sky-b:#7AA6D8;--sea-a:#6494CC;--sea-b:#4C7AB6}
+/* 눈: 시안 값(#A9C8EA·#7AA6D8·#6494CC·#4C7AB6)은 흰 글자 대비가 1.7~3.2:1이라 한 단계 짙게(바다 4:1 이상) */
+.hero.s-snow{--sky-a:#9CBEE6;--sky-b:#6E9AD0;--sea-a:#4F80C0;--sea-b:#3F6BAC}
 .hero.s-night{--sky-a:#25467C;--sky-b:#17305B;--sea-a:#142B54;--sea-b:#0E2145;--sun:#F3EBD6}
 html.dark .hero{filter:saturate(.92) brightness(.9)}
 .hbar{position:relative;z-index:3;display:flex;align-items:center;gap:.5rem}
@@ -109,14 +110,16 @@ html.dark .hero{filter:saturate(.92) brightness(.9)}
 .wx-where{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;min-height:2rem}
 .wx-where .where,.wx-where .stale{font-size:.8125rem;font-weight:500;padding:.18rem .6rem;border-radius:99rem;background:var(--glass)}
 .wx-where .stale{font-weight:700}
-.wx-now{display:flex;align-items:flex-end;gap:.8rem;margin-top:.3rem}
-.wx-temp{font-size:4.25rem;font-weight:800;line-height:.95;letter-spacing:-.055em}
+/* 기온 숫자는 줄이 갈리지 않는다(영하 두 자리 '−12.4'가 좁은 폰에서 '−12.' / '4'로 갈리던 것). 자리가 모자라면 옆 글이 아래로 내려간다 */
+.wx-now{display:flex;align-items:flex-end;gap:.3rem .8rem;margin-top:.3rem;flex-wrap:wrap}
+.wx-temp{font-size:4.25rem;font-weight:800;line-height:.95;letter-spacing:-.055em;white-space:nowrap;flex:none}
 .wx-temp sup{font-size:.45em;font-weight:700;vertical-align:top;position:relative;top:.12em;margin-left:.04em}
 .wx-sky{display:grid;justify-items:start;gap:.2rem;padding-bottom:.25rem}
 .wx-sky strong{font-size:1.25rem;font-weight:700;letter-spacing:-.03em;line-height:1.2}
 .wx-sky small{font-size:.8125rem;font-weight:550;letter-spacing:-.01em;padding:.1rem .55rem;border-radius:99rem;background:var(--glass);white-space:nowrap}
 .wx-line{font-size:1.1875rem;font-weight:700;margin-top:.8rem;letter-spacing:-.03em;max-width:18rem;line-height:1.4;text-wrap-style:balance}
 .cl-part{display:inline-block;max-width:100%}
+.hero .card-excerpt,.hero .card-headline{color:inherit}
 .wx-sum{position:relative;font-size:.9375rem;margin-top:.5rem;max-width:24rem;padding:.5rem .8rem;border-radius:1rem;background:var(--glass)}
 .scene{position:absolute;left:0;right:0;bottom:0;height:8.5rem;z-index:1;pointer-events:none;overflow:hidden}
 .scene svg{width:100%;height:100%}

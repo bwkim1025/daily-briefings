@@ -65,6 +65,12 @@
       b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); const open = a.classList.toggle('spoil-open'); b.textContent = open ? '결과 가리기' : '결과 보기'; });
       if (head) head.insertAdjacentElement('afterend', b); else a.appendChild(b);
     });
+    // 제목만 옮겨 보여 주는 곳(분야 화면 아래 '다른 분야' 카드의 스포츠 줄, 하늘 아래 머리기사 줄)은 단추 없이 점수만 가린다.
+    document.querySelectorAll('#cat-side .oth a[href*="/sports/"], .forme .fm[data-open^="sports|"]').forEach((a) => {
+      if (a.dataset.spoilChecked) return;
+      a.dataset.spoilChecked = '1';
+      if (wrapScores(a)) a.classList.add('spoil');
+    });
     root.classList.toggle('scores-hidden', !showing());
     if (page() === 'sports') bar();
   }
