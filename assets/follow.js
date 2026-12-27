@@ -67,14 +67,16 @@
     const date = shownDate();
     const host = document.querySelector('.home-feed');
     const feed = document.getElementById('feed');
-    if (!date || !host || !feed) return;
+    const slot = document.getElementById('follow-slot'); // 새 화면 틀: 분야 묶음 아래, 듣기 칸 옆 자리
     const old = document.getElementById('follow-card');
+    if (!date) { if (old) old.remove(); drawn = ''; return; }
+    if (!host || !feed) return;
     if (old && drawn === date && old.isConnected) return;
     const html = card(data, date);
     if (old) old.remove();
     drawn = date;
     if (!html) return;
-    feed.insertAdjacentHTML('beforebegin', html);
+    if (slot) slot.innerHTML = html; else feed.insertAdjacentHTML('beforebegin', html);
   }
 
   fetch(src.href, { cache: 'no-cache' })
@@ -85,7 +87,7 @@
       const run = () => { clearTimeout(t); t = setTimeout(draw, 40); };
       run();
       const watch = () => {
-        ['app', 'main', 'feed'].forEach((id) => {
+        ['app', 'main', 'feed', 'home-stack'].forEach((id) => {
           const el = document.getElementById(id);
           if (el && !el.dataset.fwWatch) { el.dataset.fwWatch = '1'; new MutationObserver(() => { watch(); run(); }).observe(el, { childList: true }); }
         });

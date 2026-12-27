@@ -79,7 +79,7 @@ test('nav, sheet, flow, and schedule follow config order', () => {
   const source = appSource();
   assert.match(between(source, 'function navigation()', 'function rounds()'), /LISTED\.map\(key=>/);
   assert.match(between(source, 'function sheetLinks()', 'function refreshNav()'), /LISTED\.map\(key=>/);
-  assert.match(between(source, 'function flow(', 'function balance('), /STORIES\.map\(cat=>/);
+  assert.match(between(source, 'function flow(', 'function cols('), /STORIES\.map\(cat=>/);
   assert.match(between(source, 'function schedules(', 'function syncHomeDates('), /STORIES\.map\(cat=>/);
   assert.match(source, /let LISTED=Object\.keys\(config\)\.filter\(key=>!config\[key\]\.hidden\), STORIES=LISTED\.filter\(key=>key!=='weather'\);/);
   assert.match(source, /LISTED=Object\.keys\(config\)\.filter\(key=>!config\[key\]\.hidden&&!PENDING\.has\(key\)\);STORIES=LISTED\.filter\(key=>key!=='weather'\);/);
@@ -107,10 +107,12 @@ test('briefings.js cache query and the service worker cache version moved forwar
     const versions = text.match(/briefings\.js\?v=\d+/g);
     if (versions) hits.push(path.relative(root, file) + '\n' + versions.join(','));
     assert.equal(text.includes('briefings.js?v=34'), false, path.relative(root, file));
+    assert.equal(text.includes('briefings.js?v=40'), false, path.relative(root, file)); // 2026-12-25 새 화면 틀(v41)로 올림: 예전 번호가 남으면 안 된다
+    assert.equal(text.includes('briefings.js?v=41'), false, path.relative(root, file)); // 2026-12-27 재점검 수정(v42)
   }
   assert.ok(hits.length >= 10, 'expected a briefings.js query in the shells and sw.js');
-  for (const hit of hits) assert.match(hit, /briefings\.js\?v=40/);
+  for (const hit of hits) assert.match(hit, /briefings\.js\?v=42/);
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v60-grok-restore';/);
-  assert.equal((sw.match(/briefings\.js\?v=40/g) || []).length, 2);
+  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v62-fable-news';/);
+  assert.equal((sw.match(/briefings\.js\?v=42/g) || []).length, 2);
 });
