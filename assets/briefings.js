@@ -183,19 +183,24 @@
   const ixNum=x=>x.state==='idle'||x.state==='none'||x.state==='wx'?'':x.state==='old'?dotDate(x.date):x.unread?String(x.unread):svg('check');
   const unreadTotal=list=>list.reduce((n,x)=>n+(x.state==='new'?x.unread:0),0);
 
+  // 꾸밈: 분야를 다 읽은 순간. 목차는 읽을 때마다 다시 그려지므로, 방금 '남은 글 0'이 된 분야의 시작 시각을 기억해 0.9초 동안은 다시 그려져도 이어서 보이게 한다.
+  const fxState={},fxAt={};
+  function fxScan(list){const now=performance.now();list.forEach(x=>{const k=(wantDate||'')+'|'+x.key,was=fxState[k];fxState[k]=x.state;
+    if(was==='new'&&x.state==='done')fxAt[k]=now;else if(fxAt[k]!==undefined&&(now-fxAt[k]>900||x.state!=='done'))delete fxAt[k];});}
+  const fxOn=key=>{const t=fxAt[(wantDate||'')+'|'+key];return t===undefined?['','']:[' fx-done',' style="--fx-d:'+Math.round(t-performance.now())+'ms"'];};
   // ───────── 길잡이: 왼쪽 차례(PC) · 오늘 목차 줄 · 아래 탭 · 목차 창 ─────────
   // PC 왼쪽 차례. 지금 분야는 강조하고, 홈에서는 누르면 그 분야 묶음으로 내려간다.
   function navigation(){
-    const list=contents(),info=Object.fromEntries(list.map(x=>[x.key,x])),order=list.map(x=>x.key),un=unreadTotal(list);
+    const list=contents(),info=Object.fromEntries(list.map(x=>[x.key,x])),order=list.map(x=>x.key),un=unreadTotal(list);fxScan(list);
     return '<nav class="r-cats nav" aria-label="브리핑 카테고리"><a href="'+homeUrl(wantDate)+'" data-ix="all"'+(HOME?' aria-current="page"':'')+'><i>'+svg('home')+'</i><span>전체</span><small class="num">'+(un?'안 읽음 '+un:'')+'</small></a>'
-      +LISTED.map(key=>{const x=info[key];return [order.indexOf(key),'<a href="'+catUrl(key,wantDate)+'" data-ix="'+key+'" class="is-'+x.state+'"'+(ixSay(x)?' title="'+ixSay(x)+'"':'')+(page===key?' aria-current="page"':'')+'>'+catArt(key,29)+'<span>'+config[key].short+'</span><small class="num">'+ixNum(x)+'</small></a>'];}).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')+'</nav>';
+      +LISTED.map(key=>{const x=info[key],fx=fxOn(key);return [order.indexOf(key),'<a href="'+catUrl(key,wantDate)+'" data-ix="'+key+'" class="is-'+x.state+fx[0]+'"'+fx[1]+(ixSay(x)?' title="'+ixSay(x)+'"':'')+(page===key?' aria-current="page"':'')+'>'+catArt(key,29)+'<span>'+config[key].short+'</span><small class="num">'+ixNum(x)+'</small></a>'];}).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')+'</nav>';
   }
   // 오늘 목차 줄(모바일·좁은 창): '전체'와 분야 단추. 단추마다 안 읽은 건수, 다 읽으면 체크, 그날 호가 없는 분야는 뒤로 가고 흐려진다.
   // 홈에서는 화면을 바꾸지 않고 그 분야 묶음으로 내려가고, 분야 화면에서는 그 분야로 간다(지금 분야를 다시 누르면 전체로).
   function rounds(){
-    const list=contents(),info=Object.fromEntries(list.map(x=>[x.key,x])),order=list.map(x=>x.key);
-    const chip=key=>{const x=info[key],c=config[key],cur=page===key,say=ixSay(x);
-      return '<a class="cat-chip tap is-'+x.state+'" href="'+(cur?homeUrl(wantDate):catUrl(key,wantDate))+'" data-ix="'+key+'" data-cat="'+key+'"'+(cur?' aria-current="page" title="다시 누르면 전체로"':'')+' aria-label="'+c.short+(say?', '+say:'')+(cur?' (지금 보는 분야) · 누르면 전체 브리핑으로':'')+'"><span class="lbl">'+c.short+'</span><small class="num">'+ixNum(x)+'</small></a>';};
+    const list=contents(),info=Object.fromEntries(list.map(x=>[x.key,x])),order=list.map(x=>x.key);fxScan(list);
+    const chip=key=>{const x=info[key],c=config[key],cur=page===key,say=ixSay(x),fx=fxOn(key);
+      return '<a class="cat-chip tap is-'+x.state+fx[0]+'"'+fx[1]+' href=""'+(cur?homeUrl(wantDate):catUrl(key,wantDate))+'" data-ix="'+key+'" data-cat="'+key+'"'+(cur?' aria-current="page" title="다시 누르면 전체로"':'')+' aria-label="'+c.short+(say?', '+say:'')+(cur?' (지금 보는 분야) · 누르면 전체 브리핑으로':'')+'"><span class="lbl">'+c.short+'</span><small class="num">'+ixNum(x)+'</small></a>';};
     return '<nav class="cats cat-rounds" id="ix" aria-label="오늘 목차"><a class="cat-chip all tap" href="'+homeUrl(wantDate)+'" data-ix="all"'+(HOME?' aria-current="page"':'')+'>'+svg('home')+'<span class="lbl">전체</span></a>'+LISTED.map(key=>[order.indexOf(key),chip(key)]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')+'</nav>';
   }
   // 아래 탭(폭 1100px 미만): 오늘 / 목차(창) / 지난 호(달력). 협의실 화면에서는 협의실 칸이 하나 더 붙는다.
@@ -217,16 +222,7 @@
     const row=$('#ix');if(row){const x=row.scrollLeft;row.outerHTML=rounds();const now=$('#ix');if(now)now.scrollLeft=x;}
     const grid=$('#catgrid');if(grid)grid.innerHTML=sheetLinks();
     const sum=$('#ix-sum');if(sum){const list=contents(),un=unreadTotal(list);sum.textContent=un?'안 읽은 글 '+un+'건':list.some(x=>x.state==='done')?'오늘 글을 다 읽었어요':'';}
-    spyCur=null;spy();fxDone();
-  }
-  // 목차는 읽을 때마다 다시 그려지므로, 효과가 도는 0.9초 동안 다시 그려져도 처음부터 되풀이하지 않고 이어서 보이게 시작 시각을 기억한다.
-  const fxState={},fxAt={};
-  function fxDone(){
-    const now=performance.now();
-    contents().forEach(x=>{const k=(wantDate||'')+'|'+x.key,was=fxState[k];fxState[k]=x.state;
-      if(was==='new'&&x.state==='done')fxAt[k]=now;
-      const t=fxAt[k];if(t===undefined)return;if(now-t>900||x.state!=='done'){delete fxAt[k];return;}
-      $$('#ix [data-ix="'+x.key+'"],.r-cats [data-ix="'+x.key+'"]').forEach(el=>{el.style.setProperty('--fx-d',Math.round(t-now)+'ms');el.classList.add('fx-done');});});
+    spyCur=null;spy();
   }
   // 꾸밈 움직임은 화면이 보일 때만 돈다
   document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('fx-pause',document.hidden));
