@@ -55,7 +55,7 @@
   const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
   const P=result=>{if(!parsed.has(result))parsed.set(result,C.parse(result.md));return parsed.get(result);};
   const DOW='일월화수목금토';
-  const valid=date=>/^\d{4}-\d{2}-\d{2}$/.test(date||'');
+  const valid=H.validDate; // 모양만이 아니라 달력에 실제로 있는 날짜인지까지 본다(?date=2026-13-45, 2026-02-30은 날짜가 아니다)
   const shiftDate=(date,n)=>{const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
   const shortDate=date=>{if(!valid(date))return '';const d=new Date(date+'T12:00:00Z');return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+DOW[d.getUTCDay()]+'요일';};
   const dotDate=date=>valid(date)?date.slice(5).replace('-','.'):'';
@@ -94,10 +94,10 @@
     if(Date.now()-savedAt>30*60000&&!listed[cat]){listed[cat]=1;request('https://api.github.com/repos/bwkim1025/daily-briefings/contents/'+cat+'/briefings','json',4500).then(items=>{
       if(!Array.isArray(items))return;const fresh=[...new Set(items.map(i=>(i.name||'').match(/^(\d{4}-\d{2}-\d{2})(?:-[a-z]+)?\.md$/)).filter(Boolean).map(m=>m[1]))].sort().reverse();
       storage.set('daily-briefings-dates-'+cat,JSON.stringify({dates:fresh,at:Date.now()}));
-      if(page===cat){available=fresh;renderCalendar();renderArchiveList();updateControls();}
+      if(page===cat){available=fresh.filter(d=>valid(d)&&d<=C.kstDate());renderCalendar();renderArchiveList();updateControls();}
       else if(HOME){fresh.forEach(d=>homeDates.add(d));syncHomeDates();}
     }).catch(()=>{});}
-    return dates.filter(d=>valid(d)).sort().reverse();
+    return dates.filter(d=>valid(d)&&d<=C.kstDate()).sort().reverse(); // 한국 날짜로 오늘 이후 파일 이름은 목록·달력에 올리지 않는다(홈과 같은 규칙)
   }
   // 2026-11-05 검토(H1): 본문을 localStorage에 쌓지 않는다(지우는 경로가 없어 약 100일이면 같은 주소의 스터디 앱 저장까지 막음).
   // 읽은 본문은 서비스워커가 이미 Cache Storage에 저장하므로, 네트워크가 안 되거나 느리면 그 사본을 직접 읽는다.
@@ -120,10 +120,14 @@
     return fromCache(cat,date);
   }
   async function latest(cat,dates){
-    const today=C.kstDate();
-    // Newest first across all hints: a stale index must never hide newer files (probe recent days too).
-    const candidates=[...new Set([today,...dates.filter(d=>d<=today),...Array.from({length:14},(_,i)=>C.kstDate(i))])].sort().reverse();
-    for(const ds of candidates){const result=await fetchDate(cat,ds);if(result)return result;}
+    const today=C.kstDate(),known=dates.filter(d=>valid(d)&&d<=today).sort().reverse(),newest=known[0]||'';
+    // A stale index must never hide newer files: recent days newer than the newest listed date are probed too.
+    // 며칠째 새 호가 없는 분야(예: 일주일 쉰 리쿼)에서 하루씩 차례로 묻고 기다리면 홈 전체가 그만큼 늦게 그려지므로,
+    // 목록의 가장 새 호와 그보다 새로울 수 있는 최근 14일을 한꺼번에 묻고 가장 새 것을 쓴다(묻는 주소와 횟수는 예전과 같다).
+    const recent=[...new Set([today,...Array.from({length:14},(_,i)=>C.kstDate(i))])].filter(d=>d>newest);
+    const hits=(await Promise.all([...recent,newest].filter(Boolean).map(d=>fetchDate(cat,d)))).filter(Boolean).sort((a,b)=>a.date<b.date?1:-1);
+    if(hits[0])return hits[0];
+    for(const ds of known.slice(1)){const result=await fetchDate(cat,ds);if(result)return result;} // 가장 새 호를 못 받았을 때만 그 앞 호로
     return null;
   }
 
@@ -439,7 +443,7 @@
       +'<p class="wx-line">'+clauses(H.wxHeadline(story.headline,w))+'</p></a>'
       +'<div class="scene">'+scene(kind,night)+'</div>'+(kind==='rain'?'<div class="rain" aria-hidden="true"></div>':'')+'</div>'
       +'<div class="sea">'+seaLines(o.results)+'<div class="day">'+hours(w)
-      +'<div class="mets wx-tiles">'+met('강수',fmt(today.pop,'%'),rainText(today.rain_mm),num(today.pop)||0)+met('바람 '+C.esc(wind.dir||''),fmt(wind.speed_ms,'',true),'m/s',(num(wind.speed_ms)||0)*10)
+      +'<div class="mets wx-tiles">'+met('강수',fmt(today.pop,'%'),rainText(today.rain_mm),num(today.pop)||0)+met('바람 '+C.esc(wind.dir||''),fmt(wind.speed_ms,'',true),num(wind.speed_ms)===null?'':'m/s',(num(wind.speed_ms)||0)*10)
       +met('미세먼지',g10?g10.label:'–',g10?fmt(air.pm10,''):'',g10?g10.pos:0)+met('초미세먼지',g25?g25.label:'–',g25?fmt(air.pm25,''):'',g25?g25.pos:0)+'</div>'
       +(num(tm.max)!==null||tm.sky?'<div class="tmr wx-tomorrow">'+wxIcon(tm.sky)+'<span>내일 '+DOW[new Date(tmDate+'T12:00:00Z').getUTCDay()]+'요일 <b>'+C.esc(tm.sky||'')+'</b> <b class="num">최고 '+deg(tm.max)+' · 최저 '+deg(tm.min)+'</b></span>'+(Math.abs(diff)>=5?'<span class="cold num">오늘보다 최저 '+Math.abs(diff)+'° '+(diff>0?'낮음':'높음')+'</span>':'')+'</div>':'')
       +'</div>'+(o.back&&src?'<p class="wx-src wx-source">자료 '+src+'</p>':'')+'</div></section>';
@@ -556,6 +560,7 @@
       if(id!==homeId)return;
       results[cat]=result;if(result)homeDates.add(result.date);
       if(cat!=='weather'){const slot=$('#card-'+cat);if(slot)slot.outerHTML=card(cat,result,date,cat==='financial');}
+      else if(result){const top=$('#wx-top');if(top)top.outerHTML=hero(result,date,{dated:!!date});updateControls();syncListen();} // 날씨는 오는 대로 먼저 그린다(머리기사 세 줄은 모든 분야가 온 뒤에 붙는다)
     }));
     if(id!==homeId)return;
     if(!date){const days=Object.values(results).filter(Boolean).map(r=>r.date).sort();selected=days[days.length-1]||'';if(selected)view=new Date(selected.slice(0,7)+'-01T12:00:00Z');}

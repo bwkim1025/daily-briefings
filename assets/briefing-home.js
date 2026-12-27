@@ -183,7 +183,14 @@
     return out;
   }
 
-  const api = { assignColumns, splitHeadline, storyParts, isQuiet, wxHeadline, wxFallbackLine, sourceLinks, firstKeyFigures, parseRead, isRead, addRead, serializeRead, contentsInfo, contentsOrder, forMeLines, plain };
+  // 'YYYY-MM-DD' 모양이고 달력에 실제로 있는 날짜인가(13월, 2월 30일은 아니다).
+  function validDate(date) {
+    if (!DATE.test(date || '')) return false;
+    const d = new Date(date + 'T12:00:00Z');
+    return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === date;
+  }
+
+  const api = { validDate, assignColumns, splitHeadline, storyParts, isQuiet, wxHeadline, wxFallbackLine, sourceLinks, firstKeyFigures, parseRead, isRead, addRead, serializeRead, contentsInfo, contentsOrder, forMeLines, plain };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else scope.BriefingHome = api;
 })(typeof window !== 'undefined' ? window : globalThis);

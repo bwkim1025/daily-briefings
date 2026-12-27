@@ -183,3 +183,8 @@ test('assignColumns: 카드가 아주 많아도 끝난다(짧은 단부터 채�
   const s = [0, 0, 0]; h.forEach((v, i) => { s[at[i]] += v; });
   assert.ok(Math.max(...s) - Math.min(...s) < 200, String(s));
 });
+
+test('validDate: 모양이 맞아도 달력에 없는 날짜는 날짜가 아니다', () => {
+  for (const d of ['2026-12-27', '2027-01-01', '2028-02-29', '2026-12-31']) assert.equal(H.validDate(d), true, d);
+  for (const d of ['2026-13-45', '2026-02-30', '2027-02-29', '2026-00-10', '2026-12-32', '2026-1-5', '', null, undefined, '2026-12-27T00:00', 'abcd-ef-gh']) assert.equal(H.validDate(d), false, String(d));
+});
