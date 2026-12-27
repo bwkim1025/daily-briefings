@@ -279,7 +279,8 @@
     if(target)target.focus({preventScroll:mobile()});
   }
   const plain=H.plain;
-  const firstSentence=text=>{const s=plain(text),m=s.match(/^(.+?[.!?])(?=\s|$)/);return m?m[1]:s;};
+  // 첫 문장. 'U.S.'·'H.R.'처럼 한 글자씩 점을 찍은 약어의 점에서는 끊지 않는다.
+  const firstSentence=text=>{const s=plain(text),m=s.match(/^(.+?(?<!(?:^|[\s(.])[A-Za-z])[.!?])(?=\s|$)/);return m?m[1]:s;};
   // Lead summary = the first sentence of the story's own "Why it matters" and implication/takeaway blocks. Nothing is written here.
   function storyPoints(story){
     const blocks=String(story||'').split(/^####\s+/m).slice(1).map(b=>{const nl=b.indexOf('\n');return {title:(nl<0?b:b.slice(0,nl)).trim().toLowerCase(),body:nl<0?'':b.slice(nl+1)};});

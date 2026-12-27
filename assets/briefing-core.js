@@ -108,7 +108,7 @@
   const kstDate = (offset=0) => new Date(Date.now()+9*3600000-offset*86400000).toISOString().slice(0,10);
   function lead(text) { const lines=text.split('\n'); const headline=lines.find(l=>/^### /.test(l)); const paragraph=lines.filter(l=>l.trim()&&!/^#|^---|^>/.test(l)).join(' ').split('####')[0]; return {headline:headline?headline.replace(/^### /,''):'', paragraph}; }
   function sourceCount(text) { return new Set([...text.matchAll(/https?:\/\/[^\s)\]>]+/g)].map(m=>{try{return new URL(m[0]).hostname.replace(/^www\./,'');}catch{return '';}}).filter(Boolean)).size; }
-  const sectionLabels={MARKETS:'미국 · 한국 증시',FX:'환율 · 채권 · 원자재',EARNINGS:'기업 실적 · 빅테크',POLICY:'정책',US:'미국 · 워싱턴',CHINA:'중국 · 대만 · 미중',ASIA:'아시아',ME:'중동',EU:'유럽',PAPERS:'오늘의 논문',NEPHROLOGY:'신장 · 투석 · 이식',CARDIOLOGY:'심장 · 순환기',ENDOCRINOLOGY:'내분비 · 당뇨',RHEUMATOLOGY:'류마티스 · 자가면역',GASTROENTEROLOGY:'소화기 · 간',PULMONOLOGY:'호흡기',ALLERGY:'알러지 · 면역',GENERAL_MEDICINE:'일반 내과',FAMILY_MEDICINE:'가정의학과',OTHERS:'기타 분과',INSURANCE:'급여 · 약가',AI_HEALTH:'의료 AI · 디지털',GUIDELINES:'가이드라인',NUTRITION:'영양 · 식단',EXERCISE_SLEEP:'운동 · 수면',EXERCISE:'운동',MOVEMENT:'운동',SLEEP:'수면',PARENTING:'육아 · 임신',PREGNANCY:'임신',WELLNESS:'생활 건강',FAMILY:'가족 건강',RESEARCH:'최신 연구',HEALTH:'건강',LIFESTYLE:'생활 습관',
+  const sectionLabels={MARKETS:'미국 · 한국 증시',FX:'환율 · 채권 · 원자재',MACRO:'거시 경제 지표',CAPITAL:'금리 · 자본시장',EARNINGS:'기업 실적 · 빅테크',POLICY:'정책',US:'미국 · 워싱턴',CHINA:'중국 · 대만 · 미중',ASIA:'아시아',ME:'중동',EU:'유럽',PAPERS:'오늘의 논문',NEPHROLOGY:'신장 · 투석 · 이식',CARDIOLOGY:'심장 · 순환기',ENDOCRINOLOGY:'내분비 · 당뇨',RHEUMATOLOGY:'류마티스 · 자가면역',GASTROENTEROLOGY:'소화기 · 간',PULMONOLOGY:'호흡기',ALLERGY:'알러지 · 면역',GENERAL_MEDICINE:'일반 내과',FAMILY_MEDICINE:'가정의학과',OTHERS:'기타 분과',INSURANCE:'급여 · 약가',AI_HEALTH:'의료 AI · 디지털',GUIDELINES:'가이드라인',NUTRITION:'영양 · 식단',EXERCISE_SLEEP:'운동 · 수면',EXERCISE:'운동',MOVEMENT:'운동',SLEEP:'수면',PARENTING:'육아 · 임신',PREGNANCY:'임신',WELLNESS:'생활 건강',FAMILY:'가족 건강',RESEARCH:'최신 연구',HEALTH:'건강',LIFESTYLE:'생활 습관',
     // v3: 스포츠 · 테크·AI · 웨더 분야 섹션 이름
     NBA:'NBA',BASKETBALL:'농구',BASEBALL:'야구',KBO:'KBO 야구',MLB:'MLB',SOCCER:'축구',FOOTBALL:'축구',GOLF:'골프',SPORTS:'스포츠',
     AI:'AI · 모델',AI_TOOLS:'AI 도구',BIGTECH:'빅테크',CHIPS:'반도체 · 칩',DEVICES:'기기 · 플랫폼',SOFTWARE:'소프트웨어',SECURITY:'보안',STARTUPS:'스타트업 · 투자',
@@ -130,10 +130,16 @@
     parenting:{POLICY:'아동 수당 · 지원 정책',OTHERS:'기타 소식'}
   };
   function sectionLabel(category,key){return categoryLabels[category]?.[key]||sectionLabels[key]||key;}
-  // ## SCHEDULE body: '- HH:MM 제목' or '- 종일 제목', optional ' — 메모'. Other lines are ignored.
+  // ## SCHEDULE body: '- HH:MM 제목' or '- 종일 제목', optional ' — 메모'.
+  // 2026-11-27~12-16 원고는 '- 오늘 09:00 제목', '- 28일 09:30 제목', '- 오늘 관심 팀 경기 없음'처럼 적었다: 그 줄들이 통째로 사라지지 않게
+  // '오늘 HH:MM'은 시각으로 읽고, 그 밖의 목록 줄은 시각 칸을 비운 채 적힌 글 그대로 보여 준다. 목록 표시(-)가 없는 줄은 예전처럼 건너뛴다.
   function schedule(section){
     if(!section)return [];const out=[];
-    for(const line of String(section.intro||'').split('\n')){const m=line.match(/^\s*[-*+]\s+(종일|\d{1,2}:\d{2})\s+(.+?)\s*$/);if(!m)continue;const i=m[2].indexOf(' — ');out.push({time:m[1].length===4?'0'+m[1]:m[1],title:i>0?m[2].slice(0,i):m[2],note:i>0?m[2].slice(i+3):''});}
+    for(const line of String(section.intro||'').split('\n')){
+      let m=line.match(/^\s*[-*+]\s+(?:오늘\s+)?(종일|\d{1,2}:\d{2})\s+(.+?)\s*$/);
+      if(!m){const loose=line.match(/^\s*[-*+]\s+(\S.*?)\s*$/);if(!loose)continue;m=[line,'',loose[1]];}
+      const i=m[2].indexOf(' — ');out.push({time:m[1].length===4?'0'+m[1]:m[1],title:i>0?m[2].slice(0,i):m[2],note:i>0?m[2].slice(i+3):''});
+    }
     return out; // file order is kept (the routine writes items in reading order)
   }
   const api={schedule,esc,inline,markdown,parse,formatDate,kstDate,lead,sourceCount,sectionLabel};
