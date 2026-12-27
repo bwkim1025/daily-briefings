@@ -606,24 +606,38 @@
   }
   function cols(grid){
     if(!grid)return;
-    const keys=grid.id==='feed'?contents().map(x=>x.key):[];
+    const home=grid.id==='feed',keys=home?contents().map(x=>x.key):[];
     const all=[...grid.children].map((el,i)=>[colOrd(el,keys),i,el]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
     all.forEach(k=>k.classList.remove('brk'));grid.style.removeProperty('--n');
     const place=list=>list.forEach((el,i)=>{if(grid.children[i]!==el)grid.insertBefore(el,grid.children[i]||null);});
     const want=parseInt(getComputedStyle(grid).getPropertyValue('--cols'),10)||1;
-    const kids=all.filter(k=>k.offsetHeight>0),n=Math.min(want,kids.length);
-    if(want<2||n<2){place(all);if(want>1&&n<want)grid.style.setProperty('--n','1');return;}
-    if(n<want)grid.style.setProperty('--n',String(n));
-    const pin=kids[kids.length-1].id==='listen-slot';
-    const at=H.assignColumns(kids.map(k=>k.getBoundingClientRect().height),n,pin),col=new Map(kids.map((k,i)=>[k,at[i]]));
+    const kids=all.filter(k=>k.offsetHeight>0);
+    if(want<2||kids.length<2){place(all);if(want>1)grid.style.setProperty('--n','1');return;}
+    // 단 수: 넓은 화면이 주는 단 수(want)부터 줄여 가며, 단 끝이 거의 맞는(차이가 가장 긴 단의 1/5 또는 6rem 이하) 가장 많은 단 수를 고른다.
+    // 맞는 것이 없으면 차이가 가장 작은 단 수. 카드가 두세 장뿐이고 길이가 들쭉날쭉할 때 한쪽 단 아래가 크게 비는 것을 막는다.
+    const rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;let best=null;
+    for(let n=Math.min(want,kids.length);n>=2;n--){
+      grid.style.setProperty('--n',String(n));
+      const h=kids.map(k=>k.getBoundingClientRect().height+rem),at=H.assignColumns(h,n,home),g=H.columnGap(h,at,n);
+      if(!best||g.gap<best.gap-1)best={n,at,gap:g.gap};
+      if(g.gap<=Math.max(g.max*.2,6*rem)){best={n,at,gap:g.gap};break;}
+    }
+    if(best.n===want)grid.style.removeProperty('--n');else grid.style.setProperty('--n',String(best.n));
+    const col=new Map(kids.map((k,i)=>[k,best.at[i]]));
     // 보이지 않는 칸(빈 듣기 자리 등)은 맨 뒤 단 끝에 둔다
-    const sorted=all.map((el,i)=>[col.has(el)?col.get(el):n-1,i,el]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    const sorted=all.map((el,i)=>[col.has(el)?col.get(el):best.n-1,i,el]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
     place(sorted.map(x=>x[2]));
     let prev=0;sorted.forEach(x=>{if(col.has(x[2])&&x[0]!==prev){x[2].classList.add('brk');prev=x[0];}});
   }
   // 카드 높이가 나중에 바뀌면(스포츠 결과 가림 단추, 듣기 칸, 글꼴·그림이 늦게 옴) 다시 나눈다. 사람이 펼친 것이 있는 동안은 그대로 둔다.
-  const colsSeen=new WeakSet(),colsRO=typeof ResizeObserver==='function'?new ResizeObserver(list=>list.forEach(e=>{const g=e.target;if(!g.querySelector('details.article[open],details.rest[open],details.sched-more[open],details.story-more[open]'))cols(g);})):null;
-  const colsAll=()=>{[$('#feed'),$('.cat-cols')].forEach(g=>{if(!g)return;cols(g);if(colsRO&&!colsSeen.has(g)){colsSeen.add(g);colsRO.observe(g);}});};
+  let colsQ=0;
+  const colsRO=typeof ResizeObserver==='function'?new ResizeObserver(list=>{
+    const grids=new Set(list.map(e=>e.target.matches('#feed,.cat-cols')?e.target:e.target.parentElement).filter(g=>g&&g.matches('#feed,.cat-cols')));
+    if(!grids.size||colsQ)return;
+    colsQ=requestAnimationFrame(()=>{colsQ=0;grids.forEach(g=>{if(g.isConnected&&!g.querySelector('details.article[open],details.rest[open],details.sched-more[open],details.story-more[open],details.fw-more[open]'))watchCols(g);});});
+  }):null;
+  function watchCols(g){cols(g);if(colsRO){colsRO.observe(g);[...g.children].forEach(k=>colsRO.observe(k));}}
+  const colsAll=()=>{[$('#feed'),$('.cat-cols')].forEach(g=>{if(g)watchCols(g);});};
   // [검토 제안 P5] 홈에서는 NBA 경기를 한 줄 요약 + '전체 보기'로 접는다. 지난 경기(오늘 날짜, 지금보다 이른 시각)는 흐리게.
   function compactSched(items,date){
     const isNba=x=>/^NBA\s/.test(x.title),nba=items.filter(isNba),rest=items.filter(x=>!isNba(x));

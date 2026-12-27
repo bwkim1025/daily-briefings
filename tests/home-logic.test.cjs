@@ -170,11 +170,21 @@ test('assignColumns: 카드가 단 수보다 적거나 없을 때, 이상한 값
   assert.deepEqual(H.assignColumns([100, NaN, -5, 'x'], 2).length, 4);
   assert.deepEqual(H.assignColumns([100, 200], 0), [0, 0]);
 });
-test('assignColumns: 듣기 칸처럼 고정한 마지막 카드는 마지막 단', () => {
-  const at = H.assignColumns([300, 300, 300, 300, 50], 2, true);
-  assert.equal(at[4], 1);
-  const at3 = H.assignColumns([5, 5, 5, 100], 3, true);
-  assert.equal(at3[3], 2);
+test('assignColumns: topRow=false면 짧은 카드들을 한 단에 쌓고 긴 카드를 옆 단에 둔다(분야 화면)', () => {
+  // 짧은 섹션 둘 + 한 줄 + 긴 듣기 칸
+  const h = [90, 90, 110, 300];
+  assert.deepEqual(H.assignColumns(h, 2, false), [0, 0, 0, 1]);
+  assert.equal(H.columnGap(h, H.assignColumns(h, 2, false), 2).gap, 10);
+  // 맨 윗줄을 지키면(홈) 이만큼 고르게는 못 놓는다
+  assert.ok(H.columnGap(h, H.assignColumns(h, 2), 2).gap > 10);
+  // 빈 단은 만들지 않고, 단 번호는 첫 카드 순서대로 왼쪽부터
+  const at = H.assignColumns([500, 100, 100, 100, 100], 3, false);
+  assert.equal(at[0], 0); assert.deepEqual([...new Set(at)].sort(), [0, 1, 2]);
+  for (let i = 1; i < at.length; i++) assert.ok(at[i] <= Math.max(...at.slice(0, i)) + 1);
+});
+test('columnGap: 단 끝 차이', () => {
+  assert.deepEqual(H.columnGap([100, 200, 50], [0, 1, 0], 2), { gap: 50, max: 200 });
+  assert.deepEqual(H.columnGap([], [], 2), { gap: 0, max: 0 });
 });
 test('assignColumns: 카드가 아주 많아도 끝난다(짧은 단부터 채움)', () => {
   const h = Array.from({ length: 40 }, (_, i) => 100 + (i * 37) % 90);

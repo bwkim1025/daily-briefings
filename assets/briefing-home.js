@@ -148,39 +148,45 @@
   }
 
   /* 여러 단 나누기: 카드 높이 목록을 n단에 나눠 담을 때 가장 긴 단이 가장 짧아지는 배치(카드마다 단 번호)를 돌려준다.
-     · 각 단 안에서는 원래 순서를 지킨다(앞 카드가 위).  · 맨 앞 n장은 왼쪽부터 한 장씩 맨 윗줄에 선다.
-     · pinLast가 참이면 마지막 카드는 마지막 단에 둔다(듣기 칸처럼 자리를 옮기면 안 되는 것).
+     · 각 단 안에서는 원래 순서를 지킨다(앞 카드가 위). 빈 단은 만들지 않고, 단 번호는 그 단의 첫 카드 순서대로 왼쪽부터 붙는다.
+     · topRow가 참이면(기본) 맨 앞 n장이 왼쪽부터 한 장씩 맨 윗줄에 선다(홈: 파이낸셜·헬스가 늘 맨 위).
+       거짓이면 앞 카드들이 한 단에 쌓여도 된다(분야 화면: 짧은 섹션 둘을 한 단에 쌓고 긴 칸을 옆 단에).
      · 가장 긴 단이 같으면 가장 짧은 단이 더 긴 쪽(더 고른 쪽), 그것도 같으면 먼저 찾은 쪽.
      카드 수가 적어(홈 10여 장) 모든 경우를 따져 보고, 아주 많으면 짧은 단부터 채운다. */
-  function assignColumns(heights, n, pinLast) {
+  function assignColumns(heights, n, topRow) {
     const h = (heights || []).map(v => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : 0)), k = h.length;
     n = Math.max(1, Math.min(Math.floor(Number(n)) || 1, k));
     if (n < 2) return h.map(() => 0);
-    const out = new Array(k).fill(0), sums = new Array(n).fill(0);
-    for (let i = 0; i < n; i++) { out[i] = i; sums[i] = h[i]; }
-    const last = pinLast && k > n ? k - 1 : -1;
-    if (last >= 0) sums[n - 1] += h[last];
-    const free = []; for (let i = n; i < k; i++) if (i !== last) free.push(i);
-    if (last >= 0) out[last] = n - 1;
-    if (Math.pow(n, free.length) > 200000) { // 너무 많으면: 짧은 단부터
-      free.forEach(i => { let c = 0; for (let x = 1; x < n; x++) if (sums[x] < sums[c] - 0.5) c = x; out[i] = c; sums[c] += h[i]; });
+    const top = topRow !== false, out = new Array(k).fill(0), sums = new Array(n).fill(0);
+    const fixed = top ? n : 1; // 자리가 정해진 앞 카드 수
+    for (let i = 0; i < fixed; i++) { out[i] = i; sums[i] = h[i]; }
+    if (Math.pow(n, k - fixed) > 200000) { // 너무 많으면: 맨 윗줄을 채운 뒤 짧은 단부터
+      for (let i = fixed; i < k; i++) { let c = i < n ? i : 0; if (i >= n) for (let x = 1; x < n; x++) if (sums[x] < sums[c] - 0.5) c = x; out[i] = c; sums[c] += h[i]; }
       return out;
     }
     let best = null, bestMax = Infinity, bestMin = -1;
-    const pick = new Array(free.length).fill(0);
-    (function walk(d) {
-      if (d === free.length) {
+    const pick = new Array(k).fill(0);
+    (function walk(i, used) { // used = 지금까지 쓴 단 수(새 단은 왼쪽부터 차례로만 연다)
+      if (k - i < n - used) return; // 남은 카드로 빈 단을 다 채울 수 없다
+      if (i === k) {
         const mx = Math.max.apply(null, sums), mn = Math.min.apply(null, sums);
         if (mx < bestMax - 0.5 || (Math.abs(mx - bestMax) <= 0.5 && mn > bestMin + 0.5)) { bestMax = mx; bestMin = mn; best = pick.slice(); }
         return;
       }
-      for (let c = 0; c < n; c++) {
-        if (sums[c] + h[free[d]] > bestMax + 0.5) continue; // 이미 더 나쁜 가지
-        sums[c] += h[free[d]]; pick[d] = c; walk(d + 1); sums[c] -= h[free[d]];
+      for (let c = 0; c < Math.min(n, used + 1); c++) {
+        if (sums[c] + h[i] > bestMax + 0.5) continue; // 이미 더 나쁜 가지
+        sums[c] += h[i]; pick[i] = c; walk(i + 1, Math.max(used, c + 1)); sums[c] -= h[i];
       }
-    })(0);
-    if (best) free.forEach((i, d) => { out[i] = best[d]; });
+    })(fixed, fixed);
+    if (best) for (let i = fixed; i < k; i++) out[i] = best[i];
     return out;
+  }
+  // 그 배치에서 가장 긴 단과 가장 짧은 단의 차이(단 끝이 얼마나 어긋나는지).
+  function columnGap(heights, at, n) {
+    const sums = new Array(Math.max(1, n)).fill(0);
+    (heights || []).forEach((v, i) => { sums[at[i] || 0] += Number(v) > 0 ? Number(v) : 0; });
+    const mx = Math.max.apply(null, sums);
+    return { gap: mx - Math.min.apply(null, sums), max: mx };
   }
 
   // 'YYYY-MM-DD' 모양이고 달력에 실제로 있는 날짜인가(13월, 2월 30일은 아니다).
@@ -190,7 +196,7 @@
     return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === date;
   }
 
-  const api = { validDate, assignColumns, splitHeadline, storyParts, isQuiet, wxHeadline, wxFallbackLine, sourceLinks, firstKeyFigures, parseRead, isRead, addRead, serializeRead, contentsInfo, contentsOrder, forMeLines, plain };
+  const api = { validDate, assignColumns, columnGap, splitHeadline, storyParts, isQuiet, wxHeadline, wxFallbackLine, sourceLinks, firstKeyFigures, parseRead, isRead, addRead, serializeRead, contentsInfo, contentsOrder, forMeLines, plain };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else scope.BriefingHome = api;
 })(typeof window !== 'undefined' ? window : globalThis);
