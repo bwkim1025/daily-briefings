@@ -219,10 +219,14 @@
     const sum=$('#ix-sum');if(sum){const list=contents(),un=unreadTotal(list);sum.textContent=un?'안 읽은 글 '+un+'건':list.some(x=>x.state==='done')?'오늘 글을 다 읽었어요':'';}
     spyCur=null;spy();fxDone();
   }
-  const fxState={};
+  // 목차는 읽을 때마다 다시 그려지므로, 효과가 도는 0.9초 동안 다시 그려져도 처음부터 되풀이하지 않고 이어서 보이게 시작 시각을 기억한다.
+  const fxState={},fxAt={};
   function fxDone(){
+    const now=performance.now();
     contents().forEach(x=>{const k=(wantDate||'')+'|'+x.key,was=fxState[k];fxState[k]=x.state;
-      if(was==='new'&&x.state==='done')$$('#ix [data-ix="'+x.key+'"],.r-cats [data-ix="'+x.key+'"]').forEach(el=>el.classList.add('fx-done'));});
+      if(was==='new'&&x.state==='done')fxAt[k]=now;
+      const t=fxAt[k];if(t===undefined)return;if(now-t>900||x.state!=='done'){delete fxAt[k];return;}
+      $$('#ix [data-ix="'+x.key+'"],.r-cats [data-ix="'+x.key+'"]').forEach(el=>{el.style.setProperty('--fx-d',Math.round(t-now)+'ms');el.classList.add('fx-done');});});
   }
   // 꾸밈 움직임은 화면이 보일 때만 돈다
   document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('fx-pause',document.hidden));
