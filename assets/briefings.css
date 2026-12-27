@@ -537,7 +537,8 @@ body .cv-fallback{zoom:var(--rs);max-width:100%}
   .app{display:grid;grid-template-columns:16.5rem minmax(0,1fr);padding:0;align-items:start}
   .tabbar{display:none}
   .toast{bottom:2rem}
-  .rail{display:flex;flex-direction:column;gap:.85rem;position:sticky;top:0;height:100dvh;overflow:auto;padding:1.25rem 1rem 1rem 1.25rem;scrollbar-width:thin}
+  .rail{display:flex;flex-direction:column;gap:.85rem;position:sticky;top:0;height:100dvh;overflow:auto;padding:1.25rem 1rem 1rem 1.25rem;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
   .rail .brand{font-size:1.125rem;color:var(--ink);margin:0 0 .1rem .25rem;gap:.6rem}
   .rail .brand img{width:2.2rem;height:2.2rem;border-radius:.65rem}
   .rail .brand>span{display:grid;line-height:1.25}
@@ -610,7 +611,9 @@ body .cv-fallback{zoom:var(--rs);max-width:100%}
 }
 @media (min-width:1500px){
   .app{grid-template-columns:16.5rem minmax(0,1fr) clamp(24rem,30vw,38rem)}
-  .reader{display:block;position:sticky;top:0;height:100dvh;overflow:auto;padding:1.25rem 1.25rem 2rem 0;scrollbar-width:thin}
+  /* 막대 자리(11px)를 늘 비워 두고 그만큼 오른쪽 여백에서 뺀다. 막대는 마우스를 올릴 때만 보인다 */
+  .reader{display:block;position:sticky;top:0;height:100dvh;overflow:auto;padding:1.25rem calc(1.25rem - 11px) 2rem 0;scrollbar-width:thin;scrollbar-gutter:stable;scrollbar-color:transparent transparent}
+  .reader:hover,.reader:focus-within{scrollbar-color:var(--ink-3) transparent}
   .reader:empty{display:none}
   .app:has(.reader:empty){grid-template-columns:16.5rem minmax(0,1fr)}
   .reader .card{min-height:calc(100dvh - 3.25rem);padding:1.6rem 1.75rem 2rem}
