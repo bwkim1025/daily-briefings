@@ -197,11 +197,12 @@ html.dark .hero{filter:saturate(.92) brightness(.9)}
 .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem .9rem}
 .nm{display:grid;gap:.1rem;text-align:left;align-content:start;min-width:0}
 .nm span{font-size:.75rem;font-weight:650;color:var(--ink-3)}
-.nm b{font-size:1.375rem;font-weight:800;letter-spacing:-.04em;line-height:1.2}
-.nm b i{font-style:normal;font-size:.7em;margin-left:.2em}
+.nm b{font-size:1.375rem;font-weight:800;letter-spacing:-.04em;line-height:1.2;display:flex;align-items:baseline;justify-self:start;max-width:100%;min-width:0}
+.nm b i{font-style:normal;font-size:.7em;margin-left:.2em;flex:none}
 .nm small{font-size:.75rem;color:var(--ink-2);line-height:1.45}
 /* 코디: 그림 마네킹을 카드 왼쪽 끝까지 붙이고, 옆에 품목 줄 */
 .look{overflow:hidden;container-type:inline-size;container-name:look}
+.key-numbers{container-type:inline-size;container-name:kn}
 .of-ps{display:grid}
 .of-p{min-width:0}
 .of-chip{font-size:1.125rem;font-weight:700}
@@ -212,9 +213,9 @@ html.dark .hero{filter:saturate(.92) brightness(.9)}
 .lk[hidden]{display:none}
 .lk-ph{grid-area:ph;position:relative;min-height:15rem;background:linear-gradient(#EAF2FF,#F7FAFF);border-radius:0 1.25rem 1.25rem 0;overflow:hidden;display:grid;place-items:center}
 html.dark .lk-ph{background:linear-gradient(#1A2942,#22324E)}
-.lk-fig{height:min(92%,21rem);width:auto;max-width:86%}
-.lk-main{grid-area:main;min-width:0;padding-right:1.25rem}
-.lk-foot{grid-area:foot;min-width:0;padding:0 1.25rem 1.25rem}
+.lk-fig{position:absolute;inset:0;margin:auto;height:min(92%,21rem);width:86%}
+.lk-main{grid-area:main;min-width:0;padding-right:var(--pad)}
+.lk-foot{grid-area:foot;min-width:0;padding:0 var(--pad) var(--pad)}
 .of-from{font-size:.75rem;color:var(--ink-3);margin-bottom:.4rem}
 .lk-l{display:grid;align-content:start}
 .lk-l li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:.7rem;align-items:center;padding:.5rem 0;border-top:.06rem solid var(--line)}
@@ -223,8 +224,11 @@ html.dark .lk-ph{background:linear-gradient(#1A2942,#22324E)}
 .of-shape{width:1.9rem;height:1.9rem;background:var(--c,#9AA6B8);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;filter:drop-shadow(0 0 .03rem rgba(0,0,0,.5))}
 .of-txt{display:grid;min-width:0}
 .of-txt small{font-size:.6875rem;font-weight:500;color:var(--ink-3);line-height:1.3}
-.of-txt strong{font-size:.875rem;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.of-color{font-size:.75rem;color:var(--ink-3);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.of-txt strong{font-size:.875rem;font-weight:700;line-height:1.3;text-wrap-style:balance}
+/* 색 · 브랜드: 한 줄에 들어가면 가운뎃점으로 잇고, 좁아서 브랜드가 다음 줄로 내려가면 점 없이 줄 머리에 선다(점은 줄 왼쪽 밖에 놓여 가려진다) */
+.of-color{font-size:.75rem;color:var(--ink-3);line-height:1.35;display:flex;flex-wrap:wrap;column-gap:.9em;overflow:hidden}
+.of-color>span{position:relative;min-width:0}
+.of-brand::before{content:"·";position:absolute;left:-.9em;width:.9em;text-align:center}
 .of-color i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;box-shadow:inset 0 0 0 .05rem var(--line-2);margin-right:.3rem;vertical-align:-.02rem}
 .of-tips{display:grid;gap:.3rem;margin-top:.9rem;font-size:.8125rem;color:var(--ink-2)}
 .of-tips li{display:grid;grid-template-columns:1rem minmax(0,1fr);gap:.2rem;text-wrap-style:balance}
@@ -276,7 +280,7 @@ html.dark .lk-ph{background:linear-gradient(#1A2942,#22324E)}
 .art{border-top:.06rem solid var(--line)}
 .art-h{display:grid;grid-template-columns:minmax(0,1fr) 1.25rem;gap:.6rem;align-items:start;width:100%;text-align:left;padding:.95rem var(--pad);min-height:2.75rem}
 .art-h h3{font-size:.9688rem;font-weight:700;line-height:1.45;letter-spacing:-.02em;text-wrap-style:balance}
-.art-sub{font-size:.8125rem;color:var(--ink-3);line-height:1.5;margin-top:.2rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.art-sub{font-size:.8125rem;color:var(--ink-3);line-height:1.5;margin-top:.2rem;text-wrap-style:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .art-h .toggle{display:grid;place-items:center;margin-top:.2rem;color:var(--ink-3)}
 .art-h .toggle svg{width:1.1rem;height:1.1rem;transition:transform .25s}
 .art.lead .art-h h3{font-size:1.1875rem;line-height:1.4;letter-spacing:-.03em;text-wrap-style:balance}
@@ -343,7 +347,11 @@ html.dark .lk-ph{background:linear-gradient(#1A2942,#22324E)}
 .sch b{font-weight:650;color:var(--ink)}.sch small{display:block;font-size:.8125rem;color:var(--ink-3)}
 .sch small.more{color:var(--accent);font-weight:700}
 .sch.is-past{opacity:.55}
+.sched-list:not(:has(.sched-t:not(:empty)))>.sch{grid-template-columns:minmax(0,1fr)}
+.sched-list:not(:has(.sched-t:not(:empty))) .sched-t{display:none}
 .sched-more[open]>summary .more{display:none}
+/* 듣기 칸의 '지금 듣는 글' 두 줄(모양은 podcast-listen.css): 끝줄에 한 마디만 남지 않게 */
+.pl-now-t{text-wrap-style:balance}
 .sched-compact{margin-top:.2rem}
 .flow{display:grid;gap:.9rem}
 .flow li{display:grid;grid-template-columns:4rem minmax(0,1fr);gap:.7rem;font-size:.875rem;line-height:1.6;color:var(--ink-2)}
@@ -445,10 +453,10 @@ html.dark .cal-g button.sel{color:#08111E}html.dark .cal-g button.sel::after{bac
 .air-r i u{border-radius:1rem}.air-r i u:nth-child(1){background:#8CC5F5}.air-r i u:nth-child(2){background:#8DD3B4}.air-r i u:nth-child(3){background:#F3C375}.air-r i u:nth-child(4){background:#EE8F8F}
 .air-r i::after{content:"";position:absolute;left:var(--x);top:-.25rem;width:.95rem;height:.95rem;margin-left:-.475rem;border-radius:50%;background:var(--card);box-shadow:0 0 0 .16rem var(--ink)}
 /* 같은 날 다른 분야 */
-.oth{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.6rem}
-.oth a{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.7rem;align-items:center;padding:.5rem;border-radius:1rem;background:var(--chip)}
+.oth{display:flex;flex-wrap:wrap;gap:.6rem}
+.oth a{flex:1 1 15rem;min-width:0;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.7rem;align-items:center;padding:.5rem;border-radius:1rem;background:var(--chip)}
 .oth img{width:3rem;height:3rem;border-radius:.8rem;object-fit:cover;object-position:82% 50%}
-.oth b{display:block;font-size:.8125rem;font-weight:750;color:var(--ink-3)}.oth small{font-size:.875rem;font-weight:650;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.oth b{display:block;font-size:.8125rem;font-weight:750;color:var(--ink-3)}.oth small{font-size:.875rem;font-weight:650;line-height:1.4;text-wrap-style:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* 협의실 */
 .collab-topics{display:flex;flex-wrap:wrap;gap:.4rem}
 .collab-topic{display:inline-flex;gap:.45rem;align-items:center;min-height:2.25rem;background:var(--chip);border-radius:99rem;padding:.3rem .8rem;font-size:.8125rem;font-weight:500;color:var(--ink);max-width:100%}
@@ -487,8 +495,9 @@ html.dark .empty button{color:#08111E}
 body .content-visual{--cv-ink:#0D1B2F;--cv-muted:#3D4E66;--cv-line:#C9D6E6;--cv-soft:#FFFFFF;--cv-card:#F1F6FC;--cv-edge:#C4D3E6;--cv-teal:#1A66C2;--cv-navy:#0F4C96;zoom:var(--rs);margin:.3rem 0;max-width:100%;box-shadow:none;border-radius:16px}
 /* 운영 화면은 요약 칸 오른쪽에 47px 여백이 있어 도표를 그만큼 넓혔다. 새 틀에는 그 여백이 없으니 칸 너비에 맞춘다 */
 body .article-summary .content-visual,body .prose .content-visual{width:auto;max-width:100%}
-/* 어두운 화면: 도표 자체 규칙(:root.dark …)보다 앞서도록 같은 세기로 적는다. 판·막대 바탕도 남색 계열로 맞추고, 밝은 바탕 위 흰 글자(번호 동그라미)는 짙은 글자로 바꾼다 */
-:root.dark body .content-visual{--cv-ink:#EAF1FB;--cv-muted:#C2CEDF;--cv-line:#33455F;--cv-soft:#111B2D;--cv-card:#162338;--cv-edge:#33455F;--cv-teal:#8CC6F8;--cv-navy:#A9CDF5;--cv-panel:#1B2A40;--cv-trackbg:#2A3B55;background:var(--cv-card)}
+/* 어두운 화면: 도표 자체 규칙(:root.dark …)보다 앞서도록 같은 세기로 적는다. 판·막대 바탕도 남색 계열로 맞추고, 밝은 바탕 위 흰 글자(번호 동그라미)는 짙은 글자로 바꾼다.
+   밝은 화면의 도표는 바탕 없이 윗줄만 있지만 어두운 화면에서는 판이 보이므로, 글자가 판 가장자리에 닿지 않게 안쪽 여백을 둔다 */
+:root.dark body .content-visual{--cv-ink:#EAF1FB;--cv-muted:#C2CEDF;--cv-line:#33455F;--cv-soft:#111B2D;--cv-card:#162338;--cv-edge:#33455F;--cv-teal:#8CC6F8;--cv-navy:#A9CDF5;--cv-panel:#1B2A40;--cv-trackbg:#2A3B55;background:var(--cv-card);padding:16px 16px 12px}
 :root.dark body .content-visual .cv1-no{color:#0D1B2F}
 body .content-visual .cv1-cvals s{color:var(--cv-muted)}
 body .content-visual{--cv-up:#C8372D}:root.dark body .content-visual{--cv-up:#FF8F7A}
@@ -511,6 +520,7 @@ body .cv-fallback{zoom:var(--rs);max-width:100%}
   .top-row[data-n="2"] .nums{flex:1;align-content:stretch;grid-auto-rows:1fr;gap:var(--sp-3)}
   .top-row[data-n="2"] .nm{background:var(--chip);border-radius:1rem;padding:1rem 1.1rem;align-content:center;gap:.3rem}
   .top-row[data-n="2"] .nm b{font-size:1.75rem}
+  @container kn (max-width:30rem){.top-row[data-n="2"] .nums{grid-template-columns:minmax(0,1fr)}}
   /* 여러 단(시안과 같은 신문 단): 카드는 제 내용만큼만 길고 바로 밑에 다음 카드가 붙는다 — 옆 카드에 맞춰 늘어나 흰 빈칸이 생기지 않는다.
      어느 카드에서 단을 바꿀지는 briefings.js cols()가 높이를 재서 .brk로 표시한다(기사를 펼쳐도 카드가 다른 단으로 옮겨 가지 않게 고정).
      카드 수가 단 수보다 적으면 --n으로 단 수를 줄여 오른쪽이 비지 않게 한다. */

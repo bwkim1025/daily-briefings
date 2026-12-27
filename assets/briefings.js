@@ -471,7 +471,7 @@
     // 한 사람 = 그림 마네킹 + 옷 최대 6줄(부위 그림에 추천 색, 짧은 이름, 색 이름·브랜드).
     const items=p.items.slice(0,6).map(it=>{const hex=hexOf(it.color);
       return '<li class="of-cell"'+(it.name?' title="'+C.esc(it.name)+'"':'')+'><span class="of-art"><span class="of-shape" style="--m:url('+asset('assets/icons/'+(SLOT_ART[it.slot]||'shirt')+'.svg')+')'+(hex?';--c:'+hex:'')+'"></span></span>'
-        +'<span class="of-txt"><small>'+C.esc(it.label||'')+'</small><strong>'+C.esc(it.short||it.name||'')+'</strong><span class="of-color'+(hex?'':' is-none')+'">'+(hex?'<i style="background:'+hex+'"></i>':'')+C.esc(it.colorName||'')+(it.brand?' · '+C.esc(it.brand):'')+'</span></span></li>';}).join('');
+        +'<span class="of-txt"><small>'+C.esc(it.label||'')+'</small><strong>'+C.esc(it.short||it.name||'')+'</strong><span class="of-color'+(hex?'':' is-none')+'"><span>'+(hex?'<i style="background:'+hex+'"></i>':'')+C.esc(it.colorName||'')+'</span>'+(it.brand?'<span class="of-brand"><span class="sr-only"> · </span>'+C.esc(it.brand)+'</span>':'')+'</span></span></li>';}).join('');
     const tips=(Array.isArray(p.tips)?p.tips:[]).slice(0,2).map(t=>'<li>'+C.esc(t)+'</li>').join('');
     const names=full?p.items.slice(0,6).filter(it=>it.name).map(it=>'<li><span>'+C.esc(it.label||'')+'</span>'+C.esc(it.name)+'</li>').join(''):'';
     return '<div class="of-person lk draw" data-of-person="'+i+'"'+(on?'':' hidden')+'><div class="lk-ph">'+mannequin(p.items)+'</div><div class="lk-main">'+(p.from?'<p class="of-from">'+C.esc(p.from)+'</p>':'')+'<ul class="of-grid lk-l">'+items+'</ul></div>'
