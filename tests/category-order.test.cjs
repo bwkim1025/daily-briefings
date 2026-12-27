@@ -109,10 +109,11 @@ test('briefings.js cache query and the service worker cache version moved forwar
     assert.equal(text.includes('briefings.js?v=34'), false, path.relative(root, file));
     assert.equal(text.includes('briefings.js?v=40'), false, path.relative(root, file)); // 2026-12-25 새 화면 틀(v41)로 올림: 예전 번호가 남으면 안 된다
     assert.equal(text.includes('briefings.js?v=41'), false, path.relative(root, file)); // 2026-12-27 재점검 수정(v42)
+    assert.equal(text.includes('briefings.js?v=42'), false, path.relative(root, file)); // 2026-12-28 간격 정리(v43)
   }
   assert.ok(hits.length >= 10, 'expected a briefings.js query in the shells and sw.js');
-  for (const hit of hits) assert.match(hit, /briefings\.js\?v=42/);
+  for (const hit of hits) assert.match(hit, /briefings\.js\?v=43/);
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v62-fable-news';/);
-  assert.equal((sw.match(/briefings\.js\?v=42/g) || []).length, 2);
+  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v63-fable-news';/);
+  assert.equal((sw.match(/briefings\.js\?v=43/g) || []).length, 2);
 });
