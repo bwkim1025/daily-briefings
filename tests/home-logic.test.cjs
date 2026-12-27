@@ -149,3 +149,37 @@ test('the app keeps the old addresses and storage keys, and adds only one namesp
   assert.deepEqual(added, []);
   assert.match(app, /const READ_KEY='daily-briefings-read-v1';/);
 });
+
+// ───────── 여러 단 나누기(assignColumns) ─────────
+test('assignColumns: 맨 앞 카드들이 맨 윗줄, 가장 긴 단이 가장 짧게', () => {
+  const colSums = (h, at, n) => { const s = new Array(n).fill(0); h.forEach((v, i) => { s[at[i]] += v; }); return s; };
+  const h = [400, 300, 300, 200, 500, 100];
+  const two = H.assignColumns(h, 2);
+  assert.equal(two[0], 0); assert.equal(two[1], 1);
+  assert.deepEqual(colSums(h, two, 2).sort(), [900, 900]);
+  const three = H.assignColumns(h, 3);
+  assert.deepEqual(three.slice(0, 3), [0, 1, 2]);
+  // 맨 윗줄(400·300·300)을 지키면 500짜리가 어디에 놓여도 800이 가장 짧은 '가장 긴 단'이고, 나머지 두 단은 500·500으로 고르게
+  assert.deepEqual(colSums(h, three, 3).sort((a, b) => a - b), [500, 500, 800]);
+});
+test('assignColumns: 카드가 단 수보다 적거나 없을 때, 이상한 값', () => {
+  assert.deepEqual(H.assignColumns([], 3), []);
+  assert.deepEqual(H.assignColumns([120], 3), [0]);
+  assert.deepEqual(H.assignColumns([100, 900], 3), [0, 1]);
+  assert.deepEqual(H.assignColumns([100, 200, 300], 1), [0, 0, 0]);
+  assert.deepEqual(H.assignColumns([100, NaN, -5, 'x'], 2).length, 4);
+  assert.deepEqual(H.assignColumns([100, 200], 0), [0, 0]);
+});
+test('assignColumns: 듣기 칸처럼 고정한 마지막 카드는 마지막 단', () => {
+  const at = H.assignColumns([300, 300, 300, 300, 50], 2, true);
+  assert.equal(at[4], 1);
+  const at3 = H.assignColumns([5, 5, 5, 100], 3, true);
+  assert.equal(at3[3], 2);
+});
+test('assignColumns: 카드가 아주 많아도 끝난다(짧은 단부터 채움)', () => {
+  const h = Array.from({ length: 40 }, (_, i) => 100 + (i * 37) % 90);
+  const at = H.assignColumns(h, 3);
+  assert.equal(at.length, 40);
+  const s = [0, 0, 0]; h.forEach((v, i) => { s[at[i]] += v; });
+  assert.ok(Math.max(...s) - Math.min(...s) < 200, String(s));
+});

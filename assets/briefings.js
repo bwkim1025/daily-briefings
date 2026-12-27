@@ -340,13 +340,15 @@
     selectedKey=key;markRead(o.cat,o.date,o.id);
     reader();
   }
-  // 오른쪽 읽는 자리(폭 1500px 이상). 고른 기사가 없으면 파이낸셜(없으면 첫 분야) 머리기사를 보여 준다.
+  // 오른쪽 읽는 자리(폭 1500px 이상). 고른 기사가 없으면 홈에서는 파이낸셜(없으면 첫 분야) 머리기사를 보여 준다.
+  // 분야 화면에서는 머리기사가 가운데에 이미 통째로 펼쳐져 있으므로 같은 글을 두 번 보여 주지 않고 첫 기사를 연다(읽음 표시는 하지 않는다).
   function reader(){
     const el=$('#reader');if(!el)return;
     if(!WIDE.matches||page==='collab'){el.innerHTML='';return;}
     let o=articles.get(selectedKey);
     if(!o){
-      o=['financial',...STORIES].map(cat=>{const r=HOME?homeResults[cat]:(cat===page?lastResult:null);return r&&articles.get(cat+'|'+r.date+'|todays-story');}).find(Boolean)||[...articles.values()].find(x=>HOME||x.cat===page)||null;
+      o=HOME?(['financial',...STORIES].map(cat=>{const r=homeResults[cat];return r&&articles.get(cat+'|'+r.date+'|todays-story');}).find(Boolean)||[...articles.values()][0]||null)
+        :([...articles.values()].find(x=>x.cat===page&&x.id!=='todays-story'&&!H.isQuiet(x.title))||null);
       selectedKey=o?o.cat+'|'+o.date+'|'+o.id:'';
     }
     if(!o){el.innerHTML='';return;}
@@ -561,7 +563,7 @@
     // 하늘(날씨)·오늘 목차·코디·오늘 숫자는 모든 분야가 온 뒤 한 번에 그린다(머리기사 세 줄과 안 읽은 건수가 다른 분야 원고에서 오기 때문).
     {const top=$('#wx-top');if(top)top.outerHTML=hero(results.weather,date,{results,dated:!!date});}
     {const top=$('#home-top');if(top){const of=outfitCard(results.weather),nums=numbersCard(results);top.innerHTML=of+nums;top.dataset.n=String((of?1:0)+(nums?1:0));top.hidden=!of&&!nums;}}
-    order(results);flow(results);schedules(results);balance($$('#feed>*').length);syncHomeDates();
+    order(results);flow(results);schedules(results);syncHomeDates();
     putListen(held,false);
     refreshNav();rail();reader();
     // [M7] 아무 분야도 없는 날짜(?date=로 연 경우): 분야마다 '없습니다' 대신 안내 하나 + 최신 호·다시 시도 버튼
@@ -583,19 +585,39 @@
   }
   function flow(results){
     const feed=$('#feed');if(!feed)return;$('#flow-card')?.remove();
-    const items=STORIES.map(cat=>{const r=results[cat];if(!r)return '';const one=P(r).oneLiner.trim().split(/\n\s*\n/)[0].replace(/\s+/g,' ');return one?'<li class="flow-item" data-cat="'+cat+'"><b class="flow-k">'+config[cat].short+'</b><span class="flow-v">'+C.inline(one)+'</span></li>':'';}).join('');
+    const items=STORIES.map(cat=>{const r=results[cat];if(!r)return '';const one=P(r).oneLiner.trim().split(/\n\s*\n/)[0].replace(/\s+/g,' ');const old=!!selected&&r.date!==selected;return one?'<li class="flow-item'+(old?' is-old':'')+'" data-cat="'+cat+'"><b class="flow-k">'+config[cat].short+(old?'<small class="num" title="'+r.date+' 발행분">'+dotDate(r.date)+'</small>':'')+'</b><span class="flow-v">'+C.inline(one)+'</span></li>':'';}).join('');
     feed.insertAdjacentHTML('beforeend','<section class="card sec flow-card" id="flow-card" aria-labelledby="flow-title"><div class="sec-h"><h2 id="flow-title">오늘의 흐름</h2><small>분야별 한 줄</small></div><div id="flow-list">'+(items?'<ul class="flow">'+items+'</ul>':'<p class="flow-wait">'+(selected&&selected<C.kstDate()?'이 날짜의 한 줄 요약이 없습니다':'한 줄 요약이 아직 없습니다')+'</p>')+'</div></section>');
   }
-  // One card per live category, no fillers. Odd leftovers in the last grid row widen the last card (CSS reads data-r2/data-r3).
-  function balance(n){const feed=$('#feed');if(!feed)return;feed.dataset.r3=String(n%3);feed.dataset.r2=String(n%2);fill(feed);}
-  // 여러 단 격자(홈 분야 묶음, 분야 화면 섹션): 보이는 칸 수를 세어 마지막 칸에 표시를 붙인다. 남는 자리는 CSS가 그 칸을 넓혀 채운다.
-  function fill(grid){
-    if(!grid)return;
-    const kids=[...grid.children].filter(k=>!k.hidden&&!(k.id==='listen-slot'&&!k.children.length)&&!(k.id==='listen-hold'));
-    [...grid.children].forEach(k=>k.classList.remove('fill-last'));
-    grid.dataset.r2=String(kids.length%2);grid.dataset.r3=String(kids.length%3);
-    if(kids.length)kids[kids.length-1].classList.add('fill-last');
+  // 여러 단(홈 분야 묶음, 분야 화면 섹션): 카드 높이를 재서 단 끝이 가장 고르게 맞도록 카드를 단에 나눠 담는다(H.assignColumns).
+  // 카드를 옆 카드 높이에 맞춰 늘이지 않으므로 카드 안에 흰 빈칸이 생기지 않는다. 단마다 위에서 아래로 원래 순서를 지키고, 맨 앞 카드들이 맨 윗줄에 선다.
+  // 단은 CSS columns가 만들고, 여기서는 카드를 '1단 카드들, 2단 카드들…' 순서로 놓고 단이 바뀌는 카드에 .brk를 붙인다.
+  // 기사를 펼칠 때는 다시 나누지 않는다(읽던 카드가 옆 단으로 옮겨 가지 않게). 한 단짜리 화면에서는 원래 순서로 되돌린다.
+  function colOrd(el,keys){
+    if(el.id==='listen-slot')return 990;if(el.id==='listen-hold')return 991;
+    if(el.id==='flow-card')return 901;if(el.id==='sched'||el.classList.contains('sched-page'))return 900;if(el.classList.contains('one-liner'))return 902;
+    const m=(el.id||'').match(/^section-(\d+)$/);if(m)return Number(m[1]);
+    const i=keys.indexOf(el.dataset.cat||'');return i<0?800:i;
   }
+  function cols(grid){
+    if(!grid)return;
+    const keys=grid.id==='feed'?contents().map(x=>x.key):[];
+    const all=[...grid.children].map((el,i)=>[colOrd(el,keys),i,el]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
+    all.forEach(k=>k.classList.remove('brk'));grid.style.removeProperty('--n');
+    const place=list=>list.forEach((el,i)=>{if(grid.children[i]!==el)grid.insertBefore(el,grid.children[i]||null);});
+    const want=parseInt(getComputedStyle(grid).getPropertyValue('--cols'),10)||1;
+    const kids=all.filter(k=>k.offsetHeight>0),n=Math.min(want,kids.length);
+    if(want<2||n<2){place(all);if(want>1&&n<want)grid.style.setProperty('--n','1');return;}
+    if(n<want)grid.style.setProperty('--n',String(n));
+    const pin=kids[kids.length-1].id==='listen-slot';
+    const at=H.assignColumns(kids.map(k=>k.getBoundingClientRect().height),n,pin),col=new Map(kids.map((k,i)=>[k,at[i]]));
+    // 보이지 않는 칸(빈 듣기 자리 등)은 맨 뒤 단 끝에 둔다
+    const sorted=all.map((el,i)=>[col.has(el)?col.get(el):n-1,i,el]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    place(sorted.map(x=>x[2]));
+    let prev=0;sorted.forEach(x=>{if(col.has(x[2])&&x[0]!==prev){x[2].classList.add('brk');prev=x[0];}});
+  }
+  // 카드 높이가 나중에 바뀌면(스포츠 결과 가림 단추, 듣기 칸, 글꼴·그림이 늦게 옴) 다시 나눈다. 사람이 펼친 것이 있는 동안은 그대로 둔다.
+  const colsSeen=new WeakSet(),colsRO=typeof ResizeObserver==='function'?new ResizeObserver(list=>list.forEach(e=>{const g=e.target;if(!g.querySelector('details.article[open],details.rest[open],details.sched-more[open],details.story-more[open]'))cols(g);})):null;
+  const colsAll=()=>{[$('#feed'),$('.cat-cols')].forEach(g=>{if(!g)return;cols(g);if(colsRO&&!colsSeen.has(g)){colsSeen.add(g);colsRO.observe(g);}});};
   // [검토 제안 P5] 홈에서는 NBA 경기를 한 줄 요약 + '전체 보기'로 접는다. 지난 경기(오늘 날짜, 지금보다 이른 시각)는 흐리게.
   function compactSched(items,date){
     const isNba=x=>/^NBA\s/.test(x.title),nba=items.filter(isNba),rest=items.filter(x=>!isNba(x));
@@ -720,7 +742,7 @@
     if(!hash)return;
     const el=document.getElementById(hash)||document.getElementById('a-'+page+'-'+hash);if(!el)return;
     if(el.classList.contains('article'))openArticle(el,true);
-    else{if(WIDE.matches&&articles.has(el.dataset.key||''))selectArticle(el.dataset.key);el.scrollIntoView({block:'start'});}
+    else el.scrollIntoView({block:'start'}); // 분야 화면 머리기사: 가운데에 통째로 있으니 그 자리로만 간다
     if(el.dataset.key){const p=el.dataset.key.split('|');markRead(p[0],p[1],p[2]);}
   }
   // 같은 날 다른 분야: 분야 화면 아래 카드. 이미 받아 둔 호는 바로 보여 주고, 넓은 화면(1100px 이상)에서만 나머지를 더 받아 온다.
@@ -803,7 +825,7 @@
     const r=box.querySelector('[data-pl-resume]');if(r&&!r.hidden){r.click();return;}
     const t=box.querySelector('[data-pl-act="toggle"]')||box.querySelector('[data-pl-key]');if(t)t.click();else if(a)a.play().catch(()=>{});
   }
-  document.addEventListener('ddang-listen-change',()=>{syncListen();fill($('.cat-cols'));});
+  document.addEventListener('ddang-listen-change',()=>{syncListen();colsAll();});
   ['play','pause','ended'].forEach(type=>document.addEventListener(type,e=>{if(e.target&&e.target.tagName==='AUDIO')syncListen();},true));
   // 듣기를 누른 직후에 음원을 받지 못하면(연결 끊김·아직 올라오지 않은 회차) 조용히 멈추지 않고 한 줄로 알린다.
   // 화면을 열 때 미리 읽다가 실패한 것은 알리지 않는다.
@@ -835,7 +857,7 @@
     spyPin={k:card.dataset.cat,y,t:performance.now(),seen:false};spyCur=card.dataset.cat;ixMark();card.classList.remove('hit');void card.offsetWidth;card.classList.add('hit');
   }
   function afterRender(){
-    syncListen();syncScale();fill($('#feed'));fill($('.cat-cols'));
+    syncListen();syncScale();colsAll();
     const slot=$('#tabbar-slot');if(slot)slot.innerHTML=tabbar();
     spyCur=null;spyPin=null;requestAnimationFrame(spy);
   }
@@ -923,8 +945,10 @@
   addEventListener('afterprint',()=>{printed.forEach(d=>{d.open=false;});printed=[];});
   const relayout=()=>{rail();reader();afterRender();};
   WIDE.addEventListener('change',relayout);DESK.addEventListener('change',relayout);
-  addEventListener('resize',syncScale);
-  document.addEventListener('ddang-text-change',()=>{syncScale();const on=document.documentElement.classList.contains('text-l');
+  let colsT=0;
+  addEventListener('resize',()=>{syncScale();clearTimeout(colsT);colsT=setTimeout(colsAll,150);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(colsAll).catch(()=>{});
+  document.addEventListener('ddang-text-change',()=>{syncScale();requestAnimationFrame(colsAll);const on=document.documentElement.classList.contains('text-l');
     $$('.hbar [data-act=big]').forEach(b=>{b.setAttribute('aria-label',on?'글자 원래 크기로':'글자 크게');const lab=b.querySelector('[data-lab]');if(lab)lab.textContent=on?'가−':'가+';});
     $$('.r-tools [data-act=big] [data-lab]').forEach(lab=>{lab.textContent=on?'가− 원래대로':'가+ 크게';});});
 

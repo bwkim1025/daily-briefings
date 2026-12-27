@@ -147,7 +147,43 @@
     return out.slice(0, 3);
   }
 
-  const api = { splitHeadline, storyParts, isQuiet, wxHeadline, wxFallbackLine, sourceLinks, firstKeyFigures, parseRead, isRead, addRead, serializeRead, contentsInfo, contentsOrder, forMeLines, plain };
+  /* 여러 단 나누기: 카드 높이 목록을 n단에 나눠 담을 때 가장 긴 단이 가장 짧아지는 배치(카드마다 단 번호)를 돌려준다.
+     · 각 단 안에서는 원래 순서를 지킨다(앞 카드가 위).  · 맨 앞 n장은 왼쪽부터 한 장씩 맨 윗줄에 선다.
+     · pinLast가 참이면 마지막 카드는 마지막 단에 둔다(듣기 칸처럼 자리를 옮기면 안 되는 것).
+     · 가장 긴 단이 같으면 가장 짧은 단이 더 긴 쪽(더 고른 쪽), 그것도 같으면 먼저 찾은 쪽.
+     카드 수가 적어(홈 10여 장) 모든 경우를 따져 보고, 아주 많으면 짧은 단부터 채운다. */
+  function assignColumns(heights, n, pinLast) {
+    const h = (heights || []).map(v => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : 0)), k = h.length;
+    n = Math.max(1, Math.min(Math.floor(Number(n)) || 1, k));
+    if (n < 2) return h.map(() => 0);
+    const out = new Array(k).fill(0), sums = new Array(n).fill(0);
+    for (let i = 0; i < n; i++) { out[i] = i; sums[i] = h[i]; }
+    const last = pinLast && k > n ? k - 1 : -1;
+    if (last >= 0) sums[n - 1] += h[last];
+    const free = []; for (let i = n; i < k; i++) if (i !== last) free.push(i);
+    if (last >= 0) out[last] = n - 1;
+    if (Math.pow(n, free.length) > 200000) { // 너무 많으면: 짧은 단부터
+      free.forEach(i => { let c = 0; for (let x = 1; x < n; x++) if (sums[x] < sums[c] - 0.5) c = x; out[i] = c; sums[c] += h[i]; });
+      return out;
+    }
+    let best = null, bestMax = Infinity, bestMin = -1;
+    const pick = new Array(free.length).fill(0);
+    (function walk(d) {
+      if (d === free.length) {
+        const mx = Math.max.apply(null, sums), mn = Math.min.apply(null, sums);
+        if (mx < bestMax - 0.5 || (Math.abs(mx - bestMax) <= 0.5 && mn > bestMin + 0.5)) { bestMax = mx; bestMin = mn; best = pick.slice(); }
+        return;
+      }
+      for (let c = 0; c < n; c++) {
+        if (sums[c] + h[free[d]] > bestMax + 0.5) continue; // 이미 더 나쁜 가지
+        sums[c] += h[free[d]]; pick[d] = c; walk(d + 1); sums[c] -= h[free[d]];
+      }
+    })(0);
+    if (best) free.forEach((i, d) => { out[i] = best[d]; });
+    return out;
+  }
+
+  const api = { assignColumns, splitHeadline, storyParts, isQuiet, wxHeadline, wxFallbackLine, sourceLinks, firstKeyFigures, parseRead, isRead, addRead, serializeRead, contentsInfo, contentsOrder, forMeLines, plain };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else scope.BriefingHome = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -9,7 +9,11 @@
 html:not(.scores-hidden) .spoil-btn{display:none}
 .scores-hidden .spoil:not(.spoil-open) .sc{filter:blur(.42em);user-select:none}
 .scores-hidden .spoil.article:not(.spoil-open) .article-summary,.scores-hidden .spoil.reader-art:not(.spoil-open) .article-summary,.scores-hidden .spoil.story:not(.spoil-open) .lead-body,.scores-hidden .spoil.one-liner:not(.spoil-open) .prose,.scores-hidden .spoil.flow-item:not(.spoil-open) .flow-v,.scores-hidden .spoil.fw-row:not(.spoil-open) .fw-body{filter:blur(.45em);user-select:none;pointer-events:none}
+.scores-hidden .sched-spoil:not(.spoil-open) .sch small:has(.sc){filter:blur(.45em);user-select:none;pointer-events:none}
+.sched-spoil>.spoil-btn{margin:0 0 .5rem}
 .flow-item .spoil-btn{grid-column:2;justify-self:start;margin-top:0}
+/* 단추가 둘째 칸을 차지하면 한 줄 글이 첫 칸(분야 이름 칸, 4rem)으로 밀려 한 낱말씩 세로로 서던 것을 막는다 */
+.flow-item .flow-v{grid-column:2}
 .spoil-bar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;font-size:.8125rem;color:var(--ink-2);background:var(--card);border-radius:1rem;padding:.6rem .7rem .6rem 1rem;box-shadow:var(--shadow-card)}
 .spoil-bar span{flex:1;min-width:0}
 .spoil-bar button{min-height:2.5rem;padding:0 .9rem;border-radius:99rem;background:var(--ink);color:var(--card);font-size:.8125rem;font-weight:700;white-space:nowrap}

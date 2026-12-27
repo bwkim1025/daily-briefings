@@ -24,12 +24,12 @@
 
   // ── 스포츠 점수 가리기 ───────────────────────────────────
   const SCORE_KEY = 'ddang-show-scores';
-  const SCORE = /(?<![\d.,–-])\d{1,3}\s?[–-]\s?\d{1,3}(?![\d.,%–-]|\s?(?:월|일|년|주|분|초|억|만|명|개|시|mm|kg|℃))/;
+  const SCORE = /(?<![\d.,:–-])\d{1,3}\s?[–-]\s?\d{1,3}(?![\d.,%:–-]|\s?(?:월|일|년|주|분|초|억|만|명|개|시|mm|kg|℃))/;
   const showing = () => ls.get(SCORE_KEY) === '1';
-  function wrapScores(el) {
+  function wrapScores(el, only) {
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const hits = [];
-    while (walker.nextNode()) { const n = walker.currentNode; if (SCORE.test(n.nodeValue) && !n.parentNode.closest('.sc,.spoil-btn,.pl-item-btn,time')) hits.push(n); }
+    while (walker.nextNode()) { const n = walker.currentNode; if (SCORE.test(n.nodeValue) && !n.parentNode.closest('.sc,.spoil-btn,.pl-item-btn,time') && (!only || n.parentNode.closest(only))) hits.push(n); }
     hits.forEach((n) => {
       const text = n.nodeValue;
       const re = new RegExp(SCORE.source, 'g');
@@ -49,12 +49,17 @@
     // 스포츠 글이 보이는 모든 곳: 분야 화면의 기사·마지막 한 줄, 홈의 스포츠 묶음·한 줄, 넓은 PC의 읽는 자리, 이어 보는 소식의 스포츠 줄.
     const scopes = Array.from(document.querySelectorAll('.article[data-cat="sports"], .story[data-cat="sports"], .one-liner[data-cat="sports"], .reader-art[data-cat="sports"], .flow-item[data-cat="sports"]'));
     document.querySelectorAll('#follow-card .fw-row').forEach((a) => { if (/스포츠/.test((a.querySelector('.fw-cat') || a).textContent)) scopes.push(a); });
+    // 일정 칸의 메모('종료, ○○ 123–113 승')에도 결과가 적힌다: 스포츠 일정 묶음(홈)과 스포츠 화면의 일정 칸도 같이 가린다.
+    document.querySelectorAll('.sched-group[data-category="sports"]').forEach((a) => scopes.push(a));
+    if (page() === 'sports') document.querySelectorAll('#content .sched-page').forEach((a) => scopes.push(a));
     scopes.forEach((a) => {
       if (a.dataset.spoilChecked) return;
       a.dataset.spoilChecked = '1';
-      if (!wrapScores(a)) return;
+      const sched = a.matches('.sched-group, .sched-page'); // 일정 칸은 메모(small)만 본다: '03:00–12:30' 같은 시각 범위는 점수가 아니다
+      if (!wrapScores(a, sched ? '.sch small:not(.more)' : '')) return;
       a.classList.add('spoil');
-      const head = a.querySelector('.article-heading h3') || a.querySelector('.rd-t') || a.querySelector('.lead-t') || a.querySelector('.fw-title') || a.querySelector('.kicker') || a.firstElementChild;
+      if (sched) a.classList.add('sched-spoil');
+      const head = a.querySelector(':scope > .sec-h, :scope > h3') || a.querySelector('.article-heading h3') || a.querySelector('.rd-t') || a.querySelector('.lead-t') || a.querySelector('.fw-title') || a.querySelector('.kicker') || a.firstElementChild;
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'spoil-btn'; b.textContent = '결과 보기';
       b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); const open = a.classList.toggle('spoil-open'); b.textContent = open ? '결과 가리기' : '결과 보기'; });

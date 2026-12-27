@@ -79,7 +79,7 @@ test('nav, sheet, flow, and schedule follow config order', () => {
   const source = appSource();
   assert.match(between(source, 'function navigation()', 'function rounds()'), /LISTED\.map\(key=>/);
   assert.match(between(source, 'function sheetLinks()', 'function refreshNav()'), /LISTED\.map\(key=>/);
-  assert.match(between(source, 'function flow(', 'function balance('), /STORIES\.map\(cat=>/);
+  assert.match(between(source, 'function flow(', 'function cols('), /STORIES\.map\(cat=>/);
   assert.match(between(source, 'function schedules(', 'function syncHomeDates('), /STORIES\.map\(cat=>/);
   assert.match(source, /let LISTED=Object\.keys\(config\)\.filter\(key=>!config\[key\]\.hidden\), STORIES=LISTED\.filter\(key=>key!=='weather'\);/);
   assert.match(source, /LISTED=Object\.keys\(config\)\.filter\(key=>!config\[key\]\.hidden&&!PENDING\.has\(key\)\);STORIES=LISTED\.filter\(key=>key!=='weather'\);/);
