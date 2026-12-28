@@ -183,19 +183,24 @@
   const ixNum=x=>x.state==='idle'||x.state==='none'||x.state==='wx'?'':x.state==='old'?dotDate(x.date):x.unread?String(x.unread):svg('check');
   const unreadTotal=list=>list.reduce((n,x)=>n+(x.state==='new'?x.unread:0),0);
 
+  // 꾸밈: 분야를 다 읽은 순간. 목차는 읽을 때마다 다시 그려지므로, 방금 '남은 글 0'이 된 분야의 시작 시각을 기억해 0.9초 동안은 다시 그려져도 이어서 보이게 한다.
+  const fxState={},fxAt={};
+  function fxScan(list){const now=performance.now();list.forEach(x=>{const k=(wantDate||'')+'|'+x.key,was=fxState[k];fxState[k]=x.state;
+    if(was==='new'&&x.state==='done')fxAt[k]=now;else if(fxAt[k]!==undefined&&(now-fxAt[k]>900||x.state!=='done'))delete fxAt[k];});}
+  const fxOn=key=>{const t=fxAt[(wantDate||'')+'|'+key];return t===undefined?['','']:[' fx-done',' style="--fx-d:'+Math.round(t-performance.now())+'ms"'];};
   // ───────── 길잡이: 왼쪽 차례(PC) · 오늘 목차 줄 · 아래 탭 · 목차 창 ─────────
   // PC 왼쪽 차례. 지금 분야는 강조하고, 홈에서는 누르면 그 분야 묶음으로 내려간다.
   function navigation(){
-    const list=contents(),info=Object.fromEntries(list.map(x=>[x.key,x])),order=list.map(x=>x.key),un=unreadTotal(list);
+    const list=contents(),info=Object.fromEntries(list.map(x=>[x.key,x])),order=list.map(x=>x.key),un=unreadTotal(list);fxScan(list);
     return '<nav class="r-cats nav" aria-label="브리핑 카테고리"><a href="'+homeUrl(wantDate)+'" data-ix="all"'+(HOME?' aria-current="page"':'')+'><i>'+svg('home')+'</i><span>전체</span><small class="num">'+(un?'안 읽음 '+un:'')+'</small></a>'
-      +LISTED.map(key=>{const x=info[key];return [order.indexOf(key),'<a href="'+catUrl(key,wantDate)+'" data-ix="'+key+'" class="is-'+x.state+'"'+(ixSay(x)?' title="'+ixSay(x)+'"':'')+(page===key?' aria-current="page"':'')+'>'+catArt(key,29)+'<span>'+config[key].short+'</span><small class="num">'+ixNum(x)+'</small></a>'];}).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')+'</nav>';
+      +LISTED.map(key=>{const x=info[key],fx=fxOn(key);return [order.indexOf(key),'<a href="'+catUrl(key,wantDate)+'" data-ix="'+key+'" class="is-'+x.state+fx[0]+'"'+fx[1]+(ixSay(x)?' title="'+ixSay(x)+'"':'')+(page===key?' aria-current="page"':'')+'>'+catArt(key,29)+'<span>'+config[key].short+'</span><small class="num">'+ixNum(x)+'</small></a>'];}).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')+'</nav>';
   }
   // 오늘 목차 줄(모바일·좁은 창): '전체'와 분야 단추. 단추마다 안 읽은 건수, 다 읽으면 체크, 그날 호가 없는 분야는 뒤로 가고 흐려진다.
   // 홈에서는 화면을 바꾸지 않고 그 분야 묶음으로 내려가고, 분야 화면에서는 그 분야로 간다(지금 분야를 다시 누르면 전체로).
   function rounds(){
-    const list=contents(),info=Object.fromEntries(list.map(x=>[x.key,x])),order=list.map(x=>x.key);
-    const chip=key=>{const x=info[key],c=config[key],cur=page===key,say=ixSay(x);
-      return '<a class="cat-chip tap is-'+x.state+'" href="'+(cur?homeUrl(wantDate):catUrl(key,wantDate))+'" data-ix="'+key+'" data-cat="'+key+'"'+(cur?' aria-current="page" title="다시 누르면 전체로"':'')+' aria-label="'+c.short+(say?', '+say:'')+(cur?' (지금 보는 분야) · 누르면 전체 브리핑으로':'')+'"><span class="lbl">'+c.short+'</span><small class="num">'+ixNum(x)+'</small></a>';};
+    const list=contents(),info=Object.fromEntries(list.map(x=>[x.key,x])),order=list.map(x=>x.key);fxScan(list);
+    const chip=key=>{const x=info[key],c=config[key],cur=page===key,say=ixSay(x),fx=fxOn(key);
+      return '<a class="cat-chip tap is-'+x.state+fx[0]+'"'+fx[1]+' href="'+(cur?homeUrl(wantDate):catUrl(key,wantDate))+'" data-ix="'+key+'" data-cat="'+key+'"'+(cur?' aria-current="page" title="다시 누르면 전체로"':'')+' aria-label="'+c.short+(say?', '+say:'')+(cur?' (지금 보는 분야) · 누르면 전체 브리핑으로':'')+'"><span class="lbl">'+c.short+'</span><small class="num">'+ixNum(x)+'</small></a>';};
     return '<nav class="cats cat-rounds" id="ix" aria-label="오늘 목차"><a class="cat-chip all tap" href="'+homeUrl(wantDate)+'" data-ix="all"'+(HOME?' aria-current="page"':'')+'>'+svg('home')+'<span class="lbl">전체</span></a>'+LISTED.map(key=>[order.indexOf(key),chip(key)]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')+'</nav>';
   }
   // 아래 탭(폭 1100px 미만): 오늘 / 목차(창) / 지난 호(달력). 협의실 화면에서는 협의실 칸이 하나 더 붙는다.
@@ -219,6 +224,8 @@
     const sum=$('#ix-sum');if(sum){const list=contents(),un=unreadTotal(list);sum.textContent=un?'안 읽은 글 '+un+'건':list.some(x=>x.state==='done')?'오늘 글을 다 읽었어요':'';}
     spyCur=null;spy();
   }
+  // 꾸밈 움직임은 화면이 보일 때만 돈다
+  document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('fx-pause',document.hidden));
   function savedDates(cat){try{const saved=JSON.parse(localStorage.getItem('daily-briefings-dates-'+cat)||'null');return saved&&Array.isArray(saved.dates)?saved.dates:[];}catch{return [];}}
   async function gate(){
     let index=null;try{index=await readIssueIndex();}catch{}
@@ -393,8 +400,8 @@
     const cx=332,cy=160,rays=[-158,-124,-90,-56,-22].map(a=>{const r=a*Math.PI/180;return '<path d="M'+(cx+62*Math.cos(r)).toFixed(1)+' '+(cy+62*Math.sin(r)).toFixed(1)+'L'+(cx+78*Math.cos(r)).toFixed(1)+' '+(cy+78*Math.sin(r)).toFixed(1)+'"/>';}).join('');
     const cloud=(x,y,s,o,c)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><g class="cl '+(c||'')+'" fill="#fff" opacity="'+o+'"><ellipse cx="0" cy="12" rx="54" ry="15"/><circle cx="-24" cy="2" r="17"/><circle cx="4" cy="-9" r="23"/><circle cx="31" cy="4" r="15"/></g></g>';
     const heavy=kind==='rain'||kind==='snow';
-    const sky=night?'<circle cx="318" cy="62" r="60" fill="url(#gl)"/><circle cx="318" cy="62" r="24" fill="#F3EBD6"/><g fill="#fff" opacity=".7"><circle cx="60" cy="40" r="1.4"/><circle cx="140" cy="22" r="1.1"/><circle cx="210" cy="58" r="1.3"/><circle cx="262" cy="18" r="1"/><circle cx="380" cy="30" r="1.2"/></g>'
-      :'<circle cx="'+cx+'" cy="'+cy+'" r="118" fill="url(#gl)"/>'+(kind==='sun'?'<g stroke="#FFF6E4" stroke-width="7" stroke-linecap="round" opacity=".92">'+rays+'</g>':'')+'<circle cx="'+cx+'" cy="'+cy+'" r="47" fill="#FFF6E4" opacity="'+(heavy?.9:1)+'"/>';
+    const sky=night?'<circle class="fx-halo" cx="318" cy="62" r="60" fill="url(#gl)"/><circle class="fx-ring" cx="318" cy="62" r="24" fill="none" stroke="#F3EBD6" stroke-width="1"/><circle cx="318" cy="62" r="24" fill="#F3EBD6"/><g fill="#fff" opacity=".7"><circle cx="60" cy="40" r="1.4"/><circle cx="140" cy="22" r="1.1"/><circle cx="210" cy="58" r="1.3"/><circle cx="262" cy="18" r="1"/><circle cx="380" cy="30" r="1.2"/></g>'
+      :'<circle class="fx-halo" cx="'+cx+'" cy="'+cy+'" r="118" fill="url(#gl)"/><circle class="fx-ring" cx="'+cx+'" cy="'+cy+'" r="47" fill="none" stroke="#FFF6E4" stroke-width="1.5"/>'+(kind==='sun'?'<g stroke="#FFF6E4" stroke-width="7" stroke-linecap="round" opacity=".92">'+rays+'</g>':'')+'<circle cx="'+cx+'" cy="'+cy+'" r="47" fill="#FFF6E4" opacity="'+(heavy?.9:1)+'"/>';
     const clouds=kind==='sun'?cloud(236,104,.5,.34):kind==='cloud'||kind==='part'?cloud(300,118,.95,.93)+cloud(378,84,.6,.5,'b'):cloud(296,118,1.05,.95)+cloud(380,92,.66,.62,'b')+cloud(228,128,.5,.4);
     const snow=kind==='snow'?'<g fill="#fff" opacity=".85">'+Array.from({length:16},(_,i)=>'<circle cx="'+((i*53)%400)+'" cy="'+(20+(i*37)%130)+'" r="'+(1.4+(i%3)*.6)+'"/>').join('')+'</g>':'';
     return '<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#FFF6E4" stop-opacity=".5"/><stop offset="1" stop-color="#FFF6E4" stop-opacity="0"/></radialGradient></defs>'+sky

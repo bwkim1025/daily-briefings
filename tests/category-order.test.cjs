@@ -111,10 +111,17 @@ test('briefings.js cache query and the service worker cache version moved forwar
     assert.equal(text.includes('briefings.js?v=41'), false, path.relative(root, file)); // 2026-12-27 재점검 수정(v42)
     assert.equal(text.includes('briefings.js?v=42'), false, path.relative(root, file)); // 2026-12-28 간격 정리(v43)
     assert.equal(text.includes('briefings.js?v=43'), false, path.relative(root, file)); // 2026-12-28 안쪽 스크롤 막대(v44)
+    assert.equal(text.includes('briefings.js?v=44'), false, path.relative(root, file)); // 2026-12-28 반짝이는 자리 두 곳(v45)
   }
   assert.ok(hits.length >= 10, 'expected a briefings.js query in the shells and sw.js');
-  for (const hit of hits) assert.match(hit, /briefings\.js\?v=44/);
+  for (const hit of hits) assert.match(hit, /briefings\.js\?v=45/);
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v64-fable-news';/);
-  assert.equal((sw.match(/briefings\.js\?v=44/g) || []).length, 2);
+  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v65-fable-news';/);
+  assert.equal((sw.match(/briefings\.js\?v=45/g) || []).length, 2);
+});
+
+test('no tag in the shell script opens an empty attribute right before a value', () => {
+  // href=""+주소 처럼 따옴표가 겹치면 단추가 아무 데도 가지 않는다
+  const js = fs.readFileSync(path.join(root, 'assets/briefings.js'), 'utf8');
+  assert.doesNotMatch(js, /=""'\+/);
 });

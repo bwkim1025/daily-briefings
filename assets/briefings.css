@@ -632,6 +632,21 @@ body .cv-fallback{zoom:var(--rs);max-width:100%}
   .feed,.cat-cols{--cols:3}
   .lk-l{column-gap:1.4rem}
 }
+/* ── 꾸밈 움직임 두 곳(투자 첫 화면의 빛나는 점과 같은 결: 앱 색 면 위의 흰빛, transform·opacity만, 느리고 옅게, 글자를 가리거나 자리를 밀지 않는다) ──
+   1) 첫 화면 하늘: 해(밤에는 달)의 빛무리가 천천히 숨 쉬고, 얇은 고리 하나가 퍼져 나간다 — '지금 날씨' 자리 한 곳만.
+   2) 분야를 다 읽은 순간: 목차의 체크가 한 번 톡 커졌다 돌아오고 고리가 한 번 퍼진다(0.9초, 한 번). */
+.scene .fx-halo,.scene .fx-ring{transform-box:fill-box;transform-origin:center}
+.scene .fx-halo{animation:fx-halo 4.8s ease-in-out infinite alternate}
+.scene .fx-ring{opacity:0;animation:fx-ring 4.8s ease-out infinite}
+@keyframes fx-halo{from{transform:scale(.94);opacity:.72}to{transform:scale(1.1);opacity:1}}
+@keyframes fx-ring{0%{transform:scale(1);opacity:0}12%{opacity:.5}70%,100%{transform:scale(2.5);opacity:0}}
+.fx-done small{position:relative}
+.fx-done small svg{animation:fx-pop .6s cubic-bezier(.3,1.5,.5,1) var(--fx-d,0ms) both}
+.fx-done small::after{content:"";position:absolute;left:50%;top:50%;width:1.1rem;height:1.1rem;margin:-.55rem;border-radius:50%;box-shadow:0 0 0 .09rem var(--accent);opacity:0;animation:fx-burst .9s ease-out var(--fx-d,0ms) both;pointer-events:none}
+@keyframes fx-pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.25);opacity:1}100%{transform:none}}
+@keyframes fx-burst{0%{transform:scale(.5);opacity:.85}100%{transform:scale(2.2);opacity:0}}
+.fx-pause .scene .fx-halo,.fx-pause .scene .fx-ring,.fx-pause .fx-done small svg,.fx-pause .fx-done small::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.scene .fx-halo,.scene .fx-ring,.fx-done small svg,.fx-done small::after{animation:none!important}.scene .fx-ring,.fx-done small::after{opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.cb.hit{animation:none}}
 @media print{
   .rail,.reader,.tabbar,.pl-mini,.hbar,.dbar,.cats,.tools,.sheet,.scrim,.toast,.podcast-listen,.cb-f,.toggle,.pl-item-btn,.spoil-btn,.spoil-bar{display:none!important}
