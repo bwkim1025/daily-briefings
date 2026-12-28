@@ -968,5 +968,82 @@
    "cat": "tech",
    "id": "item-1-0"
   }
+ ],
+ "2026-12-29": [
+  {
+   "label": "부산 오늘",
+   "value": "−0.8~5.3도",
+   "note": "강수확률 0% · 아침 영하 0.3도, 체감 영하 3.7도",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "12월 기업심리지수",
+   "value": "100.7",
+   "note": "두 달 연속 하락, 하락 폭 2년 만에 최대 · 1월 전망 97.7",
+   "tone": "down",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "원/달러 12/28 기준가",
+   "value": "1,335.8원",
+   "note": "전 거래일보다 1.7원 상승 · 쿠바 공습 소식 뒤 1,340원 돌파 보도",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "골든스테이트–미네소타",
+   "value": "105–104",
+   "note": "렌데보그 28점 11리바운드 · 미국 12/27",
+   "cat": "sports",
+   "id": "todays-story"
+  },
+  {
+   "label": "나스닥100 12/28 마감",
+   "value": "27,924.63",
+   "note": "−0.28% · S&P500 7,418.97(−0.16%), 필라델피아 반도체 9,825.07(+0.84%)",
+   "tone": "down",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "아침 주식 섭취 낮은 남성 사망 위험비",
+   "value": "1.65",
+   "note": "95% CI 1.33~2.04 · 일본 성인 7만 9,802명 추적",
+   "tone": "up",
+   "cat": "health",
+   "id": "item-0-0"
+  },
+  {
+   "label": "3분기 한국 AI폰 비중",
+   "value": "90%",
+   "note": "전년 동기 75% · 글로벌 42%",
+   "tone": "up",
+   "cat": "tech",
+   "id": "item-2-0"
+  },
+  {
+   "label": "1월 보금자리론 금리",
+   "value": "연 5.00~5.30%",
+   "note": "아낌e 기준 동결 · 우대 시 최저 연 4.00~4.30%",
+   "cat": "realestate",
+   "id": "todays-story"
+  },
+  {
+   "label": "겨울방학 마을학교 참여",
+   "value": "158명",
+   "note": "체험 프로그램 68회 · 내년 2월까지 토요일",
+   "cat": "parenting",
+   "id": "todays-story"
+  },
+  {
+   "label": "가자전쟁 뒤 사망자",
+   "value": "7만5천 명",
+   "note": "이란, 미국이 3주 전 직접대화 메시지 보냈다고 주장",
+   "cat": "international",
+   "id": "item-2-0"
+  }
  ]
 }
