@@ -1045,5 +1045,79 @@
    "cat": "international",
    "id": "item-2-0"
   }
+ ],
+ "2026-12-30": [
+  {
+   "label": "부산 오늘",
+   "value": "−2.2~7.4도",
+   "note": "강수확률 6% · 아침 영하 2.1도, 체감 영하 5.7도",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "2027년 국고채 발행",
+   "value": "219조 8천억 원",
+   "note": "개인투자용 국채 최소 청약액, 2분기부터 1만 원",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "원/달러 12/29",
+   "value": "1,330.3원",
+   "note": "전 거래일보다 5.5원 하락 · 오후 3시 30분 기준",
+   "tone": "down",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "나스닥100 미국 12/29",
+   "value": "27,755.77",
+   "note": "−0.60% · S&P500 7,393.40(−0.34%), 필라델피아 반도체 9,634.80(−1.94%)",
+   "tone": "down",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "러·우크라 추가 포로 교환",
+   "value": "1,400명",
+   "note": "트럼프 발표 · 12월 30~31일 벨라루스에서 양측 각 700명",
+   "cat": "international",
+   "id": "todays-story"
+  },
+  {
+   "label": "식사 염증 지수 연구 추적 인원",
+   "value": "1만 1,082명",
+   "note": "한국 성인 · 전체에서 위장관암과 유의한 연관 없어",
+   "cat": "health",
+   "id": "item-0-0"
+  },
+  {
+   "label": "보스턴 연승",
+   "value": "12연승",
+   "note": "클리블랜드에 134–120 승",
+   "cat": "sports",
+   "id": "todays-story"
+  },
+  {
+   "label": "금융권 위협정보 공유 플랫폼",
+   "value": "52곳",
+   "note": "12월 30일부터 시범 운영",
+   "cat": "tech",
+   "id": "item-1-0"
+  },
+  {
+   "label": "전국 정비사업장 위반",
+   "value": "244건",
+   "note": "국토부 점검 · 정비사업장 15곳",
+   "cat": "realestate",
+   "id": "todays-story"
+  },
+  {
+   "label": "학교용 생성형 AI 안내서",
+   "value": "3종",
+   "note": "초등학생용·중고등학생용·교사용 · 12월 30일 발표",
+   "cat": "parenting",
+   "id": "todays-story"
+  }
  ]
 }
