@@ -1119,5 +1119,79 @@
    "cat": "parenting",
    "id": "todays-story"
   }
+ ],
+ "2026-12-31": [
+  {
+   "label": "부산 오늘",
+   "value": "2.6~6.1도",
+   "note": "강수확률 6% · 오전 6시 45분 모델값 3.0도, 체감 영하 0.4도",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "미국 기준금리",
+   "value": "4.00~4.25%",
+   "note": "12월 FOMC에서 25bp 인상 · 의사록은 추가 인상에 무게",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "원/달러 12/30",
+   "value": "1,333원",
+   "note": "전 거래일보다 2.7원 상승 · 오후 3시 30분 기준",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "나스닥100 미국 12/30",
+   "value": "27,555.18",
+   "note": "−0.72% · S&P500 7,331.44(−0.84%), 필라델피아 반도체 9,491.35(−1.49%)",
+   "tone": "down",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "중국 핵탄두 비축량",
+   "value": "600개 초과",
+   "note": "미국 국방부 2026 중국 군사력 평가 보고서 · 2020년의 약 3배",
+   "cat": "international",
+   "id": "todays-story"
+  },
+  {
+   "label": "지중해식 식사와 우울증",
+   "value": "위험비 0.78",
+   "note": "95% CI 0.72~0.85 · 근거 확실성 매우 낮음",
+   "cat": "health",
+   "id": "item-0-0"
+  },
+  {
+   "label": "필라델피아 득점",
+   "value": "128–85",
+   "note": "새크라멘토 원정 승 · 르브론 제임스 16점 10리바운드 11어시스트",
+   "cat": "sports",
+   "id": "todays-story"
+  },
+  {
+   "label": "민관 합작 프론티어 AI 기업",
+   "value": "최소 9조 원",
+   "note": "민관 투입 추진 · 2027년 7월 출범 목표",
+   "cat": "tech",
+   "id": "todays-story"
+  },
+  {
+   "label": "든든전세주택 입주자 모집",
+   "value": "900가구",
+   "note": "서울·경기·인천·부산 · 12월 30일부터",
+   "cat": "realestate",
+   "id": "todays-story"
+  },
+  {
+   "label": "학령기 아이돌봄 지원 확대",
+   "value": "5~10%p",
+   "note": "2027년부터 미취학 아동과 정부 지원 비율 동일",
+   "cat": "parenting",
+   "id": "todays-story"
+  }
  ]
 }
