@@ -1,0 +1,66 @@
+/* 내 기록 칸(assets/mine.js). 색과 글자 크기는 briefings.css의 변수를 따른다. */
+.mine-health{--m:#D9486A;--m-ink:#A82549;--m-soft:#FDEEF2}
+.mine-liquor{--m:#8E2C4B;--m-ink:#751D38;--m-soft:#F8ECEF}
+html.dark .mine-health{--m:#F4849F;--m-ink:#FFB3C4;--m-soft:#33202A}
+html.dark .mine-liquor{--m:#D77E98;--m-ink:#F2B4C4;--m-soft:#32202A}
+.mine-g{display:grid;gap:1.1rem;grid-template-columns:minmax(0,1fr)}
+.mine-k{display:flex;align-items:center;gap:.35rem;margin-bottom:.55rem;font-size:.8125rem;color:var(--ink-3);white-space:nowrap}
+.mine-k svg{width:.95rem;height:.95rem;color:var(--m-ink)}
+.mine-k b{font-weight:750;color:var(--m-ink)}
+.mine-k small{font-size:.75rem;font-weight:550;margin-left:.15rem}
+.mine h2{font-size:1.5rem;font-weight:800;line-height:1.3;letter-spacing:-.04em;margin-bottom:.35rem}
+.mine-s span{display:inline-block}
+.mine-s{font-size:.9375rem;line-height:1.55;color:var(--ink-2)}
+.mine-w{background:var(--m-soft);border-radius:1.1rem;padding:.8rem .6rem .75rem}
+.mine-w ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem}
+.mine-w li{display:grid;justify-items:center;grid-template-rows:1.15rem auto auto auto;min-width:0}
+.mine-w em{font-style:normal;font-size:.6875rem;font-weight:750;line-height:1.15rem;color:var(--m-ink);white-space:nowrap}
+.mine-b{display:grid;grid-template-rows:repeat(3,1fr);gap:.16rem;width:100%;max-width:2.4rem;height:4rem;margin:.15rem 0 .4rem}
+.mine-b i{border-radius:.32rem;background:var(--card)}
+.mine-w .is-1 i:nth-child(3),.mine-w .is-2 i:nth-child(n+2),.mine-w .is-3 i{background:var(--m)}
+.mine-w .is-none i,.mine-w .is-open i{background:none}
+.mine-w .is-none .mine-b{border:.09rem dashed var(--ink-3);border-radius:.45rem}
+.mine-w .is-open .mine-b{border:.09rem solid var(--line-2);border-radius:.45rem}
+.mine-w li b{font-size:.8125rem;font-weight:700;line-height:1.3}
+.mine-w li small{font-size:.75rem;color:var(--ink-2);line-height:1.3}
+.mine-w .is-today b{color:var(--card);background:var(--ink);border-radius:99rem;padding:0 .5rem}
+.mine-w p{margin-top:.6rem;text-align:center;font-size:.75rem;color:var(--ink-2);white-space:nowrap}
+.mine-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:0}
+.mine-f[data-n="1"]{grid-template-columns:minmax(0,1fr)}
+.mine-f[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mine-f>div{min-width:0;padding-left:.7rem;border-left:.08rem solid var(--line-2)}
+.mine-f>div:first-child{padding-left:0;border-left:0}
+.mine-f dt{font-size:.75rem;font-weight:650;color:var(--ink-3);white-space:nowrap}
+.mine-f dd{margin:0;font-size:1.1875rem;font-weight:800;letter-spacing:-.04em;line-height:1.4;white-space:nowrap}
+.mine-f .mine-fs{font-size:.75rem;font-weight:550;letter-spacing:-.02em;color:var(--ink-2)}
+.mine-o{background:var(--m-soft);border-radius:1.1rem;padding:1rem 1.1rem;align-content:center;display:grid;gap:.2rem}
+.mine-o b{font-size:1.125rem;font-weight:800;line-height:1.35;color:var(--m-ink)}
+.mine-o p{font-size:.875rem;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:0 .7rem}
+.mine-a{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem;padding-top:1rem;border-top:.06rem solid var(--line)}
+.mine.t-empty>.mine-a:first-child{margin-top:0;padding-top:0;border-top:0}
+.mine-o span,.mine-a p,.mine-y summary,.mine-y a{white-space:nowrap}
+.mine-a p{font-size:.9375rem;font-weight:700}
+.mine-a>div{display:flex;gap:.45rem}
+.mine-a button{min-height:2.75rem;padding:0 1.1rem;border-radius:99rem;font-size:.9375rem;font-weight:750;background:var(--m-ink,var(--accent));color:var(--card);white-space:nowrap}
+.mine-a button+button,.mine-a [data-mine=undo]{background:var(--chip);color:var(--ink)}
+.mine-a button:disabled{opacity:.5}
+.mine-y{margin-top:.9rem;font-size:.8125rem;color:var(--ink-2)}
+.mine-y summary{display:flex;align-items:center;min-height:2.75rem;font-weight:700;color:var(--m-ink)}
+.mine-y p{line-height:1.65;margin-bottom:.4rem;text-wrap:balance}
+.mine-y a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--accent);font-weight:650}
+/* 홈의 분야 묶음 안 한 줄 */
+.mine-h{display:flex;align-items:center;gap:.5rem;min-height:3rem;padding:.35rem var(--pad);background:var(--m-soft);color:var(--m-ink);white-space:nowrap;overflow:hidden}
+.mine-h svg{width:1rem;height:1rem;flex:none}
+.mine-h b{font-size:.9375rem;font-weight:750;flex:none}
+.mine-h small{margin-left:auto;font-size:.8125rem;font-weight:600;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:379.98px){.mine-f dd{font-size:1.0625rem}.mine-f>div{padding-left:.5rem}.mine h2{font-size:1.4375rem}}
+@media (min-width:760px){
+  .mine-g{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:2rem;grid-template-rows:auto 1fr}
+  .mine-l{grid-column:1}.mine-f{grid-column:1;align-self:end}
+  .mine-w,.mine-o{grid-column:2;grid-row:1/3}
+  .mine-b{height:5rem;max-width:3rem}
+  .mine-liquor .mine-g:not(:has(.mine-o)){grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto}
+  .mine-liquor .mine-g:not(:has(.mine-o)) .mine-f{grid-column:2;align-self:center}
+}
+@media (min-width:1100px){.mine-w{padding:1rem 1.2rem}}
+@media print{#mine,.mine-h{display:none!important}}
