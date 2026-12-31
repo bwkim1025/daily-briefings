@@ -248,7 +248,8 @@ html.dark .lk-ph{background:linear-gradient(#1A2942,#22324E)}
    벌 수에 맞춰 칸을 나눠 빈칸이 생기지 않는다(5벌이면 겉옷이 두 줄을 차지한다). */
 .fl-p[hidden]{display:none}
 .fl-w{container-type:inline-size;container-name:fl;margin:0 calc(var(--pad) * -1);padding:.9rem var(--pad) 1rem;background:linear-gradient(#E3EEFC,#F4F8FE)}
-html.dark .fl-w{background:linear-gradient(#24344F,#2E4161)}
+html.dark .fl-w{--ink-2:#D3DEEF;background:linear-gradient(#36486A,#43587C)}
+html.dark .fl-tag{background:#16223A}
 .fl-from{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem;font-size:.75rem;font-weight:600;color:var(--ink-2);margin-bottom:.7rem}
 .fl-from>span{font-weight:500;color:var(--ink-2)}
 .fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem .7rem}
