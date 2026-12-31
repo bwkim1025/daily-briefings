@@ -276,7 +276,7 @@ html.dark .fl-tag{background:#16223A}
 .fl-hint{display:flex;gap:.45rem;align-items:flex-start;margin-top:.9rem;font-size:.8125rem;line-height:1.5;color:var(--ink-2)}
 .fl-hint svg{width:1.05rem;height:1.05rem;flex:none;margin-top:.1rem}
 .fl-hint span{word-break:keep-all;text-wrap:balance}
-.fl-p .lk-foot{padding:0}
+.fl-p .lk-foot{grid-area:auto;padding:0}
 @container fl (min-width:42rem){
   .fl,.fl[data-n="4"]{grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem 1.1rem}
   .fl[data-n="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
