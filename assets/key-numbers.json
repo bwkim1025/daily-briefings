@@ -1193,5 +1193,80 @@
    "cat": "parenting",
    "id": "todays-story"
   }
+ ],
+ "2027-01-01": [
+  {
+   "label": "부산 오늘",
+   "value": "-6.5~3.3도",
+   "note": "강수확률 0% · 현재 모델값 -5.5도, 체감 -11.8도",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "미국 정제 구리 관세",
+   "value": "15%",
+   "note": "2027년 1월 1일부터 · 2028년 1월 1일부터 30%",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "원/달러 12/31",
+   "value": "1,325.9원",
+   "note": "2026년 마지막 거래일 · 전 거래일보다 7.1원 하락 · 오후 3시 30분 기준",
+   "tone": "down",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "나스닥100 미국 12/31",
+   "value": "27,264.36",
+   "note": "−1.06% · S&P500 7,265.61(−0.90%), 필라델피아 반도체 9,339.92(−1.60%)",
+   "tone": "down",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "WTI 12/31",
+   "value": "80.87달러",
+   "note": "배럴당 · 전장보다 5.91% 상승 · 2027년 2월 인도분",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-0-1"
+  },
+  {
+   "label": "비건·식물성 식품 연구",
+   "value": "26편",
+   "note": "체계적 문헌고찰 · 많은 제품이 초가공식품",
+   "cat": "health",
+   "id": "item-0-0"
+  },
+  {
+   "label": "샌안토니오 득점",
+   "value": "115–93",
+   "note": "샬럿 원정 승 · 웸반야마 31점 · 7연승",
+   "cat": "sports",
+   "id": "todays-story"
+  },
+  {
+   "label": "스타클라우드 위성 승인",
+   "value": "최대 8만 8천 기",
+   "note": "미국 FCC · 우주 데이터센터",
+   "cat": "tech",
+   "id": "todays-story"
+  },
+  {
+   "label": "우리은행 영업점 월별 판매 한도",
+   "value": "10억→30억 원",
+   "note": "부동산 금융상품 · 2027년 1월 1일부터",
+   "cat": "realestate",
+   "id": "todays-story"
+  },
+  {
+   "label": "부산 첫째 아이맞이지원금",
+   "value": "1,000만 원",
+   "note": "부산시 · 2027년부터 신설",
+   "cat": "parenting",
+   "id": "todays-story"
+  }
  ]
 }
