@@ -7,6 +7,14 @@
   const C=window.BriefingCore, H=window.BriefingHome;
   const base=new URL('..', document.currentScript.src); // 앱 뿌리: 어느 셸에서 열어도 같다
   let page=document.body.dataset.page||'home', HOME=page==='home';
+  // 패션 앱과 잇기: 패션 앱의 '뉴스에 사진 보이기'가 자기 주소를 # 뒤에 붙여 이 앱을 연다. # 뒤는 서버로 가지 않고, 읽자마자 주소에서 지운다.
+  // 그 주소는 이 기기에만 저장한다. 공개 저장소의 원고에는 옷 번호와 사진 파일 이름만 있다.
+  const CLOSET_KEY='eb-closet', CLOSET_OK=/^https:\/\/ddaengine-fashion\.bwkim1025\.workers\.dev\/p\/[A-Za-z0-9_-]{16,}\/$/;
+  let closetNew=false;
+  (()=>{const m=/^#closet=([^&]+)$/.exec(location.hash||'');if(!m)return;let v='';try{v=decodeURIComponent(m[1]);}catch{}
+    if(CLOSET_OK.test(v))try{localStorage.setItem(CLOSET_KEY,v);closetNew=true;}catch{}
+    try{history.replaceState(history.state,'',location.pathname+location.search);}catch{}})();
+  const closet=()=>{try{const v=localStorage.getItem(CLOSET_KEY)||'';return CLOSET_OK.test(v)?v:'';}catch{return '';}};
   // v3: one blue tone for every category — categories are told apart by their illustrated icon (art) and label only.
   // hidden: the route stays readable for old links but is not listed in navigation or on home.
   const config={
@@ -474,6 +482,24 @@
       +(c.scarf?'<path d="M45 46q15 10 30 0l2 9q-17 12-34 0z" fill="'+c.scarf+'"/><path d="M64 54h9v40h-9z" fill="'+c.scarf+'"/>':'')
       +'<circle cx="60" cy="24" r="15" fill="#EFE7DC"/><path d="M54 37h12v9H54z" fill="#E6DCCD"/></svg>';
   }
+  // 옷장과 이어진 코디(항목에 mine이 있는 원고): 옷을 펼쳐 놓은 판. 가진 옷은 사진, 사진이 없으면 색을 입힌 그림, 옷장에 없는 것은 '추천'이라고 적는다.
+  const OF_ID=/^[A-Z]{2}(?:-[A-Z]{2})?\d{1,4}$/, OF_PH=/^(cut-)?ph-[0-9a-z]+\.(?:jpg|webp|png)$/;
+  const linked=p=>p.items.some(it=>typeof it.mine==='boolean');
+  function flatlay(p){
+    const link=closet(),items=p.items.slice(0,6);
+    const cell=it=>{const hex=hexOf(it.color),mine=it.mine===true&&OF_ID.test(it.id||''),ph=mine&&OF_PH.exec(it.photo||''),shot=!!(link&&ph);
+      const shape='<span class="of-shape" style="--m:url('+asset('assets/icons/'+(SLOT_ART[it.slot]||'shirt')+'.svg')+')'+(hex?';--c:'+hex:'')+'"></span>';
+      const pic='<span class="fl-pic'+(shot?ph[1]?' cut':' shot':'')+'">'+shape+(shot?'<img src="'+C.esc(link+'assets/'+it.photo)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')
+        +(it.mine===false?'<i class="fl-tag">추천</i>':mine&&!ph?'<i class="fl-tag no">사진 없음</i>':'')+'</span>';
+      const txt='<span class="fl-txt"><small>'+C.esc(it.label||'')+'</small><strong>'+C.esc(it.short||it.name||'')+'</strong><span class="fl-sub">'+(hex?'<i style="background:'+hex+'"></i>':'')+'<span>'+C.esc(it.colorName||'')+'</span></span>'+(it.brand?'<span class="fl-sub b"><span>'+C.esc(it.brand)+'</span></span>':'')+'</span>';
+      const cls='fl-c s-'+(SLOT_ART[it.slot]||'etc')+(it.mine===false?' rec':'');
+      return '<li class="'+cls+'"'+(it.name?' title="'+C.esc(it.name)+'"':'')+'>'+(link&&mine?'<a class="fl-a tap" href="'+C.esc(link+'#item='+it.id)+'" target="_blank" rel="noopener noreferrer" aria-label="'+C.esc((it.label||'')+' '+(it.name||it.short||'')+', 패션 앱에서 보기')+'">'+pic+txt+'</a>':'<span class="fl-a">'+pic+txt+'</span>')+'</li>';};
+    const wait=!link&&items.some(it=>it.mine===true&&it.photo);
+    return '<div class="fl-w"><p class="fl-from">'+C.esc(p.from||'')+(link&&items.some(it=>it.mine===true)?'<span>누르면 패션 앱에서 열려요</span>':'')+'</p><ul class="fl" data-n="'+items.length+'">'+items.map(cell).join('')+'</ul>'
+      +(wait?'<p class="fl-hint">'+svg('info')+'<span>패션 앱에서 <b>뉴스에 사진 보이기</b>를 한 번 누르면 내 옷 사진이 나와요.</span></p>':'')+'</div>';
+  }
+  // 사진을 못 불러오면(주소가 바뀌었거나 연결이 없을 때) 색을 입힌 그림으로 되돌린다.
+  document.addEventListener('error',e=>{const im=e.target;if(im&&im.tagName==='IMG'&&im.closest('.fl-pic')){im.closest('.fl-pic').classList.remove('cut','shot');im.remove();}},true);
   function outfitPerson(p,i,on,full){
     // 한 사람 = 그림 마네킹 + 옷 최대 6줄(부위 그림에 추천 색, 짧은 이름, 색 이름·브랜드).
     const items=p.items.slice(0,6).map(it=>{const hex=hexOf(it.color);
@@ -481,8 +507,10 @@
         +'<span class="of-txt"><small>'+C.esc(it.label||'')+'</small><strong>'+C.esc(it.short||it.name||'')+'</strong><span class="of-color'+(hex?'':' is-none')+'"><span>'+(hex?'<i style="background:'+hex+'"></i>':'')+C.esc(it.colorName||'')+'</span>'+(it.brand?'<span class="of-brand"><span class="sr-only"> · </span>'+C.esc(it.brand)+'</span>':'')+'</span></span></li>';}).join('');
     const tips=(Array.isArray(p.tips)?p.tips:[]).slice(0,2).map(t=>'<li>'+C.esc(t)+'</li>').join('');
     const names=full?p.items.slice(0,6).filter(it=>it.name).map(it=>'<li><span>'+C.esc(it.label||'')+'</span>'+C.esc(it.name)+'</li>').join(''):'';
+    const foot=tips||p.swap||names?'<div class="lk-foot">'+(tips||p.swap?'<ul class="of-tips">'+tips+(p.swap?'<li class="of-swap swap">'+C.esc(p.swap)+'</li>':'')+'</ul>':'')+(names?'<ul class="of-names of-full">'+names+'</ul>':'')+'</div>':'';
+    if(linked(p))return '<div class="of-person fl-p" data-of-person="'+i+'"'+(on?'':' hidden')+'>'+flatlay(p)+foot+'</div>';
     return '<div class="of-person lk draw" data-of-person="'+i+'"'+(on?'':' hidden')+'><div class="lk-ph">'+mannequin(p.items)+'</div><div class="lk-main">'+(p.from?'<p class="of-from">'+C.esc(p.from)+'</p>':'')+'<ul class="of-grid lk-l">'+items+'</ul></div>'
-      +(tips||p.swap||names?'<div class="lk-foot">'+(tips||p.swap?'<ul class="of-tips">'+tips+(p.swap?'<li class="of-swap swap">'+C.esc(p.swap)+'</li>':'')+'</ul>':'')+(names?'<ul class="of-names of-full">'+names+'</ul>':'')+'</div>':'')+'</div>';
+      +foot+'</div>';
   }
   function outfitBody(o,stacked){
     const ps=o.people;let on=0;try{const w=localStorage.getItem(OF_KEY);const k=ps.findIndex(p=>p.who===w);if(k>=0)on=k;}catch{}
@@ -988,5 +1016,6 @@
     const done=HOME?home(ready):page==='collab'?collab():category(ready);
     return Promise.resolve(done).then(()=>{if(r.hash==='archive'){if(!Nav)try{history.replaceState(history.state,'',location.pathname+location.search);}catch{}openArchive();}});
   }).catch(()=>fail());
+  if(closetNew)setTimeout(()=>toast('패션 앱과 이었어요. 이제 코디에 내 옷 사진이 나와요'),600);
   if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register(new URL('sw.js',base),{scope:base.pathname,updateViaCache:'none'}).then(registration=>registration.update()).catch(()=>{});});
 })();

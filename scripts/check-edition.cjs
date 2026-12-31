@@ -10,6 +10,7 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) { console.error('날짜를 YYYY-MM-
 const CATS = ['weather', 'financial', 'health', 'liquor', 'tech', 'medpolicy', 'realestate', 'sports', 'parenting'];
 // 공개 저장소에 쓰면 안 되는 낱말은 저장소에 적지 않고 환경변수로 받는다: EDITION_BANNED="낱말1,낱말2"
 const BANNED = (process.env.EDITION_BANNED || '').split(',').map(w => w.trim()).filter(Boolean);
+const { outfitProblems } = require('./outfit/check.cjs');
 let bad = 0;
 const fail = (f, m) => { console.log('  ✗ ' + f + ': ' + m); bad++; };
 for (const cat of CATS) {
@@ -32,6 +33,12 @@ for (const cat of CATS) {
     for (const s of String(o.description || '').split(/(?<=[.,])\s+/)) if (s.length > 24) console.log('  · ' + cat + ' 그림 ' + (i + 1) + ' 설명이 한 줄(24자)을 넘어 어정쩡하게 끊길 수 있음: ' + s);
   });
   for (const k of ['weather', 'outfit']) for (const m of md.matchAll(new RegExp('```' + k + '\\n([\\s\\S]*?)\\n```', 'g'))) { try { JSON.parse(m[1]); } catch (e) { fail(cat, k + ' JSON 오류 ' + e.message); } }
+  // 코디: 날마다 있어야 하고, 가진 옷은 옷장 번호로 이어져 있어야 한다. 값·메모·앱 주소는 공개 저장소에 두지 않는다.
+  if (cat === 'weather') {
+    const m = md.match(/^```outfit[ \t]*\n([\s\S]*?)\n```/m);
+    if (!m) fail(cat, '오늘 코디(outfit)가 없음 — scripts/outfit/link_outfit.py 를 돌리면 만들어진다');
+    else for (const x of outfitProblems(m[1])) fail(cat, '코디: ' + x);
+  }
   const d = C.parse(md);
   const items = d.sections.reduce((a, s) => a + s.items.length, 0);
   console.log(cat.padEnd(11), (md.length + '자').padStart(6), '항목 ' + items, '그림 ' + vis.length);
