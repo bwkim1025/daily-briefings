@@ -1268,5 +1268,81 @@
    "cat": "parenting",
    "id": "todays-story"
   }
+ ],
+ "2027-01-02": [
+  {
+   "label": "부산 오늘",
+   "value": "-5.3~2.7도",
+   "note": "강수확률 0% · 현재 모델값 -2.2도, 체감 -6.2도",
+   "cat": "weather",
+   "id": "todays-story"
+  },
+  {
+   "label": "2026년 한국 수출",
+   "value": "1조 1,931억 달러",
+   "note": "사상 최대 · 전년보다 68.2% 증가",
+   "tone": "up",
+   "cat": "financial",
+   "id": "todays-story"
+  },
+  {
+   "label": "나스닥100 미국 12/31",
+   "value": "27,264.36",
+   "note": "−1.06% · S&P500 7,265.61(−0.90%), 필라델피아 반도체 9,339.92(−1.60%)",
+   "tone": "down",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "부산 신혼부부 주거비 지원",
+   "value": "125세대",
+   "note": "2027년 1분기 · 1월 8~15일 선착순 접수",
+   "cat": "realestate",
+   "id": "todays-story"
+  },
+  {
+   "label": "달러인덱스 2026년",
+   "value": "+9.3%",
+   "note": "2026년 한 해 상승률",
+   "tone": "up",
+   "cat": "financial",
+   "id": "item-0-0"
+  },
+  {
+   "label": "가자지구 새해 첫날 사망",
+   "value": "15명",
+   "note": "1월 1일 이스라엘군 공격",
+   "cat": "international",
+   "id": "item-2-1"
+  },
+  {
+   "label": "저지방 식사와 치매 사망",
+   "value": "HR 0.94",
+   "note": "95% CI 0.85~1.05 · 유의한 차이 없음 · 4만 8,835명",
+   "cat": "health",
+   "id": "item-0-0"
+  },
+  {
+   "label": "LA 레이커스",
+   "value": "116–111",
+   "note": "뉴올리언스 원정 승 · 돈치치 36점·리브스 33점",
+   "cat": "sports",
+   "id": "todays-story"
+  },
+  {
+   "label": "구글 픽셀 11 가격 인상",
+   "value": "최대 350달러",
+   "note": "전 제품군 가격 인상",
+   "tone": "up",
+   "cat": "tech",
+   "id": "item-0-0"
+  },
+  {
+   "label": "아동기본수당 개편안",
+   "value": "월 20만~30만 원",
+   "note": "기본지역 20만 원·우대지역 30만 원 · 국회 본회의 대기",
+   "cat": "parenting",
+   "id": "todays-story"
+  }
  ]
 }
