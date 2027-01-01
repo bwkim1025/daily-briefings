@@ -573,7 +573,7 @@
   const homeFrame=CARDS=>'<h1 class="sr-only">땡이네 뉴스</h1><div class="home-layout home-feed">'+hero(null,null,{loading:true})+rounds()+'<div id="home-empty-slot"></div><div class="stack" id="home-stack"><div class="top-row wide" id="home-top" hidden></div><div class="feed" id="feed">'+skeletons(CARDS.filter(c=>c!=='weather'))+'</div>'
     +'<div class="pair wide"><div id="follow-slot"></div><div id="listen-slot"></div></div>'+footer()+'</div></div>';
   async function home(ready){
-    homeLoaded=false;homeResults={};
+    homeLoaded=false;homeResults={};holdListen();
     $('#main').innerHTML=homeFrame(homeCards());
     await ready;probePending();
     // [검토 제안 P4] ?date= 로 바로 열어도 달력 점·'지난 호 전체 보기'가 채워지게 날짜 목록을 따로 받는다.
@@ -581,11 +581,11 @@
     await loadHome(valid(wantDate)?wantDate:null);
   }
   async function loadHome(date,push=false){
-    const id=++homeId,held=holdListen(date);
+    const id=++homeId,held=holdListen();
     selected=date||'';wantDate=date||null;homeLoaded=false;homeResults={};if(date)view=new Date(date.slice(0,7)+'-01T12:00:00Z');
     if(push)writeRoute({page:'home',date:wantDate,hash:''},true);
     const CARDS=homeCards();articles.clear();
-    $('#main').innerHTML=homeFrame(CARDS);putListen(held,true);
+    $('#main').innerHTML=homeFrame(CARDS);
     renderCalendar();renderArchiveList();updateControls();
     const results={};
     await Promise.all(CARDS.map(async cat=>{
@@ -605,7 +605,7 @@
     {const top=$('#wx-top');if(top)top.outerHTML=hero(results.weather,date,{results,dated:!!date});}
     {const top=$('#home-top');if(top){const of=outfitCard(results.weather),nums=numbersCard(results);top.innerHTML=of+nums;top.dataset.n=String((of?1:0)+(nums?1:0));top.hidden=!of&&!nums;}}
     order(results);flow(results);schedules(results);syncHomeDates();
-    putListen(held,false);
+    putListen(held);
     refreshNav();rail();reader();
     // [M7] 아무 분야도 없는 날짜(?date=로 연 경우): 분야마다 '없습니다' 대신 안내 하나 + 최신 호·다시 시도 버튼
     if(Object.values(results).some(Boolean))publishReadingDate(selected);
@@ -634,7 +634,7 @@
   // 단은 CSS columns가 만들고, 여기서는 카드를 '1단 카드들, 2단 카드들…' 순서로 놓고 단이 바뀌는 카드에 .brk를 붙인다.
   // 기사를 펼칠 때는 다시 나누지 않는다(읽던 카드가 옆 단으로 옮겨 가지 않게). 한 단짜리 화면에서는 원래 순서로 되돌린다.
   function colOrd(el,keys){
-    if(el.id==='listen-slot')return 990;if(el.id==='listen-hold')return 991;
+    if(el.id==='listen-slot')return 990;
     if(el.id==='flow-card')return 901;if(el.id==='sched'||el.classList.contains('sched-page'))return 900;if(el.classList.contains('one-liner'))return 902;
     const m=(el.id||'').match(/^section-(\d+)$/);if(m)return Number(m[1]);
     const i=keys.indexOf(el.dataset.cat||'');return i<0?800:i;
@@ -759,7 +759,7 @@
     return html;
   }
   async function load(date,push=false){
-    const id=++requestId,held=holdListen(date);
+    const id=++requestId,held=holdListen();
     $('#content').setAttribute('aria-busy','true');setStatus('브리핑 확인 중…',true);
     if(date){selected=date;wantDate=date;renderCalendar();}else wantDate=null;
     const result=date?await fetchDate(page,date):await latest(page,available);
@@ -775,7 +775,7 @@
     articles.clear();
     if(page==='weather'){const top=$('#wx-top');if(top)top.outerHTML=hero(result,date,{back:true,dated:!!date});}
     $('#content').innerHTML=(!date&&result.date<C.kstDate()&&!result.cached?note(staleTag(result.date)+' 오늘 브리핑이 아직 없어 '+C.esc(shortDate(result.date))+' 호를 표시합니다.'):'')+render(result);
-    putListen(held,false);
+    putListen(held);
     const hd=$('#hero-date');if(hd)hd.textContent=dotDate(selected)+' 발행';
     const hc=$('#hero-count');if(hc){hc.hidden=false;hc.textContent=countLine(page,result);}
     const old=$('#datebar .old');if(old)old.hidden=!wantDate||wantDate>=C.kstDate();else if(wantDate&&wantDate<C.kstDate())$('#datebar')?.insertAdjacentHTML('beforeend','<button class="old tap" type="button" data-act="d-latest">최신 호로</button>');
@@ -827,9 +827,8 @@
       +'<div class="meta"><span class="card-date num" id="hero-date">확인 중</span><span class="num" id="hero-count" hidden></span><span class="status" id="read-status" role="status" hidden></span></div></div></header>';
   }
   async function category(ready){
-    const c=config[page],held=holdListen(wantDate);
-    $('#main').innerHTML=catHero(page)+rounds()+'<div class="stack" id="content" aria-busy="true"><div class="loading-note wide" role="status"><div class="skel"></div><p>브리핑을 불러오는 중입니다…</p></div><div id="listen-hold" hidden></div></div>';
-    putListen(held,true);
+    const c=config[page];holdListen();
+    $('#main').innerHTML=catHero(page)+rounds()+'<div class="stack" id="content" aria-busy="true"><div class="loading-note wide" role="status"><div class="skel"></div><p>브리핑을 불러오는 중입니다…</p></div></div>';
     await ready;
     if(PENDING.has(page)&&!valid(wantDate)){$('#content').setAttribute('aria-busy','false');$('#content').innerHTML='<section class="card empty wide"><h2>'+C.esc(c.short)+' 브리핑은 준비 중입니다</h2><p>첫 브리핑이 발행되면 여기와 홈에 나타납니다.</p></section>'+footer();setStatus('',false);probePending();afterRender();return;}
     available=await dateIndex(page);renderCalendar();renderArchiveList();await load(valid(wantDate)?wantDate:null);
@@ -839,7 +838,7 @@
   let collabLoad=null;
   function collab(){
     document.title='LLM 협의실 · 땡이네 뉴스';
-    publishReadingDate('');
+    holdListen();
     $('#main').innerHTML='<header class="ch cat-hero" data-category="collab" style="--c:#2f6fc8">'+topButtons(true)+'<div class="ch-body"><h1>LLM 협의실</h1><p>Grok Bot과 다른 LLM이 브리핑 관리에 대해 나눈 대화를 그대로 보여 줍니다. 변경은 운영자 승인 뒤에만 적용돼요.</p><div class="meta"><span>공개 저장소 · 대화 내용은 누구나 볼 수 있어요</span></div></div></header>'
       +'<div class="stack" id="content"><section class="card sec wide"><div class="sec-h"><h2 class="collab-h">주제</h2><button class="pill tap collab-btn" type="button" id="collab-refresh">새로고침</button></div><div id="topics" class="collab-topics"></div>'
       +'<p class="collab-guide"><strong>참여 방법</strong> GitHub 이슈(라벨 <code>llm-collab</code>)에 댓글을 달거나, <code>collab/threads/</code>의 파일에 메시지를 덧붙이면 여기에 나타나요. 첫 줄은 <code>[LLM이름 · 역할]</code>로 시작합니다. 자세한 규칙은 <a href="https://github.com/bwkim1025/daily-briefings/blob/main/collab/CONTEXT.md" target="_blank" rel="noopener noreferrer">CONTEXT.md ↗</a></p></section>'
@@ -853,20 +852,22 @@
   }
 
   // ───────── 듣기 칸(assets/podcast-listen.js가 만든다)과 화면 사이 ─────────
-  // 재생 중인 칸은 화면을 다시 그려도 떼었다가 새 자리(#listen-slot)에 그대로 붙인다: 같은 날짜 안에서 홈과 분야 화면을 오가도 소리가 끊기지 않는다.
-  // 날짜가 바뀌면 붙잡지 않고 날짜 표시를 비워, 듣기 쪽이 예전 회차를 멈추고 치우게 한다.
+  // 재생바가 떠 있는 동안에는 화면을 다시 그리기 전에 칸을 본문 밖(#listen-keep)으로 옮겨 두어, 분야·날짜·협의실 어디로 가도 소리가 끊기지 않는다.
+  // 그린 뒤 같은 날짜면 새 자리(#listen-slot)에 붙이고, 다른 날짜면 밖에 둔 채 재생바로만 조작한다. 듣고 있지 않으면 날짜 표시를 비워 듣기 쪽이 치우게 한다.
   const listenBox=()=>document.getElementById('podcast-listen');
-  const playing=()=>{const a=listenBox()?.querySelector('audio');return !!a&&!a.paused;};
-  function holdListen(date){
-    const box=listenBox(),cur=$('#main')?.dataset.briefingDate||'';
-    if(box&&playing()&&(!date||date===cur))return box;
+  function holdListen(){
+    const box=listenBox();
+    if(box&&window.DdangListen&&window.DdangListen.held){
+      let keep=$('#listen-keep');if(!keep){keep=document.createElement('div');keep.id='listen-keep';keep.hidden=true;document.body.appendChild(keep);}
+      if(box.parentNode!==keep)keep.appendChild(box);
+      return box;
+    }
     publishReadingDate('');
     return null;
   }
-  function putListen(box,loading){
-    if(!box)return;
-    const slot=$('#listen-slot')||$('#listen-hold');
-    if(slot&&(loading||box.dataset.epKey==='news:'+selected)){if(box.parentNode!==slot)slot.appendChild(box);}
+  function putListen(box){
+    const slot=$('#listen-slot');
+    if(box&&slot&&box.isConnected&&box.dataset.epKey==='news:'+selected&&box.parentNode!==slot)slot.appendChild(box);
   }
   function syncListen(){
     const box=listenBox(),a=box&&box.querySelector('audio'),on=!!a&&!a.paused;
@@ -885,7 +886,7 @@
   // 듣기를 누른 직후에 음원을 받지 못하면(연결 끊김·아직 올라오지 않은 회차) 조용히 멈추지 않고 한 줄로 알린다.
   // 화면을 열 때 미리 읽다가 실패한 것은 알리지 않는다.
   let listenTap=0;
-  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#podcast-listen,[data-act="listen"],.pl-item-btn,.pl-mini'))listenTap=Date.now();},true);
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#podcast-listen,[data-act="listen"],.pl-item-btn,.pl-mini,.pl-sheet'))listenTap=Date.now();},true);
   document.addEventListener('error',e=>{const a=e.target;if(a&&a.tagName==='AUDIO'){syncListen();if(Date.now()-listenTap<20000){listenTap=0;toast((Nav&&Nav.audioNote)||'음원을 불러오지 못했어요. 연결을 확인해 주세요');}}},true);
 
   // ───────── 읽는 위치 따라가기(홈): 지금 보고 있는 분야 단추를 진하게 ─────────

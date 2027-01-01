@@ -112,12 +112,14 @@ test('briefings.js cache query and the service worker cache version moved forwar
     assert.equal(text.includes('briefings.js?v=42'), false, path.relative(root, file)); // 2026-12-28 간격 정리(v43)
     assert.equal(text.includes('briefings.js?v=43'), false, path.relative(root, file)); // 2026-12-28 안쪽 스크롤 막대(v44)
     assert.equal(text.includes('briefings.js?v=44'), false, path.relative(root, file)); // 2026-12-28 반짝이는 자리 두 곳(v45)
+    assert.equal(text.includes('briefings.js?v=45'), false, path.relative(root, file)); // 2027-01-01 코디와 옷장 잇기(v46)
+    assert.equal(text.includes('briefings.js?v=46'), false, path.relative(root, file)); // 2027-01-01 작은 재생바까지 합침(v47)
   }
   assert.ok(hits.length >= 10, 'expected a briefings.js query in the shells and sw.js');
-  for (const hit of hits) assert.match(hit, /briefings\.js\?v=46/);
+  for (const hit of hits) assert.match(hit, /briefings\.js\?v=47/);
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v67-closet-mine';/);
-  assert.equal((sw.match(/briefings\.js\?v=46/g) || []).length, 2);
+  assert.match(sw, /const CACHE_VERSION = CACHE_PREFIX \+ 'v68-closet-mine-listen';/);
+  assert.equal((sw.match(/briefings\.js\?v=47/g) || []).length, 2);
 });
 
 test('no tag in the shell script opens an empty attribute right before a value', () => {
